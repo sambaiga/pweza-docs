@@ -504,13 +504,13 @@
   <section class="tex2jax_ignore mathjax_ignore" id="charts">
 <h1>Charts<a class="headerlink" href="#charts" title="Link to this heading">#</a></h1>
 <p>Every chart has the same contract: a frame, the names of its columns, and keyword options.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">chart</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">chart</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </pre></div>
 </div>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">xlabel</span></code> and <code class="docutils literal notranslate"><span class="pre">ylabel</span></code> default to the capitalised column name; pass <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> to hide a title.</p></li>
 <li><p>Category names are capitalised in legends and on ticks, except names whose case is deliberate (<code class="docutils literal notranslate"><span class="pre">t-SNE</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> is a name from <code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;half&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;slide&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> is a name from <code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;two_thirds&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;half&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;third&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;slide&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>, or a fraction of the text width such as <code class="docutils literal notranslate"><span class="pre">0.4</span></code>. See <a class="reference internal" href="#sizes-aspect-and-type">Sizes, aspect and type</a>.</p></li>
 <li><p>A column that is not in the frame raises <code class="docutils literal notranslate"><span class="pre">MissingColumnError</span></code>, which lists the columns the frame has.</p></li>
 </ul>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -568,7 +568,7 @@ lighter blue line.</p></li>
 <li><p><strong>Round limits.</strong> The vertical axis runs between round numbers with about four ticks and always holds the data
 and the band; <code class="docutils literal notranslate"><span class="pre">from_zero=True</span></code> suits an error or a width and <code class="docutils literal notranslate"><span class="pre">unit_interval=True</span></code> a rate. The rule is
 <code class="docutils literal notranslate"><span class="pre">pweza.axes.nice_limits</span></code>.</p></li>
-<li><p><strong>A plot area of about 2:1</strong> on every size except <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>.</p></li>
+<li><p><strong>A plot area of 2:1</strong> at every size.</p></li>
 <li><p><strong>One legend row below the axis</strong> whose keys show the colour, dash and weight of each series.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
@@ -585,6 +585,55 @@ and the band; <code class="docutils literal notranslate"><span class="pre">from_
 <span class="p">)</span>
 </pre></div>
 </div>
+</section>
+<section id="sizes-aspect-and-type">
+<h2>Sizes, aspect and type<a class="headerlink" href="#sizes-aspect-and-type" title="Link to this heading">#</a></h2>
+<p>A size fixes the width of the figure and the scale of its type. The shape of the plot is chosen separately, as the
+width over the height of the plotting area, so that a chart keeps the same shape of plot at every size and the
+figure grows around it by the room that ticks, axis titles, a legend row and a title need.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Size</p></th>
+<th class="head"><p>Width</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code></p></td>
+<td><p>6.30 in, the text block</p></td>
+<td><p>as printed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;two_thirds&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;half&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;third&quot;</span></code></p></td>
+<td><p>0.66, 0.49 and 0.32 of the text block</p></td>
+<td><p>as printed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;slide&quot;</span></code></p></td>
+<td><p>10 in</p></td>
+<td><p>1.59 times, the same size relative to the figure</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code></p></td>
+<td><p>3.9 in, 390 px</p></td>
+<td><p>1.15 times, for a screen read at arm’s length</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The book sets axis titles and ticks at 8 pt, legends and notes at 7 pt and titles at 9.5 pt
+(<code class="docutils literal notranslate"><span class="pre">Style.label_size</span></code>, <code class="docutils literal notranslate"><span class="pre">note_size</span></code>, <code class="docutils literal notranslate"><span class="pre">title_size</span></code>). Every size is set at the printed page, so a half-width panel keeps
+the type of a full-width one and the figure is not scaled again in the document.</p>
+<p>The aspect of the plotting area comes from the style, by kind of chart, after the figures of the book, the thesis
+and the Bayes posts: a line chart is 2:1, so that a trend reads at a shallow slope and a half-width panel is not
+tall; a bar chart 1.6:1; a strip 1.8:1. A matrix takes its shape from its cells (1.7:1 each) and a dumbbell its
+height from its rows (0.3 in each). Change it for one chart with <code class="docutils literal notranslate"><span class="pre">aspect=</span></code>, or for a style:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_ASPECTS</span>
+
+<span class="n">tall</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"book"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">aspects</span><span class="o">=</span><span class="p">{</span><span class="o">**</span><span class="n">DEFAULT_ASPECTS</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">:</span> <span class="mf">1.35</span><span class="p">})</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">tall</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">thesis</span></code> preset sets type at 10 pt with an 8 pt legend and a 1.7:1 line plot, for a figure placed at its final
+width in a thesis. On matplotlib the plotting area has exactly the requested aspect; lets-plot and plotnine place
+their own margins, so there it holds to within a few per cent.</p>
 </section>
 <section id="titles-and-alt-text">
 <h2>Titles and alt text<a class="headerlink" href="#titles-and-alt-text" title="Link to this heading">#</a></h2>
@@ -649,6 +698,7 @@ reads on every tile.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-the-charts-keep">Rules the charts keep</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-line-chart">The line chart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sizes-aspect-and-type">Sizes, aspect and type</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-numbers">Heatmap numbers</a></li>
 </ul>

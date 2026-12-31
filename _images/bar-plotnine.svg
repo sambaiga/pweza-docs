@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="453.6pt" height="280.08pt" viewBox="0 0 453.6 280.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="453.6pt" height="323.75pt" viewBox="0 0 453.6 323.75" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-31T20:59:49.233240</dc:date>
+    <dc:date>2026-12-31T21:13:47.412071</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,16 +21,16 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 280.08 
-L 453.6 280.08 
+   <path d="M 0 323.75 
+L 453.6 323.75 
 L 453.6 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="patch_2">
-   <path d="M 0 280.08 
-L 453.6 280.08 
+   <path d="M 0 323.75 
+L 453.6 323.75 
 L 453.6 0 
 L 0 0 
 z
@@ -41,7 +41,7 @@ z
     <g id="xtick_1">
      <g id="text_1">
       <!-- Persistence -->
-      <g style="fill: #6b7280" transform="translate(89.583219 223.768) scale(0.1 -0.1)">
+      <g style="fill: #6b7280" transform="translate(89.550375 271.566) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-a2" d="M 4070 3366 
 Q 4070 2893 3852 2585 
@@ -333,7 +333,7 @@ z
     <g id="xtick_2">
      <g id="text_2">
       <!-- Linear -->
-      <g style="fill: #6b7280" transform="translate(230.073844 223.768) scale(0.1 -0.1)">
+      <g style="fill: #6b7280" transform="translate(229.607875 271.566) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-68" d="M 621 4659 
 Q 621 4749 698 4749 
@@ -419,7 +419,7 @@ z
     <g id="xtick_3">
      <g id="text_3">
       <!-- Neural -->
-      <g style="fill: #6b7280" transform="translate(357.044156 223.768) scale(0.1 -0.1)">
+      <g style="fill: #6b7280" transform="translate(358.849125 271.566) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-74" d="M 4154 4749 
 Q 4224 4749 4224 4672 
@@ -505,7 +505,7 @@ z
     <g id="ytick_1">
      <g id="text_4">
       <!-- 0.0 -->
-      <g style="fill: #6b7280" transform="translate(22.404 208.306364) scale(0.1 -0.1)">
+      <g style="fill: #6b7280" transform="translate(18.768 254.645705) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2db" d="M 2208 4813 
 Q 2586 4813 2909 4656 
@@ -561,7 +561,7 @@ z
     <g id="ytick_2">
      <g id="text_5">
       <!-- 0.1 -->
-      <g style="fill: #6b7280" transform="translate(24.633688 161.463939) scale(0.1 -0.1)">
+      <g style="fill: #6b7280" transform="translate(20.55175 194.332952) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2dc" d="M 2637 486 
 Q 2707 486 2707 422 
@@ -602,7 +602,7 @@ z
     <g id="ytick_3">
      <g id="text_6">
       <!-- 0.2 -->
-      <g style="fill: #6b7280" transform="translate(23.293063 114.621515) scale(0.1 -0.1)">
+      <g style="fill: #6b7280" transform="translate(19.47925 134.020199) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2dd" d="M 1850 1990 
 Q 2118 2246 2304 2448 
@@ -656,7 +656,7 @@ z
     <g id="ytick_4">
      <g id="text_7">
       <!-- 0.3 -->
-      <g style="fill: #6b7280" transform="translate(22.874313 67.779091) scale(0.1 -0.1)">
+      <g style="fill: #6b7280" transform="translate(19.14425 73.707447) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2de" d="M 493 4083 
 Q 448 4128 493 4179 
@@ -724,57 +724,57 @@ z
     <g id="ytick_8"/>
    </g>
    <g id="PolyCollection_1">
-    <path d="M 120.260641 203.476364 
-L 120.260641 34.843636 
-L 164.952359 34.843636 
-L 164.952359 203.476364 
+    <path d="M 114.783937 250.781705 
+L 114.783937 33.655795 
+L 160.220062 33.655795 
+L 160.220062 250.781705 
 z
-" clip-path="url(#pdaf51fe876)" style="fill: #e26029"/>
-    <path d="M 69.184391 203.476364 
-L 69.184391 58.264848 
-L 113.876109 58.264848 
-L 113.876109 203.476364 
+" clip-path="url(#pbbd0653c3d)" style="fill: #e26029"/>
+    <path d="M 62.856938 250.781705 
+L 62.856938 63.812172 
+L 108.293063 63.812172 
+L 108.293063 250.781705 
 z
-" clip-path="url(#pdaf51fe876)" style="fill: #0369a1"/>
-    <path d="M 247.951266 203.476364 
-L 247.951266 77.001818 
-L 292.642984 77.001818 
-L 292.642984 203.476364 
+" clip-path="url(#pbbd0653c3d)" style="fill: #0369a1"/>
+    <path d="M 244.601438 250.781705 
+L 244.601438 87.937273 
+L 290.037562 87.937273 
+L 290.037562 250.781705 
 z
-" clip-path="url(#pdaf51fe876)" style="fill: #e26029"/>
-    <path d="M 196.875016 203.476364 
-L 196.875016 100.42303 
-L 241.566734 100.42303 
-L 241.566734 203.476364 
+" clip-path="url(#pbbd0653c3d)" style="fill: #e26029"/>
+    <path d="M 192.674438 250.781705 
+L 192.674438 118.093649 
+L 238.110563 118.093649 
+L 238.110563 250.781705 
 z
-" clip-path="url(#pdaf51fe876)" style="fill: #0369a1"/>
-    <path d="M 375.641891 203.476364 
-L 375.641891 105.107273 
-L 420.333609 105.107273 
-L 420.333609 203.476364 
+" clip-path="url(#pbbd0653c3d)" style="fill: #0369a1"/>
+    <path d="M 374.418938 250.781705 
+L 374.418938 124.124924 
+L 419.855062 124.124924 
+L 419.855062 250.781705 
 z
-" clip-path="url(#pdaf51fe876)" style="fill: #e26029"/>
-    <path d="M 324.565641 203.476364 
-L 324.565641 119.16 
-L 369.257359 119.16 
-L 369.257359 203.476364 
+" clip-path="url(#pbbd0653c3d)" style="fill: #e26029"/>
+    <path d="M 322.491938 250.781705 
+L 322.491938 142.21875 
+L 367.928062 142.21875 
+L 367.928062 250.781705 
 z
-" clip-path="url(#pdaf51fe876)" style="fill: #0369a1"/>
+" clip-path="url(#pbbd0653c3d)" style="fill: #0369a1"/>
    </g>
    <g id="patch_3">
-    <path d="M 40.454 211.908 
-L 40.454 26.412 
+    <path d="M 33.648 261.638 
+L 33.648 22.7995 
 " style="fill: none; stroke: #ced4da; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 40.454 211.908 
-L 449.064 211.908 
+    <path d="M 33.648 261.638 
+L 449.064 261.638 
 " style="fill: none; stroke: #ced4da; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
   <g id="text_8">
    <!-- Error falls from persistence to the neural model -->
-   <g style="fill: #1e293b" transform="translate(40.454 17.376) scale(0.12 -0.12)">
+   <g style="fill: #1e293b" transform="translate(33.648 14.701) scale(0.095 -0.095)">
     <defs>
      <path id="Jost-SemiBold-16" d="M 1075 0 
 L 3334 0 
@@ -1276,7 +1276,7 @@ z
   </g>
   <g id="text_9">
    <!-- Model -->
-   <g style="fill: #1e293b" transform="translate(228.676656 241.39) scale(0.11 -0.11)">
+   <g style="fill: #1e293b" transform="translate(229.65975 285.798) scale(0.08 -0.08)">
     <defs>
      <path id="LibreFranklin-Regular-72" d="M 710 0 
 Q 621 0 621 96 
@@ -1400,7 +1400,7 @@ z
   </g>
   <g id="text_10">
    <!-- NRMSE -->
-   <g style="fill: #1e293b" transform="translate(15.162 139.112969) rotate(-90) scale(0.11 -0.11)">
+   <g style="fill: #1e293b" transform="translate(12.264 156.73) rotate(-90) scale(0.08 -0.08)">
     <defs>
      <path id="LibreFranklin-Regular-a5" d="M 4013 122 
 Q 4032 77 4009 38 
@@ -1529,16 +1529,16 @@ z
    </g>
   </g>
   <g id="patch_5">
-   <path d="M 182.541094 274.544 
-L 198.381094 274.544 
-L 198.381094 258.704 
-L 182.541094 258.704 
+   <path d="M 191.244266 318.214 
+L 207.084266 318.214 
+L 207.084266 302.374 
+L 191.244266 302.374 
 z
-" clip-path="url(#p892980c898)" style="fill: #0369a1"/>
+" clip-path="url(#p36165e4686)" style="fill: #0369a1"/>
   </g>
   <g id="text_11">
    <!-- Feeder a -->
-   <g style="fill: #1e293b" transform="translate(201.405094 270.224) scale(0.1 -0.1)">
+   <g style="fill: #1e293b" transform="translate(210.108266 312.814) scale(0.07 -0.07)">
     <defs>
      <path id="LibreFranklin-Regular-46" d="M 621 4659 
 Q 621 4749 698 4749 
@@ -1578,16 +1578,16 @@ z
    </g>
   </g>
   <g id="patch_6">
-   <path d="M 247.503531 274.544 
-L 263.343531 274.544 
-L 263.343531 258.704 
-L 247.503531 258.704 
+   <path d="M 244.177172 318.214 
+L 260.017172 318.214 
+L 260.017172 302.374 
+L 244.177172 302.374 
 z
-" clip-path="url(#p9f67737c24)" style="fill: #e26029"/>
+" clip-path="url(#p34150c2165)" style="fill: #e26029"/>
   </g>
   <g id="text_12">
    <!-- Feeder b -->
-   <g style="fill: #1e293b" transform="translate(266.367531 270.224) scale(0.1 -0.1)">
+   <g style="fill: #1e293b" transform="translate(263.041172 312.814) scale(0.07 -0.07)">
     <defs>
      <path id="LibreFranklin-Regular-108" d="M 595 0 
 Q 538 0 515 25 
@@ -1643,21 +1643,21 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pdaf51fe876">
-   <rect x="40.454" y="26.412" width="408.61" height="185.496"/>
+  <clipPath id="pbbd0653c3d">
+   <rect x="33.648" y="22.7995" width="415.416" height="238.8385"/>
   </clipPath>
-  <clipPath id="p892980c898">
-   <path d="M 182.541094 274.544 
-L 182.541094 258.704 
-L 198.381094 258.704 
-L 198.381094 274.544 
+  <clipPath id="p36165e4686">
+   <path d="M 191.244266 318.214 
+L 191.244266 302.374 
+L 207.084266 302.374 
+L 207.084266 318.214 
 "/>
   </clipPath>
-  <clipPath id="p9f67737c24">
-   <path d="M 247.503531 274.544 
-L 247.503531 258.704 
-L 263.343531 258.704 
-L 263.343531 274.544 
+  <clipPath id="p34150c2165">
+   <path d="M 244.177172 318.214 
+L 244.177172 302.374 
+L 260.017172 302.374 
+L 260.017172 318.214 
 "/>
   </clipPath>
  </defs>

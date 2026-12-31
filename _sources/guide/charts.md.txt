@@ -3,12 +3,12 @@
 Every chart has the same contract: a frame, the names of its columns, and keyword options.
 
 ```python
-pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", backend=None, style=None)
+pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", aspect=None, backend=None, style=None)
 ```
 
 - `xlabel` and `ylabel` default to the capitalised column name; pass `""` to hide a title.
 - Category names are capitalised in legends and on ticks, except names whose case is deliberate (`t-SNE`).
-- `size` is a name from `"column"`, `"half"`, `"slide"` and `"phone"`.
+- `size` is a name from `"column"`, `"two_thirds"`, `"half"`, `"third"`, `"slide"` and `"phone"`, or a fraction of the text width such as `0.4`. See [Sizes, aspect and type](#sizes-aspect-and-type).
 - A column that is not in the frame raises `MissingColumnError`, which lists the columns the frame has.
 
 | Chart | Draws | Extra options |
@@ -41,7 +41,7 @@ pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", ba
 - **Round limits.** The vertical axis runs between round numbers with about four ticks and always holds the data
   and the band; `from_zero=True` suits an error or a width and `unit_interval=True` a rate. The rule is
   `pweza.axes.nice_limits`.
-- **A plot area of about 2:1** on every size except `"phone"`.
+- **A plot area of 2:1** at every size.
 - **One legend row below the axis** whose keys show the colour, dash and weight of each series.
 
 ```python
@@ -58,6 +58,39 @@ pw.line(
     upper="upper",
 )
 ```
+
+## Sizes, aspect and type
+
+A size fixes the width of the figure and the scale of its type. The shape of the plot is chosen separately, as the
+width over the height of the plotting area, so that a chart keeps the same shape of plot at every size and the
+figure grows around it by the room that ticks, axis titles, a legend row and a title need.
+
+| Size | Width | Type |
+|---|---|---|
+| `"column"` | 6.30 in, the text block | as printed |
+| `"two_thirds"`, `"half"`, `"third"` | 0.66, 0.49 and 0.32 of the text block | as printed |
+| `"slide"` | 10 in | 1.59 times, the same size relative to the figure |
+| `"phone"` | 3.9 in, 390 px | 1.15 times, for a screen read at arm's length |
+
+The book sets axis titles and ticks at 8 pt, legends and notes at 7 pt and titles at 9.5 pt
+(`Style.label_size`, `note_size`, `title_size`). Every size is set at the printed page, so a half-width panel keeps
+the type of a full-width one and the figure is not scaled again in the document.
+
+The aspect of the plotting area comes from the style, by kind of chart, after the figures of the book, the thesis
+and the Bayes posts: a line chart is 2:1, so that a trend reads at a shallow slope and a half-width panel is not
+tall; a bar chart 1.6:1; a strip 1.8:1. A matrix takes its shape from its cells (1.7:1 each) and a dumbbell its
+height from its rows (0.3 in each). Change it for one chart with `aspect=`, or for a style:
+
+```python
+from pweza.style import DEFAULT_ASPECTS
+
+tall = pw.preset("book").modified(aspects={**DEFAULT_ASPECTS, "line": 1.35})
+pw.line(frame, "hour", "load", size="half", style=tall)
+```
+
+The `thesis` preset sets type at 10 pt with an 8 pt legend and a 1.7:1 line plot, for a figure placed at its final
+width in a thesis. On matplotlib the plotting area has exactly the requested aspect; lets-plot and plotnine place
+their own margins, so there it holds to within a few per cent.
 
 ## Titles and alt text
 

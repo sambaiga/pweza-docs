@@ -15,6 +15,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - `pw.flow`, `pw.stack` and `pw.canvas`, block diagrams drawn at their final size from palette roles, with Bootstrap icons. A diagram is a pure `Layout` that can be drawn on any axes, so other libraries can reuse it.
 - `pw.procedure`, `pw.flowchart` and `pw.contrast`, with sketch regions that the caller draws into, and a `gap` option for `pw.flow`.
 - `pw.lanes`, `pw.timeline`, `pw.nested` and `pw.gauge`, and the `Shape` component (ellipse, bar, wedge) that draws them.
+- Sizes `two_thirds` and `third`, a size given as a fraction of the text width, and an `aspect` argument on every chart. The figure grows around a plotting area of a fixed shape (`pweza.sizes.panel`), so a legend or a title never squashes the plot; the aspect by kind of chart is set in the style (`Style.aspects`), 2:1 for a line chart.
+- The book type scale: `Style.label_size` 8 pt, `note_size` 7 pt and `title_size` 9.5 pt, enlarged by `Style.scaled` for a slide or a phone, and the `thesis` preset.
 - The line chart follows the book's rules: `subject`, `dashed`, `points`, `reference`, `from_zero` and `unit_interval`, round axis limits (`pweza.axes.nice_limits`, ported from the fpqr axis rule), a 2:1 plot area, one legend row whose keys show colour, dash and weight; `pw.save(..., alt=...)` writes alt text into an SVG; a long axis title raises a warning.
 - The typefaces of both presets ship with pweza (Libre Franklin, Jost, Inter, Poppins), a `heading_font` for titles, line weights `subject_width`, `second_width` and `context_width`, the six-colour `palette.clusters`, `palette.colouring` and `palette.readable`.
 - Diagram primitives: curved arrows, dimension brackets, leader lines, dashed lines, icon badges, cards, pills, a plot area with data coordinates, vector gradients, `fit_size`, panel `crop`, and a millimetre canvas (`unit="mm"`).
@@ -22,6 +24,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- Charts set axis titles and ticks at `label_size` and legends at `note_size`; `base_size` now sets the text of diagrams and tables. The `half` size is 0.49 of the text block, 3.09 in wide.
 - `Backend`, `SizeName` and `Deficiency` are PEP 695 `type` aliases, frozen dataclasses use `slots=True`, and CI tests Python 3.14.
 - `palette.series` is now the book's four categories in the book's order (subject, highlight, ink, support); the fourth was the dark highlight.
 - Chart arguments are named `horizontal`, `vertical`, `category`, `value` and `group` instead of single letters, and `Titles` holds `horizontal` and `vertical`.

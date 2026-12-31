@@ -699,9 +699,17 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </dd></dl>
 
 <p id="module-pweza.style">A style: the palette, fonts and sizes of every figure, and the presets that name them.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.style.DEFAULT_ASPECTS">
+<span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_ASPECTS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'bar':</span> <span class="pre">1.6,</span> <span class="pre">'cloud':</span> <span class="pre">1.5,</span> <span class="pre">'line':</span> <span class="pre">2.0,</span> <span class="pre">'strip':</span> <span class="pre">1.8}</span></span><a class="headerlink" href="#pweza.style.DEFAULT_ASPECTS" title="Link to this definition">#</a></dt>
+<dd><p>Width over height of the plotting area of each kind of chart, after the book’s figures. A line chart is wide so
+that a trend reads at a shallow slope; a cloud of points is closer to a square; a matrix and a dumbbell take their
+height from their rows, so they are sized separately.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="pweza.style.Style">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">Style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">palette</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Libre</span> <span class="pre">Franklin'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heading_font</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Jost'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('Helvetica</span> <span class="pre">Neue',</span> <span class="pre">'Arial',</span> <span class="pre">'sans-serif')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">second_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.85</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.style.Style" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">Style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">palette</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Libre</span> <span class="pre">Franklin'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heading_font</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Jost'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('Helvetica</span> <span class="pre">Neue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'Arial'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'sans-serif')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">second_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.85</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspects</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.style.Style" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Everything a chart reads to look like the family.</p>
 <dl class="field-list simple">
@@ -712,8 +720,12 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 <li><p><strong>font</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Font family of body text, labels and ticks.</p></li>
 <li><p><strong>heading_font</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Font family of titles and panel tags.</p></li>
 <li><p><strong>fallback</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#Ellipsis" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code></a>]</span>) – Fonts tried when <code class="docutils literal notranslate"><span class="pre">font</span></code> is not installed, in order.</p></li>
-<li><p><strong>base_size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Size in points of tick and legend text.</p></li>
+<li><p><strong>base_size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Size in points of the text of diagrams and tables.</p></li>
+<li><p><strong>label_size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Size in points of axis titles and tick labels, as printed at <code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code> width.</p></li>
+<li><p><strong>note_size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Size in points of legends and annotations.</p></li>
 <li><p><strong>title_size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Size in points of titles.</p></li>
+<li><p><strong>aspects</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Width over height of the plotting area of each kind of chart (<code class="docutils literal notranslate"><span class="pre">line</span></code>, <code class="docutils literal notranslate"><span class="pre">bar</span></code>, <code class="docutils literal notranslate"><span class="pre">strip</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cloud</span></code>); a chart’s <code class="docutils literal notranslate"><span class="pre">aspect</span></code> argument overrides it.</p></li>
 <li><p><strong>line_width</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Width in points of data lines.</p></li>
 <li><p><strong>subject_width</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Width in points of the one subject line of a panel.</p></li>
 <li><p><strong>second_width</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Width in points of a second series, drawn dashed.</p></li>
@@ -749,6 +761,44 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </div>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="pweza.style.Style.scaled">
+<span class="sig-name descname"><span class="pre">scaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">factor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.style.Style.scaled" title="Link to this definition">#</a></dt>
+<dd><p>A copy whose type is <code class="docutils literal notranslate"><span class="pre">factor</span></code> times as large, for a figure printed larger or smaller than a page.</p>
+<p>Line weights stay as they are: a heavier line on a slide comes from the size, not from the scale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>factor</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – The multiplier of the type sizes; 1 returns an equal style.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The scaled style.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">factor</span></code> is not positive.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOOK_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BOOK_STYLE</span><span class="o">.</span><span class="n">scaled</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">label_size</span>
+<span class="go">16.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.style.THESIS_STYLE">
+<span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">THESIS_STYLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Style(name='thesis',</span> <span class="pre">palette=Palette(ink='#1E293B',</span> <span class="pre">subject='#0369A1',</span> <span class="pre">highlight='#E26029',</span> <span class="pre">support='#81B4D0',</span> <span class="pre">band='#C0DAE8',</span> <span class="pre">highlight_light='#F0B094',</span> <span class="pre">highlight_dark='#983D21',</span> <span class="pre">grey='#CED4DA',</span> <span class="pre">grey_dark='#6B7280',</span> <span class="pre">rule='#E2E8F0',</span> <span class="pre">panel='#F8FAFC',</span> <span class="pre">background='#FFFFFF',</span> <span class="pre">danger='#DC2626'),</span> <span class="pre">font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">heading_font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">fallback=('DejaVu</span> <span class="pre">Serif',</span> <span class="pre">'serif'),</span> <span class="pre">base_size=10.0,</span> <span class="pre">label_size=10.0,</span> <span class="pre">note_size=8.0,</span> <span class="pre">title_size=10.0,</span> <span class="pre">line_width=1.0,</span> <span class="pre">subject_width=1.7,</span> <span class="pre">second_width=0.85,</span> <span class="pre">context_width=0.5,</span> <span class="pre">point_size=3.0,</span> <span class="pre">grid=False,</span> <span class="pre">aspects={'line':</span> <span class="pre">1.7,</span> <span class="pre">'bar':</span> <span class="pre">1.6,</span> <span class="pre">'strip':</span> <span class="pre">1.8,</span> <span class="pre">'cloud':</span> <span class="pre">1.5})</span></span><a class="headerlink" href="#pweza.style.THESIS_STYLE" title="Link to this definition">#</a></dt>
+<dd><p>serif type at the body size of the page, a smaller legend, and a plot area a little squarer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The thesis figures</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -757,7 +807,7 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 <dd><p>The preset style of a name.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;book&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code>.</p>
+<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;book&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;thesis&quot;</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span></p>
@@ -776,14 +826,98 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </div>
 </dd></dl>
 
-<p id="module-pweza.sizes">Figure sizes by the page they are made for, in inches, so a chart never needs a hand-picked width.</p>
+<p id="module-pweza.sizes">Figure sizes by the page they are made for, and the plotting area a chart keeps inside them.</p>
+<p>A size fixes the width of the figure and the type scale for it. The height follows from the aspect of the plotting
+area and the room that titles, ticks and a legend take, so a chart keeps the same shape of plot at every size.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.sizes.TYPE_SCALE">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">TYPE_SCALE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'phone':</span> <span class="pre">1.15,</span> <span class="pre">'slide':</span> <span class="pre">1.59}</span></span><a class="headerlink" href="#pweza.sizes.TYPE_SCALE" title="Link to this definition">#</a></dt>
+<dd><p>Type is set at the printed size of a page, so a figure shown larger or nearer gets larger type.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.sizes.LEFT_ROOM">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">LEFT_ROOM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4.2</span></span><a class="headerlink" href="#pweza.sizes.LEFT_ROOM" title="Link to this definition">#</a></dt>
+<dd><p>left of the axis, right of it, under it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Room outside the plotting area, in units of the label size</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.sizes.RIGHT_ROOM">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">RIGHT_ROOM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#pweza.sizes.RIGHT_ROOM" title="Link to this definition">#</a></dt>
+<dd><p>left of the axis, right of it, under it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Room outside the plotting area, in units of the label size</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.sizes.BOTTOM_ROOM">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">BOTTOM_ROOM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3.4</span></span><a class="headerlink" href="#pweza.sizes.BOTTOM_ROOM" title="Link to this definition">#</a></dt>
+<dd><p>left of the axis, right of it, under it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Room outside the plotting area, in units of the label size</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.sizes.LEGEND_ROOM">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">LEGEND_ROOM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3.0</span></span><a class="headerlink" href="#pweza.sizes.LEGEND_ROOM" title="Link to this definition">#</a></dt>
+<dd><p>Room for a one-row legend under the axis title, in units of the note size, and above the plot for a title.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.sizes.TITLE_ROOM">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">TITLE_ROOM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.9</span></span><a class="headerlink" href="#pweza.sizes.TITLE_ROOM" title="Link to this definition">#</a></dt>
+<dd><p>Room for a one-row legend under the axis title, in units of the note size, and above the plot for a title.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.sizes.TOP_ROOM">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">TOP_ROOM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.8</span></span><a class="headerlink" href="#pweza.sizes.TOP_ROOM" title="Link to this definition">#</a></dt>
+<dd><p>Room for a one-row legend under the axis title, in units of the note size, and above the plot for a title.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pweza.sizes.Panel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">Panel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.sizes.Panel" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>The size of a figure and where its plotting area sits.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Figure width in inches.</p></li>
+<li><p><strong>height</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Figure height in inches.</p></li>
+<li><p><strong>left</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Share of the width to the left of the plotting area.</p></li>
+<li><p><strong>right</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Share of the width to its right.</p></li>
+<li><p><strong>bottom</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Share of the height under it.</p></li>
+<li><p><strong>top</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Share of the height above it.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="pweza.sizes.Panel.aspect">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">aspect</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#pweza.sizes.Panel.aspect" title="Link to this definition">#</a></dt>
+<dd><p>Width over height of the plotting area.</p>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.sizes.figure_size">
 <span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">figure_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.sizes.figure_size" title="Link to this definition">#</a></dt>
-<dd><p>The width and height in inches of a named size.</p>
+<dd><p>The width and height in inches of a named size, with the golden-ratio height of a blank page.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;half&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;slide&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>.</p>
+<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;two_thirds&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;half&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;third&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;slide&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span></p>
@@ -798,6 +932,70 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">figure_size</span><span class="p">(</span><span class="s2">"column"</span><span class="p">)</span>
 <span class="go">(6.3, 3.89)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.sizes.type_scale">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">type_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.sizes.type_scale" title="Link to this definition">#</a></dt>
+<dd><p>The factor by which a size enlarges the type of a style.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – A size name.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1 for a page size, more for a slide or a phone.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="support.html#pweza.errors.UnknownChoiceError" title="pweza.errors.UnknownChoiceError"><strong>UnknownChoiceError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">name</span></code> is not a size.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">type_scale</span><span class="p">(</span><span class="s2">"half"</span><span class="p">),</span> <span class="n">type_scale</span><span class="p">(</span><span class="s2">"slide"</span><span class="p">)</span>
+<span class="go">(1.0, 1.59)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.sizes.panel">
+<span class="sig-prename descclassname"><span class="pre">pweza.sizes.</span></span><span class="sig-name descname"><span class="pre">panel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.sizes.panel" title="Link to this definition">#</a></dt>
+<dd><p>The figure size that gives a plotting area of a chosen shape.</p>
+<p>The plot is what the reader reads, so its shape is fixed and the figure grows around it by the room that tick
+labels, axis titles, a legend row and a title need at the style’s type sizes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – A size name, or a fraction of the text width between 0 and 1.</p></li>
+<li><p><strong>style</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span>) – The style, whose type sizes give the room outside the plot.</p></li>
+<li><p><strong>aspect</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Width over height of the plotting area.</p></li>
+<li><p><strong>legend</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Leave room for a one-row legend under the axis title.</p></li>
+<li><p><strong>title</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Leave room for a title above the plot.</p></li>
+<li><p><strong>plot_height</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Height of the plotting area in inches, which replaces <code class="docutils literal notranslate"><span class="pre">aspect</span></code> for a chart whose height
+follows its rows.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#pweza.sizes.Panel" title="pweza.sizes.Panel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Panel</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The figure size and the margins of the plotting area.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="support.html#pweza.errors.UnknownChoiceError" title="pweza.errors.UnknownChoiceError"><strong>UnknownChoiceError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">size</span></code> is a name that is not a size.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">aspect</span></code>, a fraction or <code class="docutils literal notranslate"><span class="pre">plot_height</span></code> is not positive, or a fraction is above 1.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOOK_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">panel</span><span class="p">(</span><span class="s2">"half"</span><span class="p">,</span> <span class="n">BOOK_STYLE</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="go">3.09</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -937,12 +1135,28 @@ capital, directly or after a hyphen), are left unchanged.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.role_tint"><code class="docutils literal notranslate"><span class="pre">Palette.role_tint()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.DEFAULT_ASPECTS"><code class="docutils literal notranslate"><span class="pre">DEFAULT_ASPECTS</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.Style"><code class="docutils literal notranslate"><span class="pre">Style</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.Style.modified"><code class="docutils literal notranslate"><span class="pre">Style.modified()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.Style.scaled"><code class="docutils literal notranslate"><span class="pre">Style.scaled()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.THESIS_STYLE"><code class="docutils literal notranslate"><span class="pre">THESIS_STYLE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.preset"><code class="docutils literal notranslate"><span class="pre">preset()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.TYPE_SCALE"><code class="docutils literal notranslate"><span class="pre">TYPE_SCALE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.LEFT_ROOM"><code class="docutils literal notranslate"><span class="pre">LEFT_ROOM</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.RIGHT_ROOM"><code class="docutils literal notranslate"><span class="pre">RIGHT_ROOM</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.BOTTOM_ROOM"><code class="docutils literal notranslate"><span class="pre">BOTTOM_ROOM</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.LEGEND_ROOM"><code class="docutils literal notranslate"><span class="pre">LEGEND_ROOM</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.TITLE_ROOM"><code class="docutils literal notranslate"><span class="pre">TITLE_ROOM</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.TOP_ROOM"><code class="docutils literal notranslate"><span class="pre">TOP_ROOM</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.Panel"><code class="docutils literal notranslate"><span class="pre">Panel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.Panel.aspect"><code class="docutils literal notranslate"><span class="pre">Panel.aspect</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.figure_size"><code class="docutils literal notranslate"><span class="pre">figure_size()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.type_scale"><code class="docutils literal notranslate"><span class="pre">type_scale()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.panel"><code class="docutils literal notranslate"><span class="pre">panel()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.labels.capital"><code class="docutils literal notranslate"><span class="pre">capital()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.labels.title_fits"><code class="docutils literal notranslate"><span class="pre">title_fits()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.labels.hyphenated"><code class="docutils literal notranslate"><span class="pre">hyphenated()</span></code></a></li>

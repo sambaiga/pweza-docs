@@ -642,8 +642,8 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Grammar</span><span class="p">(</span><span class="s2">"plotnine"</span><span class="p">)</span><span class="o">.</span><span class="n">marker_size</span><span class="p">(</span><span class="mf">2.2</span><span class="p">)</span>
-<span class="go">2.2</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Grammar</span><span class="p">(</span><span class="s2">"plotnine"</span><span class="p">)</span><span class="o">.</span><span class="n">marker_size</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="go">1.0</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -883,7 +883,7 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.engines.pyplot.styled_figure">
-<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">styled_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.styled_figure" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">styled_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.styled_figure" title="Link to this definition">#</a></dt>
 <dd><p>A new figure and axes drawn under the style’s rc parameters, which are restored on exit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -891,6 +891,7 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 <li><p><strong>style</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="style.html#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span>) – The style to draw.</p></li>
 <li><p><strong>width</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Width in inches.</p></li>
 <li><p><strong>height</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Height in inches.</p></li>
+<li><p><strong>shape</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="style.html#pweza.sizes.Panel" title="pweza.sizes.Panel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Panel</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The margins of the plotting area; matplotlib places the axes there, so the plot keeps its aspect.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Yields<span class="colon">:</span></dt>
@@ -901,13 +902,14 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.engines.pyplot.legend_below">
-<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">legend_below</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.legend_below" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">legend_below</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.9</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.legend_below" title="Link to this definition">#</a></dt>
 <dd><p>Put the legend under the axes in a single row, as the other engines do.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>axes</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></a></span>) – The axes whose labelled artists are listed.</p></li>
 <li><p><strong>columns</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of legend columns, normally the number of entries.</p></li>
+<li><p><strong>drop</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Distance in points under the axes, which clears the tick labels and the axis title.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
