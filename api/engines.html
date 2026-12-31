@@ -522,6 +522,18 @@ text is made bold and aligned, and how an axis title is hidden.</p>
 plotnine at the same numeric size; these factors make the two agree.</p>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.engines.grammar.LETSPLOT_SMALL_MARKER_SCALE">
+<span class="sig-prename descclassname"><span class="pre">pweza.engines.grammar.</span></span><span class="sig-name descname"><span class="pre">LETSPLOT_SMALL_MARKER_SCALE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.45</span></span><a class="headerlink" href="#pweza.engines.grammar.LETSPLOT_SMALL_MARKER_SCALE" title="Link to this definition">#</a></dt>
+<dd><p>A small marker of a numeric size is drawn about this many times smaller by lets-plot than by plotnine.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.engines.grammar.GRAMMAR_LINE_RATIO">
+<span class="sig-prename descclassname"><span class="pre">pweza.engines.grammar.</span></span><span class="sig-name descname"><span class="pre">GRAMMAR_LINE_RATIO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5</span></span><a class="headerlink" href="#pweza.engines.grammar.GRAMMAR_LINE_RATIO" title="Link to this definition">#</a></dt>
+<dd><p>A line of one numeric size looks as heavy as a matplotlib line this many times wider, in points.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="pweza.engines.grammar.Titles">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pweza.engines.grammar.</span></span><span class="sig-name descname"><span class="pre">Titles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizontal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.grammar.Titles" title="Link to this definition">#</a></dt>
@@ -612,6 +624,83 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 <span class="go">9</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pweza.engines.grammar.Grammar.marker_size">
+<span class="sig-name descname"><span class="pre">marker_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.grammar.Grammar.marker_size" title="Link to this definition">#</a></dt>
+<dd><p>The size argument of a small marker layer that draws the same dot on both engines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>points</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Marker diameter in points as plotnine reads it.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value to pass as <code class="docutils literal notranslate"><span class="pre">size</span></code> to <code class="docutils literal notranslate"><span class="pre">geom_point</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Grammar</span><span class="p">(</span><span class="s2">"plotnine"</span><span class="p">)</span><span class="o">.</span><span class="n">marker_size</span><span class="p">(</span><span class="mf">2.2</span><span class="p">)</span>
+<span class="go">2.2</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pweza.engines.grammar.Grammar.hollow_circle">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hollow_circle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#pweza.engines.grammar.Grammar.hollow_circle" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">shape</span></code> argument of a point layer for a circle with an outline and its own fill.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>21 for lets-plot, <code class="docutils literal notranslate"><span class="pre">&quot;o&quot;</span></code> for plotnine.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Grammar</span><span class="p">(</span><span class="s2">"plotnine"</span><span class="p">)</span><span class="o">.</span><span class="n">hollow_circle</span>
+<span class="go">'o'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pweza.engines.grammar.Grammar.line_size">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">line_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.grammar.Grammar.line_size" title="Link to this definition">#</a></dt>
+<dd><p>The size argument of a line layer that draws a line of <code class="docutils literal notranslate"><span class="pre">points</span></code> points, as matplotlib draws it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>points</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Line width in points.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value to pass as <code class="docutils literal notranslate"><span class="pre">size</span></code> to a line layer.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Grammar</span><span class="o">.</span><span class="n">line_size</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="go">1.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pweza.engines.grammar.Grammar.value_axis">
+<span class="sig-name descname"><span class="pre">value_axis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">limits</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.grammar.Grammar.value_axis" title="Link to this definition">#</a></dt>
+<dd><p>A scale that fixes the vertical axis to limits and round ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>limits</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">AxisLimits</span></code></span>) – Where the axis starts and ends and where its ticks are.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A scale to add to a plot.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -896,12 +985,18 @@ plotnine at the same numeric size; these factors make the two agree.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.LETSPLOT_POINTS_TO_PIXELS"><code class="docutils literal notranslate"><span class="pre">LETSPLOT_POINTS_TO_PIXELS</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.LETSPLOT_TEXT_LAYER_SCALE"><code class="docutils literal notranslate"><span class="pre">LETSPLOT_TEXT_LAYER_SCALE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.LETSPLOT_SMALL_MARKER_SCALE"><code class="docutils literal notranslate"><span class="pre">LETSPLOT_SMALL_MARKER_SCALE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.GRAMMAR_LINE_RATIO"><code class="docutils literal notranslate"><span class="pre">GRAMMAR_LINE_RATIO</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Titles"><code class="docutils literal notranslate"><span class="pre">Titles</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar"><code class="docutils literal notranslate"><span class="pre">Grammar</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.import_library"><code class="docutils literal notranslate"><span class="pre">Grammar.import_library()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.pixels"><code class="docutils literal notranslate"><span class="pre">Grammar.pixels</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.theme"><code class="docutils literal notranslate"><span class="pre">Grammar.theme()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.text_size"><code class="docutils literal notranslate"><span class="pre">Grammar.text_size()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.marker_size"><code class="docutils literal notranslate"><span class="pre">Grammar.marker_size()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.hollow_circle"><code class="docutils literal notranslate"><span class="pre">Grammar.hollow_circle</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.line_size"><code class="docutils literal notranslate"><span class="pre">Grammar.line_size()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.value_axis"><code class="docutils literal notranslate"><span class="pre">Grammar.value_axis()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.point_size"><code class="docutils literal notranslate"><span class="pre">Grammar.point_size()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.size"><code class="docutils literal notranslate"><span class="pre">Grammar.size()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.grammar.Grammar.finish"><code class="docutils literal notranslate"><span class="pre">Grammar.finish()</span></code></a></li>

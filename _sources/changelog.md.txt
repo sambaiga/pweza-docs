@@ -15,6 +15,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - `pw.flow`, `pw.stack` and `pw.canvas`, block diagrams drawn at their final size from palette roles, with Bootstrap icons. A diagram is a pure `Layout` that can be drawn on any axes, so other libraries can reuse it.
 - `pw.procedure`, `pw.flowchart` and `pw.contrast`, with sketch regions that the caller draws into, and a `gap` option for `pw.flow`.
 - `pw.lanes`, `pw.timeline`, `pw.nested` and `pw.gauge`, and the `Shape` component (ellipse, bar, wedge) that draws them.
+- The line chart follows the book's rules: `subject`, `dashed`, `points`, `reference`, `from_zero` and `unit_interval`, round axis limits (`pweza.axes.nice_limits`, ported from the fpqr axis rule), a 2:1 plot area, one legend row whose keys show colour, dash and weight; `pw.save(..., alt=...)` writes alt text into an SVG; a long axis title raises a warning.
 - The typefaces of both presets ship with pweza (Libre Franklin, Jost, Inter, Poppins), a `heading_font` for titles, line weights `subject_width`, `second_width` and `context_width`, the six-colour `palette.clusters`, `palette.colouring` and `palette.readable`.
 - Diagram primitives: curved arrows, dimension brackets, leader lines, dashed lines, icon badges, cards, pills, a plot area with data coordinates, vector gradients, `fit_size`, panel `crop`, and a millimetre canvas (`unit="mm"`).
 - The logo generator, the stylesheet tokens and these documentation pages.

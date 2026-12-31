@@ -523,7 +523,7 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.line</span></code></p></td>
 <td><p>a series, one line per <code class="docutils literal notranslate"><span class="pre">by</span></code>, with a band</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">by</span></code>, <code class="docutils literal notranslate"><span class="pre">lower</span></code>, <code class="docutils literal notranslate"><span class="pre">upper</span></code>, <code class="docutils literal notranslate"><span class="pre">colours</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">by</span></code>, <code class="docutils literal notranslate"><span class="pre">subject</span></code>, <code class="docutils literal notranslate"><span class="pre">dashed</span></code>, <code class="docutils literal notranslate"><span class="pre">points</span></code>, <code class="docutils literal notranslate"><span class="pre">reference</span></code>, <code class="docutils literal notranslate"><span class="pre">lower</span></code>, <code class="docutils literal notranslate"><span class="pre">upper</span></code>, <code class="docutils literal notranslate"><span class="pre">from_zero</span></code>, <code class="docutils literal notranslate"><span class="pre">unit_interval</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pw.bar</span></code></p></td>
 <td><p>one bar per category, grouped by <code class="docutils literal notranslate"><span class="pre">by</span></code></p></td>
@@ -555,6 +555,42 @@ every run.</p></li>
 <li><p><strong>No domain objects.</strong> A chart knows frames and columns, not feeders or forecasts; the gallery uses power-system
 data only as an example.</p></li>
 </ul>
+</section>
+<section id="the-line-chart">
+<h2>The line chart<a class="headerlink" href="#the-line-chart" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.line</span></code> keeps the book’s rules for a line plot, so a figure needs no per-chart styling:</p>
+<ul class="simple">
+<li><p><strong>One subject.</strong> The series named by <code class="docutils literal notranslate"><span class="pre">subject</span></code> (the first when omitted) is the heavy line in the subject colour;
+the others are lighter. A second series of the same role is drawn dashed (<code class="docutils literal notranslate"><span class="pre">dashed=[&quot;persistence&quot;]</span></code>), never as a
+lighter blue line.</p></li>
+<li><p><strong>Observations are small hollow markers</strong> (<code class="docutils literal notranslate"><span class="pre">points=[&quot;observed&quot;]</span></code>), not a line.</p></li>
+<li><p><strong>A dotted reference</strong> (<code class="docutils literal notranslate"><span class="pre">reference=0.9</span></code> or a list) marks a nominal level, zero or a record mean.</p></li>
+<li><p><strong>Round limits.</strong> The vertical axis runs between round numbers with about four ticks and always holds the data
+and the band; <code class="docutils literal notranslate"><span class="pre">from_zero=True</span></code> suits an error or a width and <code class="docutils literal notranslate"><span class="pre">unit_interval=True</span></code> a rate. The rule is
+<code class="docutils literal notranslate"><span class="pre">pweza.axes.nice_limits</span></code>.</p></li>
+<li><p><strong>A plot area of about 2:1</strong> on every size except <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>.</p></li>
+<li><p><strong>One legend row below the axis</strong> whose keys show the colour, dash and weight of each series.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">day</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"load"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"series"</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="n">points</span><span class="o">=</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">],</span>
+    <span class="n">dashed</span><span class="o">=</span><span class="p">[</span><span class="s2">"persistence"</span><span class="p">],</span>
+    <span class="n">reference</span><span class="o">=</span><span class="mf">55.0</span><span class="p">,</span>
+    <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="titles-and-alt-text">
+<h2>Titles and alt text<a class="headerlink" href="#titles-and-alt-text" title="Link to this heading">#</a></h2>
+<p>An axis title longer than its axis raises a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code>: name the quantity and define it in the caption.
+<code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;forecast.svg&quot;,</span> <span class="pre">alt=&quot;...&quot;)</span></code> writes the text into the SVG as its <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, which
+screen readers announce; the caption stays in the page.</p>
 </section>
 <section id="heatmap-numbers">
 <h2>Heatmap numbers<a class="headerlink" href="#heatmap-numbers" title="Link to this heading">#</a></h2>
@@ -612,6 +648,8 @@ reads on every tile.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-the-charts-keep">Rules the charts keep</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-line-chart">The line chart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-numbers">Heatmap numbers</a></li>
 </ul>
   </nav></div>

@@ -828,6 +828,32 @@ capital, directly or after a hyphen), are left unchanged.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="pweza.labels.title_fits">
+<span class="sig-prename descclassname"><span class="pre">pweza.labels.</span></span><span class="sig-name descname"><span class="pre">title_fits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.labels.title_fits" title="Link to this definition">#</a></dt>
+<dd><p>Whether an axis title is no longer than its axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The axis title.</p></li>
+<li><p><strong>length</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Length of the axis in inches.</p></li>
+<li><p><strong>points</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Font size of the title in points.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True when the title, at an average character width, is no longer than the axis.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">title_fits</span><span class="p">(</span><span class="s2">"Hour of day"</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">title_fits</span><span class="p">(</span><span class="s2">"Mean absolute error of the day-ahead forecast"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+<span class="go">(True, False)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="pweza.labels.hyphenated">
 <span class="sig-prename descclassname"><span class="pre">pweza.labels.</span></span><span class="sig-name descname"><span class="pre">hyphenated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.labels.hyphenated" title="Link to this definition">#</a></dt>
 <dd><p>Whether <code class="docutils literal notranslate"><span class="pre">text</span></code> continues its first letter with a hyphen and a capital, as in <code class="docutils literal notranslate"><span class="pre">&quot;t-SNE&quot;</span></code>.</p>
@@ -918,6 +944,7 @@ capital, directly or after a hyphen), are left unchanged.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.preset"><code class="docutils literal notranslate"><span class="pre">preset()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.figure_size"><code class="docutils literal notranslate"><span class="pre">figure_size()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.labels.capital"><code class="docutils literal notranslate"><span class="pre">capital()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.labels.title_fits"><code class="docutils literal notranslate"><span class="pre">title_fits()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.labels.hyphenated"><code class="docutils literal notranslate"><span class="pre">hyphenated()</span></code></a></li>
 </ul>
   </nav></div>
