@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Diagrams &#8212; pweza</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=8cd5af92" />
+    <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=22840dfd"></script>
+    <script>let toggleHintShow = 'Show';</script>
+    <script>let toggleHintHide = 'Hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guide/diagrams';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Colour and accessibility" href="colour.html" />
+    <link rel="prev" title="Tables" href="tables.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="pweza"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pweza"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="dropdown pw-version-wrapper">
+  <button
+    class="btn dropdown-toggle pw-version-button"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="pweza version 0.1.0"
+  >
+    <span>v0.1.0</span>
+    <span class="pw-alpha-pill">alpha</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end pw-version-menu">
+    <p><strong>pweza 0.1.0</strong> is in alpha. The API may change before 1.0.</p>
+    <a href="../changelog.html">View the changelog</a>
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sambaiga/pweza" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" class="icon-link-image" alt="GitHub"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/pweza/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam-fill.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="dropdown pw-version-wrapper">
+  <button
+    class="btn dropdown-toggle pw-version-button"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="pweza version 0.1.0"
+  >
+    <span>v0.1.0</span>
+    <span class="pw-alpha-pill">alpha</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end pw-version-menu">
+    <p><strong>pweza 0.1.0</strong> is in alpha. The API may change before 1.0.</p>
+    <a href="../changelog.html">View the changelog</a>
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sambaiga/pweza" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" class="icon-link-image" alt="GitHub"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/pweza/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam-fill.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="engines.html">Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style.html">Style and palette</a></li>
+<li class="toctree-l1"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Tables</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Diagrams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colour.html">Colour and accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="brand.html">Logo and brand</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Diagrams</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="diagrams">
+<h1>Diagrams<a class="headerlink" href="#diagrams" title="Link to this heading">#</a></h1>
+<p>Diagrams are drawn with matplotlib at their final size, in inches, so a label of 8 pt is 8 pt on the page and
+type is never rescaled. They carry the palette roles of the figures. Install matplotlib with
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'pweza[matplotlib]'</span></code>; <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">pweza</span></code> does not load it, so the functions load on first use.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pweza</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pw</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">flow</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">"Meter data"</span><span class="p">,</span> <span class="s2">"Features"</span><span class="p">,</span> <span class="s2">"Model"</span><span class="p">,</span> <span class="s2">"Forecast"</span><span class="p">],</span>
+    <span class="n">icons</span><span class="o">=</span><span class="p">[</span><span class="s2">"speedometer2"</span><span class="p">,</span> <span class="s2">"sliders"</span><span class="p">,</span> <span class="s2">"diagram-3"</span><span class="p">,</span> <span class="s2">"graph-up-arrow"</span><span class="p">],</span>
+    <span class="n">highlight</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">links</span><span class="o">=</span><span class="p">[</span><span class="s2">"clean"</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Pipeline"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="s2">"Application"</span><span class="p">,</span> <span class="s2">"Library"</span><span class="p">,</span> <span class="s2">"Engine"</span><span class="p">],</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Layers"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Draws</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.flow</span></code></p></td>
+<td><p>up to six blocks from left to right, joined by arrows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pw.stack</span></code></p></td>
+<td><p>up to six layers from top to bottom, joined by arrows that point down</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.procedure</span></code></p></td>
+<td><p>up to six cards in a row, each with an icon, a number, an optional sketch, a title and a caption</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pw.flowchart</span></code></p></td>
+<td><p>stages down a spine, each with a card, and optional exits, branches and dashed groups</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.contrast</span></code></p></td>
+<td><p>two layouts side by side, each with a heading and a verdict</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pw.lanes</span></code></p></td>
+<td><p>lanes that route from today’s practice to a changed one, with who acts and a strip of conditions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.timeline</span></code></p></td>
+<td><p>bars over shaded spans, with milestones on a line below</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pw.nested</span></code></p></td>
+<td><p>sets as circles inside one another, with an optional overlapping set</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.gauge</span></code></p></td>
+<td><p>a half-circle dial with a limit, a marked range and a needle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pw.canvas</span></code></p></td>
+<td><p>a blank canvas in inches, for a diagram of your own</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="icons">
+<h2>Icons<a class="headerlink" href="#icons" title="Link to this heading">#</a></h2>
+<p>Any icon of <a class="reference external" href="https://icons.getbootstrap.com/">Bootstrap Icons</a> can sit at the left of a block: pass its name in
+<code class="docutils literal notranslate"><span class="pre">icons</span></code>, or <code class="docutils literal notranslate"><span class="pre">icon=&quot;gear&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">Canvas.block</span></code>. The font ships with pweza (MIT licence). A misspelt name raises a
+<code class="docutils literal notranslate"><span class="pre">KeyError</span></code> that suggests close names, and <code class="docutils literal notranslate"><span class="pre">pweza.diagrams.icon_names()</span></code> lists them all.</p>
+</section>
+<section id="reusing-a-diagram-in-another-library">
+<h2>Reusing a diagram in another library<a class="headerlink" href="#reusing-a-diagram-in-another-library" title="Link to this heading">#</a></h2>
+<p>A diagram is built in three parts that other libraries can use separately:</p>
+<ol class="arabic simple">
+<li><p><strong>Layout</strong> (<code class="docutils literal notranslate"><span class="pre">pweza.diagrams.flow_layout</span></code>, <code class="docutils literal notranslate"><span class="pre">stack_layout</span></code>, or a <code class="docutils literal notranslate"><span class="pre">Layout</span></code> you build) is plain data: blocks and
+arrows in inches, with no drawing library involved.</p></li>
+<li><p><strong>Drawing</strong> (<code class="docutils literal notranslate"><span class="pre">pweza.diagrams.draw_layout</span></code>) draws any layout on an axes you own, in any <code class="docutils literal notranslate"><span class="pre">Style</span></code>.</p></li>
+<li><p><strong>Builders</strong> (<code class="docutils literal notranslate"><span class="pre">pw.flow</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.stack</span></code>) do both, on a new figure or, with <code class="docutils literal notranslate"><span class="pre">axes=</span></code>, inside one you already have.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">axes</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">axes</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># data units are inches</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">flow</span><span class="p">([</span><span class="s2">"Data"</span><span class="p">,</span> <span class="s2">"Model"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mf">4.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>A library with its own look passes its own <code class="docutils literal notranslate"><span class="pre">Style</span></code> (a <code class="docutils literal notranslate"><span class="pre">Palette</span></code> of its colours and a font) and gets pweza’s
+diagrams in its branding, so one set of components serves every project.</p>
+</section>
+<section id="units">
+<h2>Units<a class="headerlink" href="#units" title="Link to this heading">#</a></h2>
+<p>A canvas is measured in inches by default. Books and slides author their diagrams in millimetres, so
+<code class="docutils literal notranslate"><span class="pre">pw.canvas(158,</span> <span class="pre">62,</span> <span class="pre">unit=&quot;mm&quot;)</span></code> makes an axes whose data units are millimetres and draws the same shapes, sized by
+the same rules. <code class="docutils literal notranslate"><span class="pre">pweza.diagrams.millimetres_to_inches</span></code> and <code class="docutils literal notranslate"><span class="pre">inches_to_millimetres</span></code> convert lengths. The builders take
+<code class="docutils literal notranslate"><span class="pre">scale=25.4</span></code> when you give them a millimetre axes of your own.</p>
+</section>
+<section id="drawing-your-own">
+<h2>Drawing your own<a class="headerlink" href="#drawing-your-own" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.canvas</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Canvas</span></code> whose <code class="docutils literal notranslate"><span class="pre">block</span></code>, <code class="docutils literal notranslate"><span class="pre">arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">chip</span></code>, <code class="docutils literal notranslate"><span class="pre">header</span></code> and <code class="docutils literal notranslate"><span class="pre">place</span></code> methods draw shapes by inch
+coordinates; <code class="docutils literal notranslate"><span class="pre">place</span></code> draws a computed layout at an offset, so several diagrams share one canvas.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">canvas</span><span class="p">(</span><span class="mf">6.3</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="n">sheet</span><span class="o">.</span><span class="n">header</span><span class="p">(</span><span class="s2">"Forecast and decision"</span><span class="p">,</span> <span class="s2">"Two stages, one result"</span><span class="p">)</span>
+<span class="n">sheet</span><span class="o">.</span><span class="n">block</span><span class="p">((</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span> <span class="s2">"Quantile forecast"</span><span class="p">)</span>
+<span class="n">sheet</span><span class="o">.</span><span class="n">block</span><span class="p">((</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span> <span class="s2">"Dispatch decision"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"highlight"</span><span class="p">)</span>
+<span class="n">sheet</span><span class="o">.</span><span class="n">arrow</span><span class="p">([(</span><span class="mf">2.2</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">),</span> <span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">)],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"quantiles"</span><span class="p">)</span>
+<span class="n">sheet</span><span class="o">.</span><span class="n">chip</span><span class="p">((</span><span class="mf">5.1</span><span class="p">,</span> <span class="mf">1.35</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The canvas has one method for each shape:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Draws</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">block</span></code></p></td>
+<td><p>a pale block with an accent bar, a wrapped label and an optional icon</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">card</span></code>, <code class="docutils literal notranslate"><span class="pre">pill</span></code></p></td>
+<td><p>a plain panel behind other shapes; a rounded outline with a short label</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">badge</span></code></p></td>
+<td><p>a Bootstrap icon in a round badge, solid or ringed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">curved_arrow</span></code></p></td>
+<td><p>a straight arrow that bends at right angles; a single curved arrow</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bracket</span></code>, <code class="docutils literal notranslate"><span class="pre">leader</span></code>, <code class="docutils literal notranslate"><span class="pre">line</span></code></p></td>
+<td><p>a dimension line with two heads; a line from a label to a mark; a solid or dashed line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chip</span></code></p></td>
+<td><p>a numbered disc that ties a mark to a key</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gradient</span></code></p></td>
+<td><p>a vertical or horizontal gradient made of thin vector bands</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plot_area</span></code></p></td>
+<td><p>a small plot with its own data coordinates, for the sketch inside a card</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crop</span></code></p></td>
+<td><p>one panel of the figure, at the scale it was authored at</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sketches-and-panels">
+<h2>Sketches and panels<a class="headerlink" href="#sketches-and-panels" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plot_area</span></code> returns a <code class="docutils literal notranslate"><span class="pre">PlotArea</span></code>: <code class="docutils literal notranslate"><span class="pre">frame</span></code> draws the two axis lines and their titles, <code class="docutils literal notranslate"><span class="pre">line</span></code> and <code class="docutils literal notranslate"><span class="pre">points</span></code> draw in
+data coordinates, and <code class="docutils literal notranslate"><span class="pre">title</span></code> writes a panel tag with a grey note. A figure of several panels is drawn once, and
+<code class="docutils literal notranslate"><span class="pre">crop((left,</span> <span class="pre">right,</span> <span class="pre">bottom,</span> <span class="pre">top))</span></code> keeps one panel at its authored scale and removes the labels of the others and
+the <code class="docutils literal notranslate"><span class="pre">(a)</span></code> tags, so the document can lay the panels out as subfigures with their own captions. <code class="docutils literal notranslate"><span class="pre">zoom</span></code> enlarges the
+drawing while the text keeps its size. The canvas is changed in place, so draw it again for the next panel.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pweza.diagrams.fit_size(text,</span> <span class="pre">width,</span> <span class="pre">style)</span></code> returns the font size at which a text fills a given width, for
+titles on a cover or a slide.</p>
+</section>
+<section id="rules-the-diagrams-keep">
+<h2>Rules the diagrams keep<a class="headerlink" href="#rules-the-diagrams-keep" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Colour by meaning.</strong> Blocks are subject blue, the one step to notice is highlight orange, support and grey
+recede. Fills are pale tints, and each block carries one strong accent bar.</p></li>
+<li><p><strong>Straight arrows.</strong> An arrow has horizontal and vertical segments only and turns at right angles; a diagonal
+raises an error.</p></li>
+<li><p><strong>Text stays in its block.</strong> Labels wrap to the block’s width, and a test measures the drawn text against the
+block’s edges.</p></li>
+<li><p><strong>At most six steps.</strong> More raise an error that says to group the rest.</p></li>
+<li><p><strong>Vector gradients.</strong> A gradient is a stack of thin bands, so SVG and PDF stay vector and the axes limits are
+never changed.</p></li>
+<li><p><strong>Not registered with pyplot.</strong> Each function returns a <code class="docutils literal notranslate"><span class="pre">Figure</span></code> that you pass to <code class="docutils literal notranslate"><span class="pre">pw.save</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tables.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Tables</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="colour.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Colour and accessibility</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#icons">Icons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reusing-a-diagram-in-another-library">Reusing a diagram in another library</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#units">Units</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drawing-your-own">Drawing your own</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sketches-and-panels">Sketches and panels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-the-diagrams-keep">Rules the diagrams keep</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, sambaiga.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

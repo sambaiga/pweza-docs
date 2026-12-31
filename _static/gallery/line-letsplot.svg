@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" display="block" class="plt-container" width="630.0" height="389.0">
+  <style type="text/css">
+  .plt-container {
+   font-family: sans-serif;
+   user-select: none;
+   -webkit-user-select: none;
+   -moz-user-select: none;
+   -ms-user-select: none;
+}
+text {
+   text-rendering: optimizeLegibility;
+}
+#pkOhabM .plot-title {
+fill:#1e293b;
+font-weight: bold;
+font-style: normal;
+font-family: sans-serif;
+font-size: 16.666666666666664px;
+
+}
+#pkOhabM .plot-subtitle {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 15.0px;
+
+}
+#pkOhabM .plot-caption {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pkOhabM .plot-tag {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 16.0px;
+
+}
+#pkOhabM .hyperlink-element {
+fill:#118ed8;
+font-weight: normal;
+font-style: normal;
+
+}
+#pkOhabM .legend-title {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 15.0px;
+
+}
+#pkOhabM .legend-item {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.88888888888889px;
+
+}
+#pkOhabM .axis-title-x {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 15.277777777777777px;
+
+}
+#pkOhabM .axis-text-x {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.88888888888889px;
+
+}
+#dsjXBAv .axis-tooltip-text-x {
+fill:#ffffff;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pkOhabM .axis-title-y {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 15.277777777777777px;
+
+}
+#pkOhabM .axis-text-y {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.88888888888889px;
+
+}
+#dsjXBAv .axis-tooltip-text-y {
+fill:#ffffff;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pkOhabM .facet-strip-text-x {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pkOhabM .facet-strip-text-y {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dsjXBAv .tooltip-text {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dsjXBAv .tooltip-title {
+fill:#474747;
+font-weight: bold;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dsjXBAv .tooltip-label {
+fill:#474747;
+font-weight: bold;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+
+  </style>
+  <g id="pkOhabM">
+    <path fill-rule="evenodd" fill="rgb(255,255,255)" fill-opacity="1.0" d="M0.0 0.0 L0.0 389.0 L630.0 389.0 L630.0 0.0 Z">
+    </path>
+    <g transform="translate(21.0 22.0 ) ">
+      <g>
+        <g transform="translate(17.961210910936405 0.0 ) ">
+          <g>
+          </g>
+        </g>
+        <g transform="translate(17.961210910936405 0.0 ) ">
+          <g>
+          </g>
+        </g>
+      </g>
+      <g clip-path="url(#cMBelza)" clip-bounds-jfx="[rect (17.961210910936405, 0.0), (585.0387890890636, 298.0)]">
+        <g transform="translate(17.961210910936405 0.0 ) ">
+          <g>
+            <g buffered-rendering="static">
+              <g>
+                <path d="M26.592672231321078 208.60000000000002 L26.592672231321078 208.60000000000002 L49.71673504116549 205.27683876753753 L72.84079785100991 195.53382301635872 L95.96486066085431 180.03492316881167 L119.08892347069873 159.83636363636367 L142.21298628054316 136.31464287145315 L165.33704909038755 111.07272727272726 L188.46111190023197 85.83081167400144 L211.5851747100764 62.30909090909091 L234.7092375199208 42.11053137664288 L257.8333003297652 26.61163152909586 L280.95736313960964 16.868615777917057 L304.08142594945406 13.545454545454561 L327.2054887592985 16.868615777917057 L350.3295515691429 26.61163152909586 L373.4536143789873 42.11053137664288 L396.57767718883173 62.30909090909091 L419.70173999867615 85.83081167400144 L442.82580280852056 111.07272727272726 L465.949865618365 136.3146428714531 L489.0739284282094 159.83636363636367 L512.1979912380538 180.03492316881167 L535.3220540478982 195.5338230163587 L558.4461168577426 205.27683876753753 L558.4461168577426 281.13138422208294 L535.3220540478982 271.38836847090414 L512.1979912380538 255.88946862335715 L489.0739284282094 235.6909090909091 L465.949865618365 212.16918832599853 L442.82580280852056 186.92727272727274 L419.70173999867615 161.68535712854685 L396.57767718883173 138.16363636363639 L373.4536143789873 117.96507683118836 L350.3295515691429 102.46617698364133 L327.2054887592985 92.72316123246253 L304.08142594945406 89.40000000000003 L280.95736313960964 92.72316123246253 L257.8333003297652 102.46617698364133 L234.7092375199208 117.96507683118836 L211.5851747100764 138.16363636363639 L188.46111190023197 161.6853571285469 L165.33704909038755 186.92727272727274 L142.21298628054316 212.16918832599856 L119.08892347069873 235.6909090909091 L95.96486066085431 255.88946862335715 L72.84079785100991 271.3883684709042 L49.71673504116549 281.13138422208294 L26.592672231321078 284.4545454545455 Z" fill="rgb(192,218,232)" stroke-width="1.0" fill-opacity="0.8">
+                </path>
+              </g>
+              <g>
+                <path d="M26.592672231321078 208.60000000000002 L26.592672231321078 208.60000000000002 L49.71673504116549 205.27683876753753 L72.84079785100991 195.53382301635872 L95.96486066085431 180.03492316881167 L119.08892347069873 159.83636363636367 L142.21298628054316 136.31464287145315 L165.33704909038755 111.07272727272726 L188.46111190023197 85.83081167400144 L211.5851747100764 62.30909090909091 L234.7092375199208 42.11053137664288 L257.8333003297652 26.61163152909586 L280.95736313960964 16.868615777917057 L304.08142594945406 13.545454545454561 L327.2054887592985 16.868615777917057 L350.3295515691429 26.61163152909586 L373.4536143789873 42.11053137664288 L396.57767718883173 62.30909090909091 L419.70173999867615 85.83081167400144 L442.82580280852056 111.07272727272726 L465.949865618365 136.3146428714531 L489.0739284282094 159.83636363636367 L512.1979912380538 180.03492316881167 L535.3220540478982 195.5338230163587 L558.4461168577426 205.27683876753753 " fill="none" stroke-width="0.0" stroke="rgb(71,71,71)" stroke-opacity="1.0">
+                </path>
+              </g>
+              <g>
+                <path d="M26.592672231321078 284.4545454545455 L26.592672231321078 284.4545454545455 L49.71673504116549 281.13138422208294 L72.84079785100991 271.3883684709042 L95.96486066085431 255.88946862335715 L119.08892347069873 235.6909090909091 L142.21298628054316 212.16918832599856 L165.33704909038755 186.92727272727274 L188.46111190023197 161.6853571285469 L211.5851747100764 138.16363636363639 L234.7092375199208 117.96507683118836 L257.8333003297652 102.46617698364133 L280.95736313960964 92.72316123246253 L304.08142594945406 89.40000000000003 L327.2054887592985 92.72316123246253 L350.3295515691429 102.46617698364133 L373.4536143789873 117.96507683118836 L396.57767718883173 138.16363636363639 L419.70173999867615 161.68535712854685 L442.82580280852056 186.92727272727274 L465.949865618365 212.16918832599853 L489.0739284282094 235.6909090909091 L512.1979912380538 255.88946862335715 L535.3220540478982 271.38836847090414 L558.4461168577426 281.13138422208294 " fill="none" stroke-width="0.0" stroke="rgb(71,71,71)" stroke-opacity="1.0">
+                </path>
+              </g>
+            </g>
+            <g buffered-rendering="static">
+              <g>
+                <path d="M26.592672231321078 246.52727272727273 L26.592672231321078 246.52727272727273 L49.71673504116549 236.11291006606456 L72.84079785100991 220.05933564801097 L95.96486066085431 199.72522473442962 L119.08892347069873 176.6990913013624 L142.21298628054316 152.66871040526945 L165.33704909038755 129.29304485861434 L188.46111190023197 108.08684129159997 L211.5851747100764 90.32601871000207 L234.7092375199208 76.97934865650905 L257.8333003297652 68.66903174268816 L280.95736313960964 65.65992926732264 L304.08142594945406 67.87470135285542 L327.2054887592985 74.93016642363972 L350.3295515691429 86.18898173238188 L373.4536143789873 100.8203083838876 L396.57767718883173 117.86342972270103 L419.70173999867615 136.289217204169 L442.82580280852056 155.05569588823857 L465.949865618365 173.15552658455215 L489.0739284282094 189.65475878471102 L512.1979912380538 203.7235045202154 L535.3220540478982 214.66007267843838 L558.4461168577426 221.91048818412375 " fill="none" stroke-width="2.2" stroke="rgb(3,105,161)" stroke-opacity="1.0">
+                </path>
+              </g>
+              <g>
+                <path d="M26.592672231321078 246.52727272727273 L26.592672231321078 246.52727272727273 L49.71673504116549 243.20411149481023 L72.84079785100991 233.46109574363146 L95.96486066085431 217.9621958960844 L119.08892347069873 197.76363636363638 L142.21298628054316 174.24191559872583 L165.33704909038755 149.0 L188.46111190023197 123.75808440127417 L211.5851747100764 100.23636363636365 L234.7092375199208 80.03780410391562 L257.8333003297652 64.5389042563686 L280.95736313960964 54.795888505189794 L304.08142594945406 51.4727272727273 L327.2054887592985 54.795888505189794 L350.3295515691429 64.5389042563686 L373.4536143789873 80.03780410391562 L396.57767718883173 100.23636363636365 L419.70173999867615 123.75808440127412 L442.82580280852056 149.0 L465.949865618365 174.24191559872583 L489.0739284282094 197.76363636363638 L512.1979912380538 217.9621958960844 L535.3220540478982 233.4610957436314 L558.4461168577426 243.20411149481023 " fill="none" stroke-width="2.2" stroke="rgb(226,96,41)" stroke-opacity="1.0">
+                </path>
+              </g>
+            </g>
+          </g>
+        </g>
+        <defs>
+          <clipPath id="clkUQjK">
+            <rect x="17.961210910936405" y="0.0" width="585.0387890890636" height="298.0">
+            </rect>
+          </clipPath>
+        </defs>
+        <defs>
+          <clipPath id="cMBelza">
+            <rect x="17.961210910936405" y="0.0" width="585.0387890890636" height="298.0">
+            </rect>
+          </clipPath>
+        </defs>
+      </g>
+      <g>
+        <g transform="translate(17.961210910936405 298.0 ) ">
+          <g transform="translate(26.592672231321078 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>0</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(142.21298628054316 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>5</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(257.8333003297652 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>10</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(373.4536143789873 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>15</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(489.0739284282094 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>20</tspan>
+              </text>
+            </g>
+          </g>
+          <line x1="0.0" y1="0.0" x2="585.0387890890636" y2="0.0" stroke-width="0.5" stroke="rgb(206,212,218)" stroke-opacity="1.0">
+          </line>
+        </g>
+        <g transform="translate(17.961210910936405 0.0 ) ">
+          <g transform="translate(0.0 268.20000000000005 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>30</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 214.01818181818183 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>40</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 159.83636363636367 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>50</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 105.65454545454548 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>60</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 51.4727272727273 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>70</tspan>
+              </text>
+            </g>
+          </g>
+          <line x1="0.0" y1="0.0" x2="0.0" y2="298.0" stroke-width="0.5" stroke="rgb(206,212,218)" stroke-opacity="1.0">
+          </line>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(38.9612109109364 15.8 ) ">
+      <text style="font-size:16.0px;" y="0.0" class="plot-title">
+        <tspan>Forecast and 90 % interval</tspan>
+      </text>
+    </g>
+    <g transform="translate(15.0 171.0 ) rotate(-90.0 ) ">
+      <text style="font-size:15.0px;" y="0.0" class="axis-title-y" text-anchor="middle">
+        <tspan>Net load (kW)</tspan>
+      </text>
+    </g>
+    <g transform="translate(331.4806054554682 350.0 ) ">
+      <text style="font-size:15.0px;" y="0.0" class="axis-title-x" text-anchor="middle">
+        <tspan>Hour</tspan>
+      </text>
+    </g>
+    <g transform="translate(236.3185434284208 353.0 ) ">
+      <rect x="0.0" y="0.0" height="33.0" width="190.3241240540948" stroke="rgb(71,71,71)" stroke-opacity="1.0" stroke-width="0.0" fill="rgb(255,255,255)" fill-opacity="1.0">
+      </rect>
+      <g transform="translate(5.0 5.0 ) ">
+        <g transform="">
+          <g transform="">
+            <g>
+              <g transform="translate(1.0 1.0 ) ">
+                <g>
+                  <line x1="0.0" y1="10.5" x2="21.0" y2="10.5" stroke="rgb(3,105,161)" stroke-opacity="1.0" fill="rgb(255,255,255)" fill-opacity="1.0" stroke-width="1.6500000000000001">
+                  </line>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(26.9903027277341 11.5 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="legend-item" dy="0.35em">
+                <tspan>Observed</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(95.30320797486145 0.0 ) ">
+            <g>
+              <g transform="translate(1.0 1.0 ) ">
+                <g>
+                  <line x1="0.0" y1="10.5" x2="21.0" y2="10.5" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="rgb(255,255,255)" fill-opacity="1.0" stroke-width="1.6500000000000001">
+                  </line>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(26.9903027277341 11.5 ) ">
+              <text style="font-size:13.0px;" y="0.0" class="legend-item" dy="0.35em">
+                <tspan>Forecast</tspan>
+              </text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path fill="rgb(0,0,0)" fill-opacity="0.0" stroke="rgb(255,255,255)" stroke-opacity="1.0" stroke-width="0.0" d="M0.0 0.0 L0.0 389.0 L630.0 389.0 L630.0 0.0 Z" pointer-events="none">
+    </path>
+  </g>
+  <g id="dsjXBAv">
+  </g>
+</svg>

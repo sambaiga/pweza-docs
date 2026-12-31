@@ -1,0 +1,126 @@
+/* ============================================================
+   pweza - PyData theme overrides, ported from twiga, pundamilia and popo.
+   Colours come from the pweza palette (written by scripts/branding/write_css_tokens.py);
+   Poppins is the heading face and Inter the body face, both served from this site.
+   ============================================================ */
+
+@font-face { font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: swap; src: url('../Poppins-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: swap; src: url('../Inter-Regular.otf') format('opentype'); }
+
+/* tokens:start */
+:root {
+  --pw-primary: #0A6D8C;
+  --pw-primary-deep: #085269;
+  --pw-primary-tint: #EBF3F6;
+  --pw-accent: #2BA4A4;
+  --pw-highlight: #DC7B31;
+  --pw-highlight-deep: #9A4F18;
+  --pw-ink: #1E242B;
+  --pw-slate: #64748B;
+  --pw-border: #E2E8F0;
+  --pw-surface: #F8FAFC;
+  --pw-white: #FFFFFF;
+}
+html[data-theme="dark"] {
+  --pw-primary: #4ABCBC;
+  --pw-primary-deep: #89D3D3;
+  --pw-primary-tint: rgba(74, 188, 188, 0.12);
+  --pw-accent: #4ABCBC;
+  --pw-highlight: #DC7B31;
+  --pw-highlight-deep: #E6A36F;
+  --pw-ink: #E2E8F0;
+  --pw-slate: #94A3B8;
+  --pw-border: rgba(74, 188, 188, 0.28);
+  --pw-surface: #1E242B;
+  --pw-white: #0F172A;
+}
+/* tokens:end */
+
+:root {
+  --pst-color-primary: var(--pw-primary);
+  --pst-color-primary-highlight: var(--pw-primary-deep);
+  --pst-color-link: var(--pw-primary);
+  --pst-color-link-hover: var(--pw-primary-deep);
+  --pst-color-inline-code: var(--pw-primary);
+  --pst-font-family-base: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --pst-font-family-heading: 'Poppins', 'Segoe UI', sans-serif;
+  --pst-sidebar-primary-width: 210px;
+  --pst-sidebar-secondary-width: 195px;
+}
+html[data-theme="dark"] {
+  --pst-color-background: #0F172A;
+  --pst-color-on-background: #1E242B;
+  --pst-color-primary: var(--pw-primary);
+  --pst-color-link: var(--pw-primary);
+  --pst-color-link-hover: var(--pw-primary-deep);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+body { font-family: var(--pst-font-family-base); font-size: 0.9rem; line-height: 1.7; color: var(--pw-slate); }
+h1, h2, h3, h4, h5 { font-family: var(--pst-font-family-heading); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 1.6rem; border-bottom: 3px solid var(--pw-primary); padding-bottom: 0.3em; margin-bottom: 0.8em; color: var(--pw-primary); }
+h2 { font-size: 1.2rem; border-bottom: 1px solid var(--pw-border); padding-bottom: 0.2em; margin-top: 2rem; color: var(--pw-primary); }
+h3 { font-size: 1rem; color: var(--pw-primary-deep); }
+a { color: var(--pw-primary); }
+a:hover { color: var(--pw-primary-deep); }
+
+/* ── Navbar and sidebar ───────────────────────────────────── */
+.bd-header { border-bottom: 2px solid var(--pw-primary); box-shadow: none; }
+.bd-header .navbar-nav > li > a { font-family: var(--pst-font-family-heading); font-size: 0.85rem; }
+.bd-header .navbar-nav > li.current > a, .bd-header .navbar-nav > li > a:hover { color: var(--pw-primary); }
+.bd-sidebar-primary .nav-link { font-size: 0.85rem; }
+.bd-sidebar-primary .toctree-l1 > a.current, .bd-sidebar-primary .nav-link.active { color: var(--pw-primary); font-weight: 600; border-left: 3px solid var(--pw-highlight); }
+
+/* ── Code blocks and inline code ──────────────────────────── */
+div.highlight, .highlight pre { border-radius: 6px; }
+div.highlight pre { border: 1px solid var(--pw-border); padding: 0.85rem 1rem; font-size: 0.82rem; }
+code.literal { background: var(--pw-primary-tint); border: 0; border-radius: 4px; padding: 0.1em 0.35em; }
+
+/* ── Admonitions, tables, cards ───────────────────────────── */
+.admonition { border-left: 4px solid var(--pw-primary); border-radius: 6px; background: var(--pw-primary-tint); box-shadow: none; }
+.admonition.warning, .admonition.caution { border-left-color: var(--pw-highlight); }
+table.table { border-collapse: collapse; }
+table.table thead th { background: var(--pw-primary-tint); color: var(--pw-primary-deep); border-bottom: 2px solid var(--pw-primary); font-family: var(--pst-font-family-heading); }
+.sd-card { border: 1px solid var(--pw-border); border-radius: 8px; box-shadow: none; transition: border-color 0.15s; }
+.sd-card:hover { border-color: var(--pw-primary); }
+.sd-card-title { font-family: var(--pst-font-family-heading); color: var(--pw-primary); }
+
+/* ── API reference ────────────────────────────────────────── */
+dl.py.function > dt, dl.py.class > dt, dl.py.method > dt, dl.py.data > dt { background: var(--pw-primary-tint); border-left: 3px solid var(--pw-primary); border-radius: 4px; padding: 0.4rem 0.7rem; }
+dl.py .sig-name { color: var(--pw-primary-deep); }
+dl.field-list > dt { color: var(--pw-primary-deep); font-family: var(--pst-font-family-heading); }
+
+/* ── Gallery ──────────────────────────────────────────────── */
+.pw-figure img { width: 100%; max-width: 760px; background: #FFFFFF; border: 1px solid var(--pw-border); border-radius: 6px; padding: 0.5rem; }
+
+/* ── Landing page ─────────────────────────────────────────── */
+.bd-article section:has(.pw-landing) > h1 { display: none; }
+.pw-landing { max-width: 1080px; margin: 0 auto; }
+.pw-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0 2rem; }
+.pw-hero-logo { width: 100%; max-width: 420px; margin-bottom: 1.2rem; }
+.pw-hero-tagline { font-size: 1.05rem; color: var(--pw-slate); max-width: 34rem; }
+.pw-badges { display: flex; gap: 0.5rem; margin: 1rem 0; }
+.pw-badge { font-size: 0.75rem; padding: 0.15rem 0.6rem; border: 1px solid var(--pw-border); border-radius: 999px; color: var(--pw-primary-deep); background: var(--pw-primary-tint); }
+.pw-actions { display: flex; gap: 0.8rem; margin-top: 1.2rem; }
+.pw-primary, .pw-secondary { font-family: var(--pst-font-family-heading); padding: 0.55rem 1.3rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; }
+.pw-primary { background: var(--pw-highlight-deep); color: #FFFFFF !important; }
+.pw-primary:hover { background: var(--pw-ink); }
+html[data-theme="dark"] .pw-primary { color: #0F172A !important; }
+html[data-theme="dark"] .pw-primary:hover { background: #FFFFFF; }
+.pw-secondary { border: 1.5px solid var(--pw-primary); color: var(--pw-primary) !important; }
+.pw-install { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 1rem; border: 1px solid var(--pw-border); border-radius: 8px; background: var(--pw-surface); margin-bottom: 1rem; }
+.pw-install-label { font-family: var(--pst-font-family-heading); font-size: 0.75rem; color: var(--pw-highlight-deep); text-transform: uppercase; letter-spacing: 0.06em; }
+.pw-code { background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 1rem 1.2rem; font-size: 0.8rem; overflow-x: auto; }
+.pw-code pre { margin: 0; background: transparent; border: 0; color: inherit; }
+.pw-code .k { color: #4ABCBC; font-weight: 600; }
+.pw-code .s { color: #F0B38A; }
+.pw-code .c { color: #94A3B8; font-style: italic; }
+.pw-section { margin-top: 2.2rem; }
+.pw-section > h2 { border: 0; }
+@media (max-width: 860px) { .pw-hero { grid-template-columns: 1fr; } }
+
+/* ── Version dropdown ─────────────────────────────────────── */
+.pw-version-button { font-family: var(--pst-font-family-heading); font-size: 0.8rem; color: var(--pw-primary-deep); border: 1px solid var(--pw-border); border-radius: 6px; padding: 0.2rem 0.6rem; }
+.pw-alpha-pill { margin-left: 0.4rem; padding: 0 0.45rem; font-size: 0.68rem; border-radius: 999px; background: var(--pw-highlight-deep); color: #FFFFFF; }
+html[data-theme="dark"] .pw-alpha-pill { color: #0F172A; }
+.pw-version-menu { padding: 0.8rem 1rem; min-width: 15rem; font-size: 0.82rem; }
