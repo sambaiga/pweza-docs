@@ -537,7 +537,9 @@ about the library still works on the result.</p>
 <p>lets-plot and plotnine share the names of their layers, scales and themes. A chart is therefore written once
 against the shared grammar, and the adapter in <code class="docutils literal notranslate"><span class="pre">pweza.engines.grammar</span></code> absorbs the few differences:</p>
 <ul class="simple">
-<li><p><strong>Figure size.</strong> lets-plot sizes a figure in pixels at 100 pixels per inch, plotnine in inches.</p></li>
+<li><p><strong>Figure size.</strong> lets-plot sizes a figure in pixels at 100 pixels per inch, plotnine in inches. Only matplotlib
+places the axes exactly, so only there is the aspect of the plotting area exact; the grammar engines hold it to
+within a few per cent.</p></li>
 <li><p><strong>Text size.</strong> lets-plot sizes text in pixels, so font sizes are multiplied by 100/72. Text and point layers
 also need a scale factor to look the same on both engines.</p></li>
 <li><p><strong>Bold and alignment.</strong> lets-plot says <code class="docutils literal notranslate"><span class="pre">face=&quot;bold&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">hjust=0</span></code>; plotnine says <code class="docutils literal notranslate"><span class="pre">weight=&quot;bold&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">ha=&quot;left&quot;</span></code>.</p></li>

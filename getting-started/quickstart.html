@@ -528,14 +528,16 @@ build script. A call to <code class="docutils literal notranslate"><span class="
 <section id="choose-the-style">
 <h2>Choose the style<a class="headerlink" href="#choose-the-style" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">)</span>  <span class="c1"># a preset, by name</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"book"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">base_size</span><span class="o">=</span><span class="mi">12</span><span class="p">))</span>  <span class="c1"># a preset with one change</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"book"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">label_size</span><span class="o">=</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># a preset with one change</span>
 </pre></div>
 </div>
 </section>
 <section id="name-the-size-not-the-pixels">
 <h2>Name the size, not the pixels<a class="headerlink" href="#name-the-size-not-the-pixels" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">size</span></code> is one of <code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code> (a text column), <code class="docutils literal notranslate"><span class="pre">&quot;half&quot;</span></code> (two panels side by side), <code class="docutils literal notranslate"><span class="pre">&quot;slide&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>
-(readable at 390 pixels). The same chart then fits every page it is used on.</p>
+<p><code class="docutils literal notranslate"><span class="pre">size</span></code> is one of <code class="docutils literal notranslate"><span class="pre">&quot;column&quot;</span></code> (a text column), <code class="docutils literal notranslate"><span class="pre">&quot;two_thirds&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;half&quot;</span></code> (two panels side by side), <code class="docutils literal notranslate"><span class="pre">&quot;third&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;slide&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code> (readable at 390 pixels), or a fraction of the text width such as <code class="docutils literal notranslate"><span class="pre">0.4</span></code>. The plotting area keeps
+its shape at every size and the type is set at the printed size, so the same chart fits every page it is used on.
+Pass <code class="docutils literal notranslate"><span class="pre">aspect=</span></code> to change the shape of one chart.</p>
 </section>
 <section id="next">
 <h2>Next<a class="headerlink" href="#next" title="Link to this heading">#</a></h2>

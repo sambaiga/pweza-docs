@@ -22,6 +22,10 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - Diagram primitives: curved arrows, dimension brackets, leader lines, dashed lines, icon badges, cards, pills, a plot area with data coordinates, vector gradients, `fit_size`, panel `crop`, and a millimetre canvas (`unit="mm"`).
 - The logo generator, the stylesheet tokens and these documentation pages.
 
+### Fixed
+
+- A missing column in `heatmap` or `dumbbell` raised `KeyError` and now raises `MissingColumnError`; a style that sets only some `aspects` keeps the family default for the others (`Style.aspect_of`).
+
 ### Changed
 
 - Charts set axis titles and ticks at `label_size` and legends at `note_size`; `base_size` now sets the text of diagrams and tables. The `half` size is 0.49 of the text block, 3.09 in wide.

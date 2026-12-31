@@ -573,6 +573,10 @@ orange, and a label beside a blue line stays blue.</p>
 <h2>Type and line weights<a class="headerlink" href="#type-and-line-weights" title="Link to this heading">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">book</span></code> preset sets body text and labels in Libre Franklin and titles in Jost; the <code class="docutils literal notranslate"><span class="pre">pweza</span></code> preset uses Inter and
 Poppins. All four ship with pweza (SIL Open Font License), so a figure looks the same on a machine without them.
+Type follows the book at the printed size: axis titles and ticks at <code class="docutils literal notranslate"><span class="pre">label_size</span></code> (8 pt), legends and notes at
+<code class="docutils literal notranslate"><span class="pre">note_size</span></code> (7 pt), titles at <code class="docutils literal notranslate"><span class="pre">title_size</span></code> (9.5 pt). <code class="docutils literal notranslate"><span class="pre">base_size</span></code> sets the text of diagrams and tables. The <code class="docutils literal notranslate"><span class="pre">thesis</span></code>
+preset sets 10 pt, an 8 pt legend, serif type and a 1.7:1 line plot. A figure for a slide or a phone gets larger type
+from <code class="docutils literal notranslate"><span class="pre">Style.scaled</span></code>, which the size applies for you (see <a class="reference internal" href="charts.html#sizes-aspect-and-type"><span class="std std-ref">Sizes, aspect and type</span></a>).
 Lines follow the book: <code class="docutils literal notranslate"><span class="pre">subject_width</span></code> (1.7 pt) for the one subject line of a panel, <code class="docutils literal notranslate"><span class="pre">second_width</span></code> (0.85 pt, drawn
 dashed) for a second series, and <code class="docutils literal notranslate"><span class="pre">context_width</span></code> (0.5 pt) for references and axes.</p>
 </section>
@@ -587,7 +591,7 @@ dashed) for a second series, and <code class="docutils literal notranslate"><spa
 <section id="setting-and-changing-the-style">
 <h2>Setting and changing the style<a class="headerlink" href="#setting-and-changing-the-style" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">)</span>  <span class="c1"># a preset</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"book"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">base_size</span><span class="o">=</span><span class="mi">12</span><span class="p">))</span>  <span class="c1"># a copy with one field changed</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"book"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">label_size</span><span class="o">=</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># a copy with one field changed</span>
 <span class="k">with</span> <span class="n">pw</span><span class="o">.</span><span class="n">using</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">):</span>  <span class="c1"># a block</span>
     <span class="o">...</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>  <span class="c1"># back to the book style</span>

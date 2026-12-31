@@ -44,6 +44,10 @@ orange, and a label beside a blue line stays blue.
 
 The `book` preset sets body text and labels in Libre Franklin and titles in Jost; the `pweza` preset uses Inter and
 Poppins. All four ship with pweza (SIL Open Font License), so a figure looks the same on a machine without them.
+Type follows the book at the printed size: axis titles and ticks at `label_size` (8 pt), legends and notes at
+`note_size` (7 pt), titles at `title_size` (9.5 pt). `base_size` sets the text of diagrams and tables. The `thesis`
+preset sets 10 pt, an 8 pt legend, serif type and a 1.7:1 line plot. A figure for a slide or a phone gets larger type
+from `Style.scaled`, which the size applies for you (see [Sizes, aspect and type](charts.md#sizes-aspect-and-type)).
 Lines follow the book: `subject_width` (1.7 pt) for the one subject line of a panel, `second_width` (0.85 pt, drawn
 dashed) for a second series, and `context_width` (0.5 pt) for references and axes.
 
@@ -59,7 +63,7 @@ palette.role_tint("subject", 0.85)  # a fill under a mark
 
 ```python
 pw.use("pweza")  # a preset
-pw.use(pw.preset("book").modified(base_size=12))  # a copy with one field changed
+pw.use(pw.preset("book").modified(label_size=9))  # a copy with one field changed
 with pw.using("pweza"):  # a block
     ...
 pw.reset()  # back to the book style

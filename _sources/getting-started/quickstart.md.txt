@@ -35,13 +35,15 @@ build script. A call to `pw.use` overrides it.
 
 ```python
 pw.use("pweza")  # a preset, by name
-pw.use(pw.preset("book").modified(base_size=12))  # a preset with one change
+pw.use(pw.preset("book").modified(label_size=9))  # a preset with one change
 ```
 
 ## Name the size, not the pixels
 
-`size` is one of `"column"` (a text column), `"half"` (two panels side by side), `"slide"` or `"phone"`
-(readable at 390 pixels). The same chart then fits every page it is used on.
+`size` is one of `"column"` (a text column), `"two_thirds"`, `"half"` (two panels side by side), `"third"`,
+`"slide"` or `"phone"` (readable at 390 pixels), or a fraction of the text width such as `0.4`. The plotting area keeps
+its shape at every size and the type is set at the printed size, so the same chart fits every page it is used on.
+Pass `aspect=` to change the shape of one chart.
 
 ## Next
 
