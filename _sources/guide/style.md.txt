@@ -25,8 +25,27 @@ pw.PWEZA.highlight  # '#DC7B31'
 
 ## Categories
 
-`palette.series` holds four categorical colours: subject, highlight, support and the dark highlight. A figure
-draws at most four categories; `palette.categories(5)` raises an error that tells you to group the rest.
+`palette.series` holds the four categorical colours of the book: subject, highlight, ink and support. A figure
+draws at most four unordered categories; `palette.categories(5)` raises an error that tells you to group the rest.
+`palette.clusters` adds rust and a deep blue for up to six groups that must be told apart; the sixth needs a direct
+label.
+
+`palette.colouring(names, focus=None, ordered=False)` assigns the colours and refuses seven or more unordered groups,
+with the alternatives in the message: a labelled axis, small multiples, a focus group in the subject colour with
+the rest grey (`focus=`), or a light-to-dark ramp for ordered groups (`ordered=True`).
+
+## Text on a colour
+
+Orange and light blue are too light to be text on white. `palette.readable(colour)` returns the colour when it
+already reads (4.5:1) and a darker shade of the same hue when it does not, so a label beside an orange line is dark
+orange, and a label beside a blue line stays blue.
+
+## Type and line weights
+
+The `book` preset sets body text and labels in Libre Franklin and titles in Jost; the `pweza` preset uses Inter and
+Poppins. All four ship with pweza (SIL Open Font License), so a figure looks the same on a machine without them.
+Lines follow the book: `subject_width` (1.7 pt) for the one subject line of a panel, `second_width` (0.85 pt, drawn
+dashed) for a second series, and `context_width` (0.5 pt) for references and axes.
 
 ## Ramps
 

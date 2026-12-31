@@ -15,10 +15,12 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - `pw.flow`, `pw.stack` and `pw.canvas`, block diagrams drawn at their final size from palette roles, with Bootstrap icons. A diagram is a pure `Layout` that can be drawn on any axes, so other libraries can reuse it.
 - `pw.procedure`, `pw.flowchart` and `pw.contrast`, with sketch regions that the caller draws into, and a `gap` option for `pw.flow`.
 - `pw.lanes`, `pw.timeline`, `pw.nested` and `pw.gauge`, and the `Shape` component (ellipse, bar, wedge) that draws them.
+- The typefaces of both presets ship with pweza (Libre Franklin, Jost, Inter, Poppins), a `heading_font` for titles, line weights `subject_width`, `second_width` and `context_width`, the six-colour `palette.clusters`, `palette.colouring` and `palette.readable`.
 - Diagram primitives: curved arrows, dimension brackets, leader lines, dashed lines, icon badges, cards, pills, a plot area with data coordinates, vector gradients, `fit_size`, panel `crop`, and a millimetre canvas (`unit="mm"`).
 - The logo generator, the stylesheet tokens and these documentation pages.
 
 ### Changed
 
 - `Backend`, `SizeName` and `Deficiency` are PEP 695 `type` aliases, frozen dataclasses use `slots=True`, and CI tests Python 3.14.
+- `palette.series` is now the book's four categories in the book's order (subject, highlight, ink, support); the fourth was the dark highlight.
 - Chart arguments are named `horizontal`, `vertical`, `category`, `value` and `group` instead of single letters, and `Titles` holds `horizontal` and `vertical`.

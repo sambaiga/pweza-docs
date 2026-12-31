@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=8cd5af92" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=b9a96f07" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -555,8 +555,26 @@ colours of this library’s logo).</p>
 </section>
 <section id="categories">
 <h2>Categories<a class="headerlink" href="#categories" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">palette.series</span></code> holds four categorical colours: subject, highlight, support and the dark highlight. A figure
-draws at most four categories; <code class="docutils literal notranslate"><span class="pre">palette.categories(5)</span></code> raises an error that tells you to group the rest.</p>
+<p><code class="docutils literal notranslate"><span class="pre">palette.series</span></code> holds the four categorical colours of the book: subject, highlight, ink and support. A figure
+draws at most four unordered categories; <code class="docutils literal notranslate"><span class="pre">palette.categories(5)</span></code> raises an error that tells you to group the rest.
+<code class="docutils literal notranslate"><span class="pre">palette.clusters</span></code> adds rust and a deep blue for up to six groups that must be told apart; the sixth needs a direct
+label.</p>
+<p><code class="docutils literal notranslate"><span class="pre">palette.colouring(names,</span> <span class="pre">focus=None,</span> <span class="pre">ordered=False)</span></code> assigns the colours and refuses seven or more unordered groups,
+with the alternatives in the message: a labelled axis, small multiples, a focus group in the subject colour with
+the rest grey (<code class="docutils literal notranslate"><span class="pre">focus=</span></code>), or a light-to-dark ramp for ordered groups (<code class="docutils literal notranslate"><span class="pre">ordered=True</span></code>).</p>
+</section>
+<section id="text-on-a-colour">
+<h2>Text on a colour<a class="headerlink" href="#text-on-a-colour" title="Link to this heading">#</a></h2>
+<p>Orange and light blue are too light to be text on white. <code class="docutils literal notranslate"><span class="pre">palette.readable(colour)</span></code> returns the colour when it
+already reads (4.5:1) and a darker shade of the same hue when it does not, so a label beside an orange line is dark
+orange, and a label beside a blue line stays blue.</p>
+</section>
+<section id="type-and-line-weights">
+<h2>Type and line weights<a class="headerlink" href="#type-and-line-weights" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">book</span></code> preset sets body text and labels in Libre Franklin and titles in Jost; the <code class="docutils literal notranslate"><span class="pre">pweza</span></code> preset uses Inter and
+Poppins. All four ship with pweza (SIL Open Font License), so a figure looks the same on a machine without them.
+Lines follow the book: <code class="docutils literal notranslate"><span class="pre">subject_width</span></code> (1.7 pt) for the one subject line of a panel, <code class="docutils literal notranslate"><span class="pre">second_width</span></code> (0.85 pt, drawn
+dashed) for a second series, and <code class="docutils literal notranslate"><span class="pre">context_width</span></code> (0.5 pt) for references and axes.</p>
 </section>
 <section id="ramps">
 <h2>Ramps<a class="headerlink" href="#ramps" title="Link to this heading">#</a></h2>
@@ -634,6 +652,8 @@ pweza has no run-time link to kinyonga.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#roles">Roles</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#categories">Categories</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-on-a-colour">Text on a colour</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#type-and-line-weights">Type and line weights</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ramps">Ramps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-and-changing-the-style">Setting and changing the style</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-book-colours-come-from">Where the book colours come from</a></li>

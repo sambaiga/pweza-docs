@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=8cd5af92" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=b9a96f07" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -701,7 +701,7 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The installed families in order, then the generic <code class="docutils literal notranslate"><span class="pre">&quot;sans-serif&quot;</span></code>.</p>
+<dd class="field-odd"><p>The first installed family alone; the generic <code class="docutils literal notranslate"><span class="pre">&quot;sans-serif&quot;</span></code> when none is installed.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -710,6 +710,49 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 <span class="go">['sans-serif']</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.engines.pyplot.heading_families">
+<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">heading_families</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.heading_families" title="Link to this definition">#</a></dt>
+<dd><p>The style’s heading font and fallbacks that matplotlib can find.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>style</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="style.html#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span>) – The style whose fonts to look up.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The first installed family alone; the generic <code class="docutils literal notranslate"><span class="pre">&quot;sans-serif&quot;</span></code> when none is installed.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOOK_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">heading_families</span><span class="p">(</span><span class="n">BOOK_STYLE</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">'Jost'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.engines.pyplot.available_families">
+<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">available_families</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.available_families" title="Link to this definition">#</a></dt>
+<dd><p>One font and the style’s fallbacks that matplotlib can find, after registering the bundled fonts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>first</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The preferred family.</p></li>
+<li><p><strong>style</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="style.html#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span>) – The style whose fallbacks follow.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The first installed family alone; the generic <code class="docutils literal notranslate"><span class="pre">&quot;sans-serif&quot;</span></code> when none is installed.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -786,13 +829,14 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.engines.pyplot.apply_titles">
-<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">apply_titles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">titles</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.apply_titles" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pweza.engines.pyplot.</span></span><span class="sig-name descname"><span class="pre">apply_titles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">titles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.pyplot.apply_titles" title="Link to this definition">#</a></dt>
 <dd><p>Write the figure title and the axis titles; an empty axis title is left out.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>axes</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></a></span>) – The axes to label.</p></li>
 <li><p><strong>titles</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#pweza.engines.grammar.Titles" title="pweza.engines.grammar.Titles"><code class="xref py py-class docutils literal notranslate"><span class="pre">Titles</span></code></a></span>) – The titles to write.</p></li>
+<li><p><strong>style</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="style.html#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span>) – The style whose heading font sets the figure title.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -865,6 +909,8 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.pyplot.LINE_WIDTH_SCALE"><code class="docutils literal notranslate"><span class="pre">LINE_WIDTH_SCALE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.pyplot.installed_families"><code class="docutils literal notranslate"><span class="pre">installed_families()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.pyplot.heading_families"><code class="docutils literal notranslate"><span class="pre">heading_families()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.pyplot.available_families"><code class="docutils literal notranslate"><span class="pre">available_families()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.pyplot.rc_parameters"><code class="docutils literal notranslate"><span class="pre">rc_parameters()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.pyplot.new_figure"><code class="docutils literal notranslate"><span class="pre">new_figure()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.engines.pyplot.styled_figure"><code class="docutils literal notranslate"><span class="pre">styled_figure()</span></code></a></li>
