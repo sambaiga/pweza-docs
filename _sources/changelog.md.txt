@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Import layers enforced by import-linter (`make layers`, CI and the pre-push hook), and a contributing guide that states the layers, where new code goes and how tests mirror the package.
 - Colour maths in pure numpy: OKLab conversion, WCAG contrast, colour-vision simulation, tints, blends and ramps.
 - The role palette with the `book` and `pweza` presets, `Style`, and `use`, `using` and `reset`.
 - The grammar engine (lets-plot and plotnine) and the matplotlib engine.
