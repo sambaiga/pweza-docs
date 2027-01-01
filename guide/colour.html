@@ -547,6 +547,42 @@ deuteranopia and tritanopia, simulated with the Machado, Oliveira and Fernandes 
 </table>
 </div>
 </section>
+<section id="colour-scales">
+<h2>Colour scales<a class="headerlink" href="#colour-scales" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">palette.scale(name)</span></code> returns the anchor colours of a scale, and <code class="docutils literal notranslate"><span class="pre">pw.heatmap(scale=...)</span></code> uses it. A scale is chosen by
+what the numbers mean:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale</p></th>
+<th class="head"><p>Anchors</p></th>
+<th class="head"><p>Use it for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sequential</span></code></p></td>
+<td><p>a pale tint of the subject, then the subject</p></td>
+<td><p>a magnitude, such as an error or a count</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diverging</span></code></p></td>
+<td><p>subject, background, highlight</p></td>
+<td><p>a signed quantity about a centre, such as a change</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">worst_best</span></code></p></td>
+<td><p>pale highlight, background, pale subject, subject</p></td>
+<td><p>a score where one end is better</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coverage</span></code></p></td>
+<td><p>danger, background, subject</p></td>
+<td><p>a coverage below, at and above its nominal level</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A scale is symmetric about its <code class="docutils literal notranslate"><span class="pre">centre</span></code> (0 for <code class="docutils literal notranslate"><span class="pre">diverging</span></code>), so equal distances from the centre get equal colour
+strength. <code class="docutils literal notranslate"><span class="pre">colour.sample</span></code> mixes the anchors in OKLab, and the number on each tile takes the ink with the higher
+contrast ratio against that tile. <code class="docutils literal notranslate"><span class="pre">palette.significance</span></code> gives the pale tint and the grey used for a significance
+matrix.</p>
+</section>
 </section>
 
 
@@ -598,6 +634,7 @@ deuteranopia and tritanopia, simulated with the Machado, Oliveira and Fernandes 
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rules-the-palette-keeps">The rules the palette keeps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colour-scales">Colour scales</a></li>
 </ul>
   </nav></div>
 

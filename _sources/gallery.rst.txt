@@ -14,24 +14,30 @@ documentation is built, so they always match the code.
    .. tab-item:: lets-plot
 
       .. image:: _static/gallery/line-letsplot.svg
+      .. image:: _static/gallery/line-labelled-letsplot.svg
       .. image:: _static/gallery/bar-letsplot.svg
       .. image:: _static/gallery/heatmap-letsplot.svg
+      .. image:: _static/gallery/heatmap-diverging-letsplot.svg
       .. image:: _static/gallery/dumbbell-letsplot.svg
       .. image:: _static/gallery/strip-letsplot.svg
 
    .. tab-item:: plotnine
 
       .. image:: _static/gallery/line-plotnine.svg
+      .. image:: _static/gallery/line-labelled-plotnine.svg
       .. image:: _static/gallery/bar-plotnine.svg
       .. image:: _static/gallery/heatmap-plotnine.svg
+      .. image:: _static/gallery/heatmap-diverging-plotnine.svg
       .. image:: _static/gallery/dumbbell-plotnine.svg
       .. image:: _static/gallery/strip-plotnine.svg
 
    .. tab-item:: matplotlib
 
       .. image:: _static/gallery/line-matplotlib.svg
+      .. image:: _static/gallery/line-labelled-matplotlib.svg
       .. image:: _static/gallery/bar-matplotlib.svg
       .. image:: _static/gallery/heatmap-matplotlib.svg
+      .. image:: _static/gallery/heatmap-diverging-matplotlib.svg
       .. image:: _static/gallery/dumbbell-matplotlib.svg
       .. image:: _static/gallery/strip-matplotlib.svg
 

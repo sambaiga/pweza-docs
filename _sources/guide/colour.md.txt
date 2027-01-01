@@ -28,3 +28,20 @@ A test checks each rule for both presets, so a changed colour that breaks one fa
 | `darken_to_contrast` | the nearest dark enough shade of a colour |
 | `simulate`, `colour_distance`, `smallest_distance` | do these stay apart for every viewer? |
 | `tint`, `shade`, `blend`, `ramp`, `sequential`, `diverging` | build related colours |
+
+## Colour scales
+
+`palette.scale(name)` returns the anchor colours of a scale, and `pw.heatmap(scale=...)` uses it. A scale is chosen by
+what the numbers mean:
+
+| Scale | Anchors | Use it for |
+|---|---|---|
+| `sequential` | a pale tint of the subject, then the subject | a magnitude, such as an error or a count |
+| `diverging` | subject, background, highlight | a signed quantity about a centre, such as a change |
+| `worst_best` | pale highlight, background, pale subject, subject | a score where one end is better |
+| `coverage` | danger, background, subject | a coverage below, at and above its nominal level |
+
+A scale is symmetric about its `centre` (0 for `diverging`), so equal distances from the centre get equal colour
+strength. `colour.sample` mixes the anchors in OKLab, and the number on each tile takes the ink with the higher
+contrast ratio against that tile. `palette.significance` gives the pale tint and the grey used for a significance
+matrix.
