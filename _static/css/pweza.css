@@ -95,10 +95,8 @@ dl.field-list > dt { color: var(--pw-primary-deep); font-family: var(--pst-font-
 .pw-figure img { width: auto; max-width: 100%; height: auto; background: #FFFFFF; border: 1px solid var(--pw-border); border-radius: 6px; padding: 0.5rem; }
 
 /* ── Landing page ─────────────────────────────────────────── */
-.bd-article section:has(.pw-landing) > h1 { display: none; }
 .pw-landing { max-width: 1080px; margin: 0 auto; }
 .pw-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0 2rem; }
-.pw-hero-logo { width: 100%; max-width: 420px; margin-bottom: 1.2rem; }
 .pw-hero-tagline { font-size: 1.05rem; color: var(--pw-slate); max-width: 34rem; }
 .pw-badges { display: flex; gap: 0.5rem; margin: 1rem 0; }
 .pw-badge { font-size: 0.75rem; padding: 0.15rem 0.6rem; border: 1px solid var(--pw-border); border-radius: 999px; color: var(--pw-primary-deep); background: var(--pw-primary-tint); }

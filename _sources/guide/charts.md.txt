@@ -121,4 +121,4 @@ lint.check_svg(
 ```
 
 To check the alternative text of every SVG file of a folder, for example the figures of a site, run
-`python -m pweza.lint folder`; it prints each missing text and exits with 1 when any is missing, so it can gate a build.
+`python -m pweza.lint folder`, which takes one or more folders; it prints each missing text and exits with 1 when any is missing, so it can gate a build.

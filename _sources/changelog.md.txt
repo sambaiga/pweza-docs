@@ -7,13 +7,16 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 
+- The documentation pages no longer carry the logo: the navigation bar shows the name as text and the landing page opens on its tagline. The favicon and the README keep the mark.
 - The legend of `pw.line` wraps to a second row when the series names are too long for one row at the figure width, so a long name is no longer clipped at half width (`legend_rows` in `pweza.charts.preparation`; all three engines).
 
 ### Added
 
+- Every documentation figure is written with its text alternative, taken from the page that shows it, and the docs workflow runs `python -m pweza.lint` over the built figures so that a figure without one fails the build.
 - `change=False` on `pw.forest` for quantities that are not changes (a quoted life, a rate): one colour, no side names, unsigned estimates, and a reference that is a plain dotted level or `None`. `reference=None` with changes or a noise bar raises a `ValueError`.
 
 - Figure lint (`pweza.lint`): `pw.save` warns when a figure breaks a rule of the standard (text under 7 pt, text contrast under 4.5:1, mark contrast under 3:1), with `lint=False` to skip it; `check_style`, `check_figure` and `check_svg` return the findings, and `python -m pweza.lint folder` checks that every SVG file has a title and a description. The check found the palette figures of the guide drawn at 5.95 pt, now 7 pt.
+- Examples page "Calibration of a forecast": the ECDF of PIT values minus the uniform one for three forecasts, the same values as a histogram, coverage by days ahead and the reliability of a probability, on simulated forecasts of the onset of the rains.
 - Three case pages in the examples: groups and anomalies, battery end of life and a planting date from the rains. They use `pw.histogram`, `pw.scatter`, `pw.value_curves`, `pw.line` with a band, `pw.bar` with intervals and `pw.strip`, on simulated data that each page says so.
 
 - Three charts: `pw.histogram` (counts in equal bins with a dashed expected level, such as the uniform level for a p-value or a probability integral transform), `pw.scatter` (hollow markers by group, a highlighted subset and a diagonal of agreement) and `pw.value_curves` (relative value against the cost-loss ratio, with the best ratio of each curve marked). All draw on the three engines and are in the gallery.

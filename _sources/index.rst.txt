@@ -10,8 +10,6 @@ pweza
    <section class="pw-landing">
    <div class="pw-hero">
      <div>
-       <img src="_static/logo.svg" alt="pweza" class="pw-hero-logo only-light" />
-       <img src="_static/logo-dark.svg" alt="pweza" class="pw-hero-logo only-dark" />
        <p class="pw-hero-tagline">
          pweza draws figures, tables and diagrams in one brand. Write a chart once, choose lets-plot,
          plotnine or matplotlib to draw it, and every figure of a report, an article or a post keeps the same

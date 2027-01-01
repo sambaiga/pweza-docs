@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="228.836pt" height="148.397pt" viewBox="0 0 228.836 148.397" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="228.836pt" height="148.397pt" viewBox="0 0 228.836 148.397" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>A line chart at half the text width</title><desc>A line chart at half the text width</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2027-01-01T13:05:55.461107</dc:date>
+    <dc:date>2027-01-01T13:13:57.152547</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1061,7 +1061,7 @@ L 182.038414 90.2906
 L 188.955431 97.033665 
 L 195.872448 102.207802 
 L 202.789466 105.460399 
-" clip-path="url(#p953c8212d6)" style="fill: none; stroke: #0369a1; stroke-width: 1.7; stroke-linecap: round"/>
+" clip-path="url(#p5fad271726)" style="fill: none; stroke: #0369a1; stroke-width: 1.7; stroke-linecap: round"/>
    </g>
    <g id="patch_3">
     <path d="M 35.7435 113.805 
@@ -1381,7 +1381,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p953c8212d6">
+  <clipPath id="p5fad271726">
    <rect x="35.7435" y="23.365" width="180.88" height="90.44"/>
   </clipPath>
  </defs>

@@ -13,6 +13,7 @@ case, so every example runs as written.
 | [Groups and anomalies](groups-and-anomalies.md) | how many groups, the p-values of a test for anomalies against their expected level, flags with and without correction, detection by anomaly size |
 | [Battery end of life](battery-end-of-life.md) | a survival curve with a band, the value of a forecast against the cost-loss ratio, a quoted life under three priors |
 | [Planting date from the rains](planting-date.md) | onsets by zone, an expected loss with its best day, skill by days ahead, a seasonal signal |
+| [Calibration of a forecast](calibration-of-a-forecast.md) | the PIT values of three forecasts against the uniform distribution, coverage by days ahead, the reliability of a probability |
 | [Defence slides](defence-slides.md) | the same charts at the size of a slide, on the light and the dark preset |
 
 ```{toctree}
@@ -25,5 +26,6 @@ diagrams
 groups-and-anomalies
 battery-end-of-life
 planting-date
+calibration-of-a-forecast
 defence-slides
 ```

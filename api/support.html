@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=465fbeba" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=b04571b0" />
     <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e4bd5a7d" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
@@ -134,12 +134,8 @@
   
   
   
-    
-    
-    
-    <img src="../_static/logo.svg" class="logo__image only-light" alt="pweza"/>
-    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pweza"/>
   
+    <p class="title logo__title">pweza</p>
   
 </a></div>
     
@@ -637,8 +633,8 @@
 <p id="module-pweza.lint">Figure lint: the rules of the figure standard, checked on a style, a figure or a folder of SVG files.</p>
 <p>The rules are those the documentation states: text of at least 7 pt at the printed size, text contrast of at least
 4.5:1 and mark contrast of at least 3:1 on the background, and a text alternative in every SVG file. <code class="docutils literal notranslate"><span class="pre">save</span></code> runs the
-style and figure checks and warns about what it finds; <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pweza.lint</span> <span class="pre">folder</span></code> checks the alternative text of
-every SVG file in a folder and exits with 1 when one is missing.</p>
+style and figure checks and warns about what it finds; <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pweza.lint</span> <span class="pre">folder</span> <span class="pre">...</span></code> checks the alternative
+text of every SVG file in the folders and exits with 1 when one is missing.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pweza.lint.Finding">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pweza.lint.</span></span><span class="sig-name descname"><span class="pre">Finding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rule</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.lint.Finding" title="Link to this definition">#</a></dt>
@@ -747,10 +743,10 @@ every SVG file in a folder and exits with 1 when one is missing.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.lint.main">
 <span class="sig-prename descclassname"><span class="pre">pweza.lint.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arguments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.lint.main" title="Link to this definition">#</a></dt>
-<dd><p>Check the SVG files of a folder and print what is missing.</p>
+<dd><p>Check the SVG files of folders and print what is missing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>arguments</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The command line without the program name; <code class="docutils literal notranslate"><span class="pre">sys.argv</span></code> when omitted.</p>
+<dd class="field-odd"><p><strong>arguments</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The folders to check, as on the command line without the program name; <code class="docutils literal notranslate"><span class="pre">sys.argv</span></code> when omitted.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span></p>
