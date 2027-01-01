@@ -19,6 +19,7 @@
 ```{eval-rst}
 .. automodule:: pweza.charts.preparation
 .. automodule:: pweza.charts.endlabels
+.. automodule:: pweza.charts.annotations
 .. automodule:: pweza.charts.heatmap
    :members: scale_limits, tile_colours, text_colours, cell_aspect
    :no-index:

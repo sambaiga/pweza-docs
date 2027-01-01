@@ -531,6 +531,29 @@ the day left the fan. A fan has no legend: name the bands in the caption.</p>
 </div>
 <img alt="A net-load forecast of one day as a heavy median inside three nested blue bands, with observed loads as orange markers" class="pw-figure" src="../_images/forecast-fan.svg" />
 </section>
+<section id="a-window-and-a-note">
+<h2>A window and a note<a class="headerlink" href="#a-window-and-a-note" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">spans</span></code> shades a range of the horizontal axis behind the data, in a pale wash of the highlight colour, for a window or
+a regime such as the hours of a peak; <code class="docutils literal notranslate"><span class="pre">notes</span></code> writes text at data positions in ink with a halo; <code class="docutils literal notranslate"><span class="pre">reference</span></code> draws a dotted
+level. All three work on <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.fan</span></code>, and <code class="docutils literal notranslate"><span class="pre">reference</span></code> also on <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.strip</span></code>. <code class="docutils literal notranslate"><span class="pre">ticks=&quot;hours&quot;</span></code> gives
+the ticks of one day at 0, 6, 12, 18 and 24.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
+    <span class="n">day</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"median"</span><span class="p">,</span>
+    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span>
+    <span class="n">spans</span><span class="o">=</span><span class="p">[(</span><span class="mf">17.0</span><span class="p">,</span> <span class="mf">23.0</span><span class="p">)],</span>
+    <span class="n">notes</span><span class="o">=</span><span class="p">[(</span><span class="mf">17.3</span><span class="p">,</span> <span class="mf">58.0</span><span class="p">,</span> <span class="s2">"Evening peak"</span><span class="p">)],</span>
+    <span class="n">reference</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A forecast fan with the evening hours shaded in pale orange and the words Evening peak written beside the peak" class="pw-figure" src="../_images/forecast-window.svg" />
+</section>
 <section id="the-width-of-the-spread">
 <h2>The width of the spread<a class="headerlink" href="#the-width-of-the-spread" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">widths_at</span></code> draws a ruler across the outermost band at chosen hours and writes its width, so that a spread that is
@@ -693,6 +716,7 @@ them side by side in the document.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-forecast-of-a-day">The forecast of a day</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-window-and-a-note">A window and a note</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-width-of-the-spread">The width of the spread</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-distribution-on-two-kinds-of-day">The distribution on two kinds of day</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods-against-a-reference">Methods against a reference</a></li>

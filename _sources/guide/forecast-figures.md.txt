@@ -32,6 +32,34 @@ pw.fan(
 :class: pw-figure
 ```
 
+## A window and a note
+
+`spans` shades a range of the horizontal axis behind the data, in a pale wash of the highlight colour, for a window or
+a regime such as the hours of a peak; `notes` writes text at data positions in ink with a halo; `reference` draws a dotted
+level. All three work on `pw.line` and `pw.fan`, and `reference` also on `pw.bar` and `pw.strip`. `ticks="hours"` gives
+the ticks of one day at 0, 6, 12, 18 and 24.
+
+```python
+pw.fan(
+    day,
+    "hour",
+    "median",
+    bands=bands[:2],
+    spans=[(17.0, 23.0)],
+    notes=[(17.3, 58.0, "Evening peak")],
+    reference=0.0,
+    ticks="hours",
+    xlabel="Hour of the day",
+    ylabel="Net load, kW",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-window.svg
+:alt: A forecast fan with the evening hours shaded in pale orange and the words Evening peak written beside the peak
+:class: pw-figure
+```
+
 ## The width of the spread
 
 `widths_at` draws a ruler across the outermost band at chosen hours and writes its width, so that a spread that is

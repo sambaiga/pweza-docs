@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `spans=` and `notes=` on `pw.line` and `pw.fan` shade a window of the horizontal axis in a pale wash of the highlight colour and write halo text at data positions; `reference=` draws dotted levels and is also on `pw.bar` and `pw.strip`. `ticks="hours"` gives the ticks of one day.
 - A validated dark palette and the `night` preset (`pw.NIGHT`, `pw.preset("night")`): subject and highlight re-stepped into the dark lightness band, a danger colour apart from every category, pale ink, and washes for bands and fills. `Palette.wash` mixes towards the background, `Palette.dark` says whether it is dark, `Palette.readable` lightens text on a dark surface, and `colour.lighten_to_contrast` is the counterpart of `darken_to_contrast`.
 - `pw.significance`: a matrix of pairwise tests where a tile is blue when the row method is significantly better, orange when significantly worse and light grey when the pair cannot be told apart, with the adjusted p-value printed on it; the diagonal is empty.
 - `lower=` and `upper=` on `pw.bar` for error bars, drawn in ink on every bar of a group.
@@ -39,6 +40,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 
+- `pw.density` names a group with fewer than two values, `pw.change_bars` refuses a frame with no value, `pw.fan` refuses a ruler outside the data, and `pw.significance` prints `n/a` for an undecided p-value instead of `nan`.
+- Row names left of the axis no longer run past the edge of a narrow figure: the left margin of `change_bars`, `dumbbell`, `heatmap` and `significance` grows with the longest name.
 - The danger colour now comes from the brand file again, which holds `#A31515` since the kinyonga change; pweza no longer overrides it.
 
 - The danger colour is `#A31515` instead of `#DC2626`: the red sat 9 units from the highlight orange in OKLab and 6 under deuteranopia, so a violated limit could be read as the highlight. It is now 19 and 17 apart.
