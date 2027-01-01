@@ -13,6 +13,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `limit=` on `pw.scatter` draws a dashed limit circle about the origin, highlights the points beyond it and writes their share on the limit, for a joint limit such as the apparent power of a transformer.
 - `pw.rank_lines` draws the rank of each item in each condition as a line, the subject heavy and the others grey, with the items named at the right; `pweza.summaries.rank_by_condition` computes the ranks from scores.
 - `pw.acf` draws the autocorrelation of a series as stems with a band of no correlation, a shaded window and filled markers on the retained lags, and `pweza.summaries.autocorrelation` computes it; both are in the gallery and on the time-series page.
 - `pw.use(halo="native")` and `pw.using(halo="native")` draw the direct labels of lets-plot figures with a native outline round the letters, for SVG files and notebooks; the default stays the label box that exports everywhere, and saving a native halo as PNG raises an `UnsupportedFeatureError` that names the fix.

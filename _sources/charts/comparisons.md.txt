@@ -250,6 +250,28 @@ pw.value_curves(
 
 The value is one for a perfect forecast. A ratio at or below zero on a logarithmic axis raises an error.
 
+## A limit on a scatter
+
+`limit=` draws a dashed circle of that radius about the origin and draws the points beyond it in the highlight colour, with the share beyond it written on the limit. It suits two quantities that must stay within a joint limit, such as the active and reactive power of a transformer, whose apparent power is the distance from the origin. A circle needs equal scales, so the plotting area is square. `limit` cannot be combined with `highlight`, because the limit decides which points are highlighted.
+
+```python
+pw.scatter(
+    power,
+    "active",
+    "reactive",
+    limit=130.0,
+    xlabel="Active power (kW)",
+    ylabel="Reactive power (kvar)",
+)
+```
+
+```{image} ../_static/gallery/scatter-limit-letsplot.svg
+:alt: Active against reactive power of a simulated transformer, with a dashed circle of radius 130 and the points beyond it in orange
+:class: pw-figure
+```
+
+The half-hours are simulated, and about 5 % of them lie beyond the limit.
+
 ## Rank lines
 
 `pw.rank_lines` draws the rank of each item in each condition as a line, so that a change of order can be followed from one condition to the next. Lines that cross are items that change places. The subject is the heavy line in the subject colour, the other items are grey, and each item is named at the right end of its line. `pweza.summaries.rank_by_condition` turns scores into ranks, 1 for the best.
