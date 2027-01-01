@@ -1,0 +1,149 @@
+# Diagrams of forecasting ideas
+
+Some ideas in forecasting are easier to see than to state: that a forecast at every level of a hierarchy should
+agree with its parts, that a forecast may use only what is known at the moment it is made, and that a forecast
+several steps ahead can be produced in two different ways. Each idea below is one diagram drawn with pweza, in the
+same colours by role as the charts. The subject is blue, the known supporting information is light blue and the
+quantity that is forecast is orange. Two further diagrams draw the two settings that the forecasts of these pages
+come from: a low-voltage feeder and a retail supply chain.
+
+## A hierarchy that adds up
+
+`pw.tree` draws a hierarchy from the top, with each parent centred over its children. It shows that the load of a
+substation is the sum of the loads of its feeders, and the load of a feeder the sum of its houses. The node to notice
+takes the highlight role.
+
+```python
+from pweza.diagrams import Node
+
+pw.tree(
+    Node(
+        "Substation",
+        (
+            Node("Feeder A", (Node("House 1"), Node("House 2"))),
+            Node(
+                "Feeder B",
+                (Node("House 3"), Node("House 4"), Node("House 5")),
+            ),
+        ),
+        "highlight",
+    ),
+    title="Each level adds up to the level above",
+    width=6.0,
+)
+```
+
+```{image} ../_static/guide/diagram-hierarchy.svg
+:alt: A tree with a substation in orange at the top, two feeders below it and five houses at the bottom, each parent centred over its children
+:class: pw-figure
+```
+
+A tree holds at most eight leaves and four levels, so that the names stay legible at the width of a page; group the
+rest into one node.
+
+## What is known at the origin
+
+`pw.information` cuts time at the forecast origin. The history is known, a calendar or a weather forecast is known
+in advance although it lies after the origin, and the quantity to forecast is not known. An input that belongs to the
+third segment leaks the future, so the diagram states which inputs a model may use.
+
+```python
+pw.information(
+    ("History", "Load and weather observed up to the origin"),
+    ("Known future", "Calendar and weather forecast"),
+    ("Unknown", "Load to be forecast"),
+    title="What is known when the forecast is made",
+    width=6.0,
+)
+```
+
+```{image} ../_static/guide/diagram-origin.svg
+:alt: Three adjacent segments of time, history in blue, known future in light blue and the unknown in orange, cut by a dashed line named forecast origin between the first two
+:class: pw-figure
+```
+
+## Direct and recursive forecasting
+
+`pw.strategy` draws how a forecast several steps ahead is produced. The direct strategy fits one model for each
+horizon, and every model reads the same history.
+
+```python
+pw.strategy("direct", horizons=3, width=5.0)
+```
+
+```{image} ../_static/guide/diagram-direct.svg
+:alt: A tall history block in blue joined to three model blocks in light blue, each joined to a forecast block in orange for one, two and three steps ahead
+:class: pw-figure
+```
+
+The recursive strategy fits one model and uses it repeatedly: each forecast is fed back as an input for the next
+step, so an error at the first step is carried into every later one, which the arrows in orange trace.
+
+```python
+pw.strategy("recursive", horizons=3, width=5.0)
+```
+
+```{image} ../_static/guide/diagram-recursive.svg
+:alt: Three rows of history, one model and a forecast, with orange arrows carrying each forecast down into the history of the next row
+:class: pw-figure
+```
+
+## A low-voltage feeder
+
+The load of a low-voltage feeder is the sum of the houses behind one transformer, reduced by their solar panels and
+raised by their charging points. `pw.flow` draws the chain with an icon for each part.
+
+```python
+pw.flow(
+    [
+        "Supply",
+        "Feeder",
+        "Houses",
+        "Solar panels",
+        "Chargers",
+    ],
+    icons=[
+        "lightning-charge",
+        "plug",
+        "house",
+        "sun-fill",
+        "plug-fill",
+    ],
+    highlight=2,
+    links=["supplies", "serves", "carry", "offset"],
+    title="A low-voltage feeder",
+    width=6.6,
+)
+```
+
+```{image} ../_static/guide/diagram-feeder.svg
+:alt: Five blocks with icons from a transformer through a feeder, houses in orange, solar panels and charging points, joined by labelled arrows
+:class: pw-figure
+```
+
+## A retail supply chain
+
+The demand of a retail chain is the sales of a shop, which sets the orders that the depot, the factory and the
+supplier receive upstream. The same function draws it, with the shop as the block to notice.
+
+```python
+pw.flow(
+    ["Supplier", "Factory", "Depot", "Shop", "Shoppers"],
+    icons=[
+        "truck",
+        "building-gear",
+        "boxes",
+        "shop",
+        "people",
+    ],
+    highlight=3,
+    links=["ships", "delivers", "restocks", "sells"],
+    title="A retail supply chain",
+    width=6.6,
+)
+```
+
+```{image} ../_static/guide/diagram-supply-chain.svg
+:alt: Five blocks with icons from a supplier through a factory, a depot, a shop in orange and shoppers, joined by arrows labelled ships, delivers, restocks and sells
+:class: pw-figure
+```
