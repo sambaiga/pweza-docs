@@ -151,6 +151,32 @@ Nine lines that carry one meaning, such as nine learned quantile levels, are dra
 `uniform=True`, in one colour, with the levels they started from as dotted references. See
 [the worked example](../examples/forecast-figures.md#many-levels-on-one-axis).
 
+## The autocorrelation chart
+
+`pw.acf` draws the correlation of a series with its own past, one stem for each lag. `pweza.summaries.autocorrelation` computes it from a series. The pale band is the range of no correlation, `band=1.96 / sqrt(n)`: a stem inside it says nothing about the future. `window=` shades the lags a model already sees, and `retained=` fills the markers of the lags kept as inputs, so the figure shows why a lag beyond the window is worth adding. On a feeder's hourly load the first stem after the window, at 24 hours, stands above 0.8 and the half-day stem is below -0.6, which is a daily cycle.
+
+```python
+from pweza.summaries import autocorrelation
+
+pw.acf(
+    autocorrelation(load, 24 * 7),
+    "lag",
+    "acf",
+    band=1.96 / np.sqrt(len(load)),
+    window=(0, 24),
+    retained=(24, 48, 72, 96),
+    ticks=range(0, 169, 24),
+    xlabel="Lag, hours",
+)
+```
+
+```{image} ../_static/gallery/acf-letsplot.svg
+:alt: Autocorrelation of a simulated hourly load to one week, with peaks every 24 hours, the first day shaded as the window and the peaks at one to four days marked
+:class: pw-figure
+```
+
+The load is simulated. With more than thirty lags only the retained lags carry a marker, so that the stems stay readable.
+
 ## See also
 
 - [A forecast study in figures](../examples/forecast-figures.md) draws a day, its spread and the methods that produced it.

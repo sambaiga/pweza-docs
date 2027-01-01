@@ -11,6 +11,7 @@
 .. autofunction:: pweza.charts.value.value_curves
 .. autofunction:: pweza.charts.changebars.change_bars
 .. autofunction:: pweza.charts.fan.fan
+.. autofunction:: pweza.charts.autocorrelation.acf
 .. autofunction:: pweza.charts.density.density
 .. autofunction:: pweza.charts.ridgeline.ridgeline
 .. autofunction:: pweza.charts.significance.significance

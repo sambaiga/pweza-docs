@@ -656,6 +656,26 @@ the sentence.</p>
 <code class="docutils literal notranslate"><span class="pre">uniform=True</span></code>, in one colour, with the levels they started from as dotted references. See
 <a class="reference internal" href="../examples/forecast-figures.html#many-levels-on-one-axis"><span class="std std-ref">the worked example</span></a>.</p>
 </section>
+<section id="the-autocorrelation-chart">
+<h2>The autocorrelation chart<a class="headerlink" href="#the-autocorrelation-chart" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.acf</span></code> draws the correlation of a series with its own past, one stem for each lag. <code class="docutils literal notranslate"><span class="pre">pweza.summaries.autocorrelation</span></code> computes it from a series. The pale band is the range of no correlation, <code class="docutils literal notranslate"><span class="pre">band=1.96</span> <span class="pre">/</span> <span class="pre">sqrt(n)</span></code>: a stem inside it says nothing about the future. <code class="docutils literal notranslate"><span class="pre">window=</span></code> shades the lags a model already sees, and <code class="docutils literal notranslate"><span class="pre">retained=</span></code> fills the markers of the lags kept as inputs, so the figure shows why a lag beyond the window is worth adding. On a feeder’s hourly load the first stem after the window, at 24 hours, stands above 0.8 and the half-day stem is below -0.6, which is a daily cycle.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.summaries</span><span class="w"> </span><span class="kn">import</span> <span class="n">autocorrelation</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">acf</span><span class="p">(</span>
+    <span class="n">autocorrelation</span><span class="p">(</span><span class="n">load</span><span class="p">,</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">7</span><span class="p">),</span>
+    <span class="s2">"lag"</span><span class="p">,</span>
+    <span class="s2">"acf"</span><span class="p">,</span>
+    <span class="n">band</span><span class="o">=</span><span class="mf">1.96</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">load</span><span class="p">)),</span>
+    <span class="n">window</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span>
+    <span class="n">retained</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">96</span><span class="p">),</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">169</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Lag, hours"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Autocorrelation of a simulated hourly load to one week, with peaks every 24 hours, the first day shaded as the window and the peaks at one to four days marked" class="pw-figure" src="../_images/acf-letsplot.svg" />
+<p>The load is simulated. With more than thirty lags only the retained lags carry a marker, so that the stems stay readable.</p>
+</section>
 <section id="see-also">
 <h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -716,6 +736,7 @@ the sentence.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-fan-chart">The fan chart</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-window-a-note-and-a-level">A window, a note and a level</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#many-lines-of-one-meaning">Many lines of one meaning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-autocorrelation-chart">The autocorrelation chart</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>
   </nav></div>

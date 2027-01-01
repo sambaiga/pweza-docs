@@ -33,6 +33,7 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/histogram-letsplot.svg
       .. image:: _static/gallery/scatter-letsplot.svg
       .. image:: _static/gallery/value-curves-letsplot.svg
+      .. image:: _static/gallery/acf-letsplot.svg
 
    .. tab-item:: plotnine
 
@@ -56,6 +57,7 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/histogram-plotnine.svg
       .. image:: _static/gallery/scatter-plotnine.svg
       .. image:: _static/gallery/value-curves-plotnine.svg
+      .. image:: _static/gallery/acf-plotnine.svg
 
    .. tab-item:: matplotlib
 
@@ -79,6 +81,7 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/histogram-matplotlib.svg
       .. image:: _static/gallery/scatter-matplotlib.svg
       .. image:: _static/gallery/value-curves-matplotlib.svg
+      .. image:: _static/gallery/acf-matplotlib.svg
 
 Diagrams
 --------
