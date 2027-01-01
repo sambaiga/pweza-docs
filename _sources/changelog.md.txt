@@ -7,6 +7,10 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `pw.fan`: a forecast as a heavy median inside nested bands that deepen towards the median, with observed values as hollow markers and rulers that write the width of the spread at chosen positions.
+- `pw.density`: a filled density curve for each group with a dashed median line and the group named on its curve, and the numpy kernel density in `pweza.densities`.
+- `uniform=` and `markers=` on `pw.line`, for many lines that carry one meaning and for lines of a few points; `Grammar.end_label` takes `align` (left, centre or right).
+- A guide page of forecast figures (`docs/guide/forecast-figures.md`): the fan, the spread width, a density on two kinds of day, methods against a reference, learned quantile levels and a value for each slot.
 - `ticks=` on `pw.line` for the horizontal axis (`range(0, 25, 6)` for the hours of a day), and whole-number ticks by default for whole-number data. `integer_ticks` and `horizontal_ticks` in `pweza.axes`.
 - `pw.change_bars` leaves the axis out by default and names the reference above the zero line (`axis=True` draws the axis), keeps room only on the side that has a bar, and prints whole percent from 1% up.
 - Presets are named `ocean` (default), `pweza` and `journal`; the constants are `OCEAN`, `OCEAN_STYLE` and `JOURNAL_STYLE`.

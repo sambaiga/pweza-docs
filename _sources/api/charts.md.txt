@@ -7,6 +7,8 @@
 .. autofunction:: pweza.charts.dumbbell.dumbbell
 .. autofunction:: pweza.charts.strip.strip
 .. autofunction:: pweza.charts.changebars.change_bars
+.. autofunction:: pweza.charts.fan.fan
+.. autofunction:: pweza.charts.density.density
 .. autofunction:: pweza.charts.diagnostics.coverage
 .. autofunction:: pweza.charts.diagnostics.pit_ecdf
 ```
@@ -22,6 +24,12 @@
 .. automodule:: pweza.charts.strip
    :members: jittered_positions
    :no-index:
+```
+
+## Density computation
+
+```{eval-rst}
+.. automodule:: pweza.densities
 ```
 
 ## Calibration computation

@@ -1,0 +1,145 @@
+# Forecast figures
+
+Six figures that a forecasting study needs, each drawn in a few lines from synthetic data with the shape of the real
+case: the forecast of one day and the spread round it, the width of that spread at two hours, the distribution of the
+load on two kinds of day, a comparison of methods with the reference, the quantile levels a model chose and how far
+they moved from the fixed ones. Every figure uses the same colours by role, the same line weights and the same type,
+on any of the three engines.
+
+## The forecast of a day
+
+`pw.fan` draws the median as the heavy line and each band as a tint of the subject colour that deepens towards the
+median. The observed load is a row of small hollow markers in the highlight colour, so a reader sees at once where
+the day left the fan. A fan has no legend: name the bands in the caption.
+
+```python
+bands = [("lower_10", "upper_10"), ("lower_25", "upper_25"), ("lower_40", "upper_40")]
+pw.fan(
+    day,
+    "hour",
+    "median",
+    bands=bands,
+    observed="observed",
+    ticks=range(0, 25, 6),
+    xlabel="Hour of the day",
+    ylabel="Net load, kW",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-fan.svg
+:alt: A net-load forecast of one day as a heavy median inside three nested blue bands, with observed loads as orange markers
+:class: pw-figure
+```
+
+## The width of the spread
+
+`widths_at` draws a ruler across the outermost band at chosen hours and writes its width, so that a spread that is
+narrow at night and wide at midday is read as a number and not estimated by eye.
+
+```python
+pw.fan(
+    day,
+    "hour",
+    "median",
+    bands=bands[:1],
+    widths_at=[6, 14],
+    unit="kW",
+    ticks=range(0, 25, 6),
+    xlabel="Hour of the day",
+    ylabel="Net load, kW",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-widths.svg
+:alt: A forecast band with two vertical rulers labelled with the width of the band at 6 and at 14 hours
+:class: pw-figure
+```
+
+## The distribution on two kinds of day
+
+`pw.density` draws one filled curve for each group, a dashed line at its median, and names each group on its curve
+with the median written out. It has no legend and no vertical axis, because the reading is the shape and the gap
+between the medians.
+
+```python
+pw.density(samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW", size="half")
+```
+
+```{image} ../_static/guide/forecast-density.svg
+:alt: Two filled density curves of net load at 14:00, clear days low and cloudy days high, with dashed median lines
+:class: pw-figure
+```
+
+## Methods against a reference
+
+`pw.change_bars` compares methods with one reference on one measure. The name of the reference sits above the zero
+line and the coverage is part of the row label, so a method that wins on the score but not on coverage is seen.
+
+```python
+pw.change_bars(
+    heads, "model", "change", subject="FPQR (98%)", reference="quantile regression", title="Winkler score", size="half"
+)
+```
+
+```{image} ../_static/guide/forecast-heads.svg
+:alt: Horizontal bars of the change in Winkler score against quantile regression for four methods, the first in blue
+:class: pw-figure
+```
+
+## Many levels on one axis
+
+Nine lines that carry one meaning are drawn at one light weight with `uniform=True`, in one colour, and the fixed
+levels they started from are dotted reference lines behind them.
+
+```python
+pw.line(
+    levels,
+    "hour",
+    "level",
+    by="slot",
+    uniform=True,
+    colours=[subject] * 9,
+    reference=[slot / 10 for slot in range(1, 10)],
+    legend=False,
+    unit_interval=True,
+    ticks=range(0, 25, 6),
+    xlabel="Hour of the day",
+    ylabel="Quantile level",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-levels.svg
+:alt: Nine blue lines of learned quantile levels over a day, each near its dotted fixed level
+:class: pw-figure
+```
+
+## A value for each slot
+
+A line of a few points takes `markers=True`, whole-number ticks follow from whole-number data, and `label_ends=True`
+names the lines on the figure. The dotted line at one is the reference.
+
+```python
+pw.line(
+    ratios,
+    "slot",
+    "ratio",
+    by="dataset",
+    subject="Dataset A",
+    markers=True,
+    reference=1.0,
+    from_zero=True,
+    label_ends=True,
+    legend=False,
+    xlabel="Quantile slot",
+    ylabel="Dispersion ratio",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-dispersion.svg
+:alt: Two lines with markers of the dispersion ratio at nine quantile slots, named at their ends
+:class: pw-figure
+```
