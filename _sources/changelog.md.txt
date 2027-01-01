@@ -41,6 +41,10 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - Diagram primitives: curved arrows, dimension brackets, leader lines, dashed lines, icon badges, cards, pills, a plot area with data coordinates, vector gradients, `fit_size`, panel `crop`, and a millimetre canvas (`unit="mm"`).
 - The logo generator, the stylesheet tokens and these documentation pages.
 
+### Changed
+
+- New logo: a letter p whose bowl is the octopus head, drawn as flat geometry with one orange eye. The set gains a stacked lockup, one-colour marks and a dark icon, and `icon-light.svg` is removed.
+
 ### Fixed
 
 - Code blocks of the documentation are set at 88 characters, the width of the page, so none scrolls sideways; a test keeps them that way.
