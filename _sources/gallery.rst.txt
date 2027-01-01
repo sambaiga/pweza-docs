@@ -30,6 +30,9 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/significance-letsplot.svg
       .. image:: _static/gallery/coverage-width-letsplot.svg
       .. image:: _static/gallery/bar-rescaled-letsplot.svg
+      .. image:: _static/gallery/histogram-letsplot.svg
+      .. image:: _static/gallery/scatter-letsplot.svg
+      .. image:: _static/gallery/value-curves-letsplot.svg
 
    .. tab-item:: plotnine
 
@@ -50,6 +53,9 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/significance-plotnine.svg
       .. image:: _static/gallery/coverage-width-plotnine.svg
       .. image:: _static/gallery/bar-rescaled-plotnine.svg
+      .. image:: _static/gallery/histogram-plotnine.svg
+      .. image:: _static/gallery/scatter-plotnine.svg
+      .. image:: _static/gallery/value-curves-plotnine.svg
 
    .. tab-item:: matplotlib
 
@@ -70,6 +76,9 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/significance-matplotlib.svg
       .. image:: _static/gallery/coverage-width-matplotlib.svg
       .. image:: _static/gallery/bar-rescaled-matplotlib.svg
+      .. image:: _static/gallery/histogram-matplotlib.svg
+      .. image:: _static/gallery/scatter-matplotlib.svg
+      .. image:: _static/gallery/value-curves-matplotlib.svg
 
 Diagrams
 --------

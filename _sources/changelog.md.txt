@@ -7,6 +7,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Three charts: `pw.histogram` (counts in equal bins with a dashed expected level, such as the uniform level for a p-value or a probability integral transform), `pw.scatter` (hollow markers by group, a highlighted subset and a diagonal of agreement) and `pw.value_curves` (relative value against the cost-loss ratio, with the best ratio of each curve marked). All draw on the three engines and are in the gallery.
+
 - Examples page "Diagrams from courses, reviews and studies": seven block diagrams (a project workflow, a time split, a gate with a way back, a data contract, the records of a review, a funnel of checks and a recommendation from past cases) rebuilt with `pw.flow`, `pw.contrast`, `pw.flowchart`, `pw.stack` and `pw.procedure`.
 
 - The shared diagnostics of the experiment repositories as general charts: `pw.forest` (estimates with intervals, a printed column, the two sides of the reference and an optional noise bar), `pw.reliability`, `pw.folds` (the windows of every fold on a time axis) and `pw.coverage_width`. Their data work is in `pweza.summaries`: `extremes`, `rescale` and `with_mean`, each tested against the loops they replace.

@@ -700,6 +700,48 @@ by <a class="reference internal" href="backtests.html#reducing-scores-to-a-figur
 </pre></div>
 </div>
 <img alt="A heatmap of the skill over persistence of three models at four forecast horizons" class="pw-figure" src="../_images/heatmap-letsplot.svg" />
+</section>
+<section id="agreement-between-two-measures">
+<h2>Agreement between two measures<a class="headerlink" href="#agreement-between-two-measures" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.scatter</span></code> draws one hollow marker for each row. With <code class="docutils literal notranslate"><span class="pre">identity=True</span></code> it draws the dotted diagonal on which the two
+columns agree and gives both axes the same limits, so the plotting area is square and the distance of a marker from the
+diagonal is its error. <code class="docutils literal notranslate"><span class="pre">by</span></code> colours the markers by group and names each group once, above its highest marker, so the
+chart has no legend. A <code class="docutils literal notranslate"><span class="pre">highlight</span></code> column of booleans draws the rows to notice filled in the highlight colour, and no
+group then takes that colour.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+    <span class="n">days</span><span class="p">,</span>
+    <span class="s2">"observed"</span><span class="p">,</span>
+    <span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"day_type"</span><span class="p">,</span>
+    <span class="n">highlight</span><span class="o">=</span><span class="s2">"large_error"</span><span class="p">,</span>
+    <span class="n">identity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Observed peak load (kW)"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Forecast peak load (kW)"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Forecast against observed peak load of weekdays and weekends as hollow markers along a dotted diagonal, with the days of largest error filled in orange" class="pw-figure" src="../_images/scatter-letsplot.svg" />
+<p>A row with a missing value is left out, and a frame with no complete row raises an error.</p>
+</section>
+<section id="value-against-the-cost-loss-ratio">
+<h2>Value against the cost-loss ratio<a class="headerlink" href="#value-against-the-cost-loss-ratio" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.value_curves</span></code> draws the relative value of each forecast against the cost-loss ratio of the user: the cost of
+acting on a warning divided by the loss that the warning prevents. A user whose ratio is near the chance of the event
+gains little from a forecast and a user far from it gains more, so the value of a forecast is a curve and not a
+number. The dotted line at zero is the value of the climatology; a curve below it is worse than no forecast. The best
+ratio of each curve is one point in the highlight colour, each curve is named at its right end, and the ratio axis is
+logarithmic unless <code class="docutils literal notranslate"><span class="pre">log=False</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">value_curves</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">,</span>
+    <span class="s2">"ratio"</span><span class="p">,</span>
+    <span class="s2">"value"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Cost-loss ratio"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Three curves of relative value against the cost-loss ratio on a logarithmic axis, the neural model highest, each with its best ratio marked in orange" class="pw-figure" src="../_images/value-curves-letsplot.svg" />
+<p>The value is one for a perfect forecast. A ratio at or below zero on a logarithmic axis raises an error.</p>
 <p>See the <a class="reference internal" href="../gallery.html"><span class="std std-doc">gallery</span></a> for each chart on each engine.</p>
 </section>
 </section>
@@ -757,6 +799,8 @@ by <a class="reference internal" href="backtests.html#reducing-scores-to-a-figur
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effects-with-their-intervals">Effects with their intervals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-methods-differ">Which methods differ</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmaps-and-their-scales">Heatmaps and their scales</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-between-two-measures">Agreement between two measures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-against-the-cost-loss-ratio">Value against the cost-loss ratio</a></li>
 </ul>
   </nav></div>
 

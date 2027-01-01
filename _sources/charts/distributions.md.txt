@@ -1,8 +1,8 @@
 # Distributions
 
 A distribution chart shows the shape of an error or a score for each group, not only its mean. Use a density for a
-few groups compared in one picture, a ridgeline for many groups ordered by median, and a strip when every
-observation matters.
+few groups compared in one picture, a ridgeline for many groups ordered by median, a strip when every
+observation matters, and a histogram when the counts in the bins are the reading.
 
 ## Density on two kinds of day
 
@@ -63,6 +63,33 @@ dotted level.
 :alt: A strip chart of fold errors by model
 :class: pw-figure
 ```
+
+## Histogram
+
+`pw.histogram` counts one column in equal bins and draws the counts as pale bars with a gap of the background between
+them. `expected="uniform"` draws the count that each bin would hold under a uniform distribution as a dashed line, and
+a number draws that count. It is the check of a p-value or a probability integral transform: bars that follow the
+dashed line are uniform, a rise at both ends means the intervals are too narrow, and a rise in the middle means they
+are too wide. `span` fixes the lowest and highest value so that several histograms share their bins.
+
+```python
+pw.histogram(
+    pit,
+    "pit",
+    bins=10,
+    span=(0, 1),
+    expected="uniform",
+    expected_label="Uniform",
+    xlabel="Probability integral transform",
+)
+```
+
+```{image} ../_static/gallery/histogram-letsplot.svg
+:alt: A histogram of probability integral transform values in ten bins, higher at both ends than a dashed uniform level, which means intervals that are too narrow
+:class: pw-figure
+```
+
+A histogram needs at least two values, and missing values are not counted.
 
 ## See also
 

@@ -541,8 +541,8 @@
   <section class="tex2jax_ignore mathjax_ignore" id="distributions">
 <h1>Distributions<a class="headerlink" href="#distributions" title="Link to this heading">#</a></h1>
 <p>A distribution chart shows the shape of an error or a score for each group, not only its mean. Use a density for a
-few groups compared in one picture, a ridgeline for many groups ordered by median, and a strip when every
-observation matters.</p>
+few groups compared in one picture, a ridgeline for many groups ordered by median, a strip when every
+observation matters, and a histogram when the counts in the bins are the reading.</p>
 <section id="density-on-two-kinds-of-day">
 <h2>Density on two kinds of day<a class="headerlink" href="#density-on-two-kinds-of-day" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.density</span></code> draws one filled curve for each group, a dashed line at its median, and names each group on its curve with
@@ -586,6 +586,27 @@ with a share near 100 % is a level at which the forecast can be acted on.</p>
 the errors of a few folds or days, where a density would invent a shape from a handful of points. <code class="docutils literal notranslate"><span class="pre">reference</span></code> draws a
 dotted level.</p>
 <img alt="A strip chart of fold errors by model" class="pw-figure" src="../_images/strip-letsplot.svg" />
+</section>
+<section id="histogram">
+<h2>Histogram<a class="headerlink" href="#histogram" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.histogram</span></code> counts one column in equal bins and draws the counts as pale bars with a gap of the background between
+them. <code class="docutils literal notranslate"><span class="pre">expected=&quot;uniform&quot;</span></code> draws the count that each bin would hold under a uniform distribution as a dashed line, and
+a number draws that count. It is the check of a p-value or a probability integral transform: bars that follow the
+dashed line are uniform, a rise at both ends means the intervals are too narrow, and a rise in the middle means they
+are too wide. <code class="docutils literal notranslate"><span class="pre">span</span></code> fixes the lowest and highest value so that several histograms share their bins.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span>
+    <span class="n">pit</span><span class="p">,</span>
+    <span class="s2">"pit"</span><span class="p">,</span>
+    <span class="n">bins</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">span</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">expected</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">,</span>
+    <span class="n">expected_label</span><span class="o">=</span><span class="s2">"Uniform"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Probability integral transform"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A histogram of probability integral transform values in ten bins, higher at both ends than a dashed uniform level, which means intervals that are too narrow" class="pw-figure" src="../_images/histogram-letsplot.svg" />
+<p>A histogram needs at least two values, and missing values are not counted.</p>
 </section>
 <section id="see-also">
 <h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
@@ -646,6 +667,7 @@ dotted level.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-on-two-kinds-of-day">Density on two kinds of day</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ridgeline-across-levels">Ridgeline across levels</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strip">Strip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#histogram">Histogram</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>
   </nav></div>

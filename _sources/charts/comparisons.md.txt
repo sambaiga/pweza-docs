@@ -191,4 +191,58 @@ pw.heatmap(
 :class: pw-figure
 ```
 
+## Agreement between two measures
+
+`pw.scatter` draws one hollow marker for each row. With `identity=True` it draws the dotted diagonal on which the two
+columns agree and gives both axes the same limits, so the plotting area is square and the distance of a marker from the
+diagonal is its error. `by` colours the markers by group and names each group once, above its highest marker, so the
+chart has no legend. A `highlight` column of booleans draws the rows to notice filled in the highlight colour, and no
+group then takes that colour.
+
+```python
+pw.scatter(
+    days,
+    "observed",
+    "forecast",
+    by="day_type",
+    highlight="large_error",
+    identity=True,
+    xlabel="Observed peak load (kW)",
+    ylabel="Forecast peak load (kW)",
+)
+```
+
+```{image} ../_static/gallery/scatter-letsplot.svg
+:alt: Forecast against observed peak load of weekdays and weekends as hollow markers along a dotted diagonal, with the days of largest error filled in orange
+:class: pw-figure
+```
+
+A row with a missing value is left out, and a frame with no complete row raises an error.
+
+## Value against the cost-loss ratio
+
+`pw.value_curves` draws the relative value of each forecast against the cost-loss ratio of the user: the cost of
+acting on a warning divided by the loss that the warning prevents. A user whose ratio is near the chance of the event
+gains little from a forecast and a user far from it gains more, so the value of a forecast is a curve and not a
+number. The dotted line at zero is the value of the climatology; a curve below it is worse than no forecast. The best
+ratio of each curve is one point in the highlight colour, each curve is named at its right end, and the ratio axis is
+logarithmic unless `log=False`.
+
+```python
+pw.value_curves(
+    value,
+    "ratio",
+    "value",
+    by="model",
+    xlabel="Cost-loss ratio",
+)
+```
+
+```{image} ../_static/gallery/value-curves-letsplot.svg
+:alt: Three curves of relative value against the cost-loss ratio on a logarithmic axis, the neural model highest, each with its best ratio marked in orange
+:class: pw-figure
+```
+
+The value is one for a perfect forecast. A ratio at or below zero on a logarithmic axis raises an error.
+
 See the [gallery](../gallery.rst) for each chart on each engine.
