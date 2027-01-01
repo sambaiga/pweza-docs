@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Diagrams from courses, reviews and studies &#8212; pweza</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=465fbeba" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e4bd5a7d" />
+    <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=22840dfd"></script>
+    <script>let toggleHintShow = 'Show';</script>
+    <script>let toggleHintHide = 'Hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/diagrams';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Defence slides" href="defence-slides.html" />
+    <link rel="prev" title="Backtest diagnostics" href="backtest-diagnostics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="pweza"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="pweza"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="dropdown pw-version-wrapper">
+  <button
+    class="btn dropdown-toggle pw-version-button"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="pweza version 0.1.0"
+  >
+    <span>v0.1.0</span>
+    <span class="pw-alpha-pill">alpha</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end pw-version-menu">
+    <p><strong>pweza 0.1.0</strong> is in alpha. The API may change before 1.0.</p>
+    <a href="../changelog.html">View the changelog</a>
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sambaiga/pweza" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" class="icon-link-image" alt="GitHub"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/pweza/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam-fill.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="dropdown pw-version-wrapper">
+  <button
+    class="btn dropdown-toggle pw-version-button"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="pweza version 0.1.0"
+  >
+    <span>v0.1.0</span>
+    <span class="pw-alpha-pill">alpha</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end pw-version-menu">
+    <p><strong>pweza 0.1.0</strong> is in alpha. The API may change before 1.0.</p>
+    <a href="../changelog.html">View the changelog</a>
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sambaiga/pweza" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" class="icon-link-image" alt="GitHub"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/pweza/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam-fill.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="forecast-figures.html">A forecast study in figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backtest-diagnostics.html">Backtest diagnostics</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Diagrams from courses, reviews and studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="defence-slides.html">Defence slides</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Diagrams from courses, reviews and studies</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="diagrams-from-courses-reviews-and-studies">
+<h1>Diagrams from courses, reviews and studies<a class="headerlink" href="#diagrams-from-courses-reviews-and-studies" title="Link to this heading">#</a></h1>
+<p>A diagram explains a procedure or a choice that a chart cannot show: the order of the steps of a project, a rule
+that guards a commit, the records a review keeps at each stage. These seven diagrams were drawn for a teaching
+course on machine learning practice, a systematic review and a study of case-based recommendation. Each is rebuilt
+here in a few lines of pweza, with the same colours by role, the same type and the same card shapes as the charts, so
+a diagram and a chart on one page look like one document.</p>
+<p>Every diagram draws with matplotlib whichever engine the charts use, takes the names of
+<a class="reference external" href="https://icons.getbootstrap.com/">Bootstrap icons</a>, and keeps to six blocks or fewer, so that the type stays legible at
+the width of a page. The highlight colour marks the one step to notice, as it marks the one point in a chart.</p>
+<section id="the-steps-of-a-project">
+<h2>The steps of a project<a class="headerlink" href="#the-steps-of-a-project" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.flow</span></code> draws steps from left to right joined by arrows that may carry a word. Mark with <code class="docutils literal notranslate"><span class="pre">highlight</span></code> the step where
+the reader should act: here the evaluation, which decides whether to return to an earlier step.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">flow</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="s2">"Frame the problem"</span><span class="p">,</span>
+        <span class="s2">"Prepare the data"</span><span class="p">,</span>
+        <span class="s2">"Select a model"</span><span class="p">,</span>
+        <span class="s2">"Train"</span><span class="p">,</span>
+        <span class="s2">"Evaluate"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">icons</span><span class="o">=</span><span class="p">[</span>
+        <span class="s2">"bullseye"</span><span class="p">,</span>
+        <span class="s2">"database"</span><span class="p">,</span>
+        <span class="s2">"diagram-3"</span><span class="p">,</span>
+        <span class="s2">"gear"</span><span class="p">,</span>
+        <span class="s2">"graph-up-arrow"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">highlight</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">links</span><span class="o">=</span><span class="p">[</span><span class="s2">"gather"</span><span class="p">,</span> <span class="s2">"choose"</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"The steps of a forecasting project"</span><span class="p">,</span>
+    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Evaluation decides whether to return to an earlier step"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">6.6</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Five blocks from framing the problem to evaluating, joined by arrows labelled gather, choose, fit and score, with the evaluation block in orange" class="pw-figure" src="../_images/diagram-workflow.svg" />
+</section>
+<section id="two-ways-to-split-a-time-series">
+<h2>Two ways to split a time series<a class="headerlink" href="#two-ways-to-split-a-time-series" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.contrast</span></code> sets two layouts side by side under a heading and a verdict each. It suits a comparison that the
+reader should settle at a glance, here why a random split is wrong for data in time order: a shuffled split lets the
+future leak into training, while a temporal split makes the test set the model’s future.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams.arrange</span><span class="w"> </span><span class="kn">import</span> <span class="n">flow_layout</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">contrast</span><span class="p">(</span>
+    <span class="n">flow_layout</span><span class="p">([</span><span class="s2">"Shuffled rows"</span><span class="p">,</span> <span class="s2">"Train and test mixed"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.2</span><span class="p">),</span>
+    <span class="n">flow_layout</span><span class="p">([</span><span class="s2">"Ordered in time"</span><span class="p">,</span> <span class="s2">"Train, then test"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.2</span><span class="p">),</span>
+    <span class="n">headings</span><span class="o">=</span><span class="p">(</span><span class="s2">"Random split"</span><span class="p">,</span> <span class="s2">"Temporal split"</span><span class="p">),</span>
+    <span class="n">verdicts</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"The future leaks into training"</span><span class="p">,</span>
+        <span class="s2">"The test set is the model's future"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">tones</span><span class="o">=</span><span class="p">(</span><span class="s2">"highlight"</span><span class="p">,</span> <span class="s2">"subject"</span><span class="p">),</span>
+    <span class="n">gap</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Two pairs of blocks side by side, a random split in orange that leaks the future and a temporal split in blue that keeps time order" class="pw-figure" src="../_images/diagram-split.svg" />
+</section>
+<section id="a-gate-with-a-way-back">
+<h2>A gate with a way back<a class="headerlink" href="#a-gate-with-a-way-back" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.flowchart</span></code> draws a spine of stages going down with a card for each stage on the right. A stage of kind <code class="docutils literal notranslate"><span class="pre">check</span></code>
+takes the highlight colour because it is a decision, not data, and <code class="docutils literal notranslate"><span class="pre">exits</span></code> draws the way back when the check fails.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stage</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">flowchart</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Stage</span><span class="p">(</span>
+            <span class="s2">"Commit"</span><span class="p">,</span> <span class="s2">"git"</span><span class="p">,</span> <span class="s2">"work"</span><span class="p">,</span> <span class="s2">"Stage and commit"</span><span class="p">,</span> <span class="s2">"git commit -m"</span>
+        <span class="p">),</span>
+        <span class="n">Stage</span><span class="p">(</span>
+            <span class="s2">"Hooks"</span><span class="p">,</span>
+            <span class="s2">"shield-check"</span><span class="p">,</span>
+            <span class="s2">"check"</span><span class="p">,</span>
+            <span class="s2">"Run the hooks"</span><span class="p">,</span>
+            <span class="s2">"Format, lint, types"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Stage</span><span class="p">(</span>
+            <span class="s2">"Sealed"</span><span class="p">,</span>
+            <span class="s2">"check2-circle"</span><span class="p">,</span>
+            <span class="s2">"result"</span><span class="p">,</span>
+            <span class="s2">"Commit recorded"</span><span class="p">,</span>
+            <span class="s2">"Clean code and a valid message"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">exits</span><span class="o">=</span><span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Fix"</span><span class="p">,</span> <span class="s2">"the hook failed"</span><span class="p">)},</span>
+    <span class="n">branches</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A flowchart of three stages, commit, hooks and sealed, with a way back from the hooks to a fix when a hook fails" class="pw-figure" src="../_images/diagram-gates.svg" />
+</section>
+<section id="a-contract-before-the-analysis">
+<h2>A contract before the analysis<a class="headerlink" href="#a-contract-before-the-analysis" title="Link to this heading">#</a></h2>
+<p>Three blocks are enough for a rule that a reader should remember: data are checked against a schema before any
+analysis runs. The word on each arrow names what happens between the blocks.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">flow</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">"Raw frame"</span><span class="p">,</span> <span class="s2">"Schema"</span><span class="p">,</span> <span class="s2">"Validated frame"</span><span class="p">],</span>
+    <span class="n">icons</span><span class="o">=</span><span class="p">[</span><span class="s2">"table"</span><span class="p">,</span> <span class="s2">"file-earmark-check"</span><span class="p">,</span> <span class="s2">"check2-circle"</span><span class="p">],</span>
+    <span class="n">highlight</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">links</span><span class="o">=</span><span class="p">[</span><span class="s2">"validate"</span><span class="p">,</span> <span class="s2">"pass"</span><span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"A schema is a contract"</span><span class="p">,</span>
+    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Types and bounds are stated before any analysis runs"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Three blocks, a raw frame, a schema in orange and a validated frame, joined by arrows labelled validate and pass" class="pw-figure" src="../_images/diagram-contract.svg" />
+</section>
+<section id="records-kept-at-each-stage-of-a-review">
+<h2>Records kept at each stage of a review<a class="headerlink" href="#records-kept-at-each-stage-of-a-review" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.stack</span></code> draws layers from top to bottom with arrows that point down, and a word on each arrow is a natural place
+for the number of records that the step removes. The last layer takes the highlight colour because it is the result.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="s2">"Records identified"</span><span class="p">,</span>
+        <span class="s2">"Duplicates removed"</span><span class="p">,</span>
+        <span class="s2">"Titles screened"</span><span class="p">,</span>
+        <span class="s2">"Full texts read"</span><span class="p">,</span>
+        <span class="s2">"Studies appraised"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">highlight</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">icons</span><span class="o">=</span><span class="p">[</span><span class="s2">"search"</span><span class="p">,</span> <span class="s2">"files"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">,</span> <span class="s2">"file-earmark-text"</span><span class="p">,</span> <span class="s2">"award"</span><span class="p">],</span>
+    <span class="n">links</span><span class="o">=</span><span class="p">[</span>
+        <span class="s2">"148 duplicates"</span><span class="p">,</span>
+        <span class="s2">"1,182 excluded"</span><span class="p">,</span>
+        <span class="s2">"19 not relevant"</span><span class="p">,</span>
+        <span class="s2">"34 below the bar"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"From records to studies"</span><span class="p">,</span>
+    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Each step removes the records that fail its criterion"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Five layers from records identified to studies appraised, with the number of records removed written on each arrow and the last layer in orange" class="pw-figure" src="../_images/diagram-screening.svg" />
+</section>
+<section id="a-funnel-of-checks">
+<h2>A funnel of checks<a class="headerlink" href="#a-funnel-of-checks" title="Link to this heading">#</a></h2>
+<p>A stack also draws a funnel in which each check narrows the candidates to one. Here six checks choose the number of
+groups of a clustering, and the last, a required excess over chance, is the gate that the choice must pass.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="s2">"Test the data for groups"</span><span class="p">,</span>
+        <span class="s2">"Build the candidate partitions"</span><span class="p">,</span>
+        <span class="s2">"Drop groups below the minimum size"</span><span class="p">,</span>
+        <span class="s2">"Rank the candidates by six indices"</span><span class="p">,</span>
+        <span class="s2">"Check the stability of the choice"</span><span class="p">,</span>
+        <span class="s2">"Require an excess over chance"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">highlight</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">icons</span><span class="o">=</span><span class="p">[</span>
+        <span class="s2">"funnel"</span><span class="p">,</span>
+        <span class="s2">"diagram-3"</span><span class="p">,</span>
+        <span class="s2">"scissors"</span><span class="p">,</span>
+        <span class="s2">"list-ol"</span><span class="p">,</span>
+        <span class="s2">"arrow-repeat"</span><span class="p">,</span>
+        <span class="s2">"shield-check"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Choosing the number of groups"</span><span class="p">,</span>
+    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"The candidates narrow to one"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Six layers from testing the data for groups to requiring an excess over chance, the last in orange" class="pw-figure" src="../_images/diagram-groups.svg" />
+</section>
+<section id="four-steps-with-a-sentence-each">
+<h2>Four steps with a sentence each<a class="headerlink" href="#four-steps-with-a-sentence-each" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.procedure</span></code> draws cards in a row, each with an icon, a number, a title and a caption. Use it when each step needs a
+sentence of explanation: here a recommendation made from past cases.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Step</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">procedure</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Step</span><span class="p">(</span>
+            <span class="s2">"lightning-charge"</span><span class="p">,</span>
+            <span class="s2">"Describe"</span><span class="p">,</span>
+            <span class="s2">"The feeder at midday: its load, its voltage and its "</span>
+            <span class="s2">"tariff."</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Step</span><span class="p">(</span>
+            <span class="s2">"search"</span><span class="p">,</span>
+            <span class="s2">"Retrieve"</span><span class="p">,</span>
+            <span class="s2">"The most similar cases already solved, by demand shape."</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Step</span><span class="p">(</span>
+            <span class="s2">"sort-down"</span><span class="p">,</span>
+            <span class="s2">"Rank"</span><span class="p">,</span>
+            <span class="s2">"The riskiest queries first, by the estimated severity."</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Step</span><span class="p">(</span>
+            <span class="s2">"check2-circle"</span><span class="p">,</span>
+            <span class="s2">"Recommend"</span><span class="p">,</span>
+            <span class="s2">"The action of least expected cost for the case."</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Recommending an action from past cases"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Four cards in a row numbered one to four, describe, retrieve, rank and recommend, each with an icon and a sentence" class="pw-figure" src="../_images/diagram-recommend.svg" />
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../guide/diagrams.html"><span class="std std-doc">Diagrams</span></a> lists every diagram function, the canvas and the units.</p></li>
+<li><p><a class="reference internal" href="../gallery.html"><span class="std std-doc">Gallery</span></a> shows each diagram once with the default content.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="backtest-diagnostics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Backtest diagnostics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="defence-slides.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Defence slides</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-steps-of-a-project">The steps of a project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-ways-to-split-a-time-series">Two ways to split a time series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-gate-with-a-way-back">A gate with a way back</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-contract-before-the-analysis">A contract before the analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#records-kept-at-each-stage-of-a-review">Records kept at each stage of a review</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-funnel-of-checks">A funnel of checks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-steps-with-a-sentence-each">Four steps with a sentence each</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, sambaiga.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

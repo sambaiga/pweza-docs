@@ -125,3 +125,6 @@ html[data-theme="dark"] .pw-primary:hover { background: #FFFFFF; }
 .pw-alpha-pill { margin-left: 0.4rem; padding: 0 0.45rem; font-size: 0.68rem; border-radius: 999px; background: var(--pw-highlight-deep); color: #FFFFFF; }
 html[data-theme="dark"] .pw-alpha-pill { color: #0F172A; }
 .pw-version-menu { padding: 0.8rem 1rem; min-width: 15rem; font-size: 0.82rem; }
+
+/* Code wraps inside its box, so a long line is never cut off or scrolled sideways, on a phone as on a desktop. */
+div.highlight pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
