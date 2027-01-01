@@ -794,6 +794,36 @@ files are for looking at, so check them by eye as well as with <a class="referen
 </dl>
 </dd></dl>
 
+<p id="module-pweza.repel">Move the text labels of a matplotlib figure apart so that none overlaps another or a point.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.repel.repel">
+<span class="sig-prename descclassname"><span class="pre">pweza.repel.</span></span><span class="sig-name descname"><span class="pre">repel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.repel.repel" title="Link to this definition">#</a></dt>
+<dd><p>Move apart the labels written on the axes of a matplotlib figure, and draw a thin line to each one moved.</p>
+<p>The labels are the texts that the chart wrote on its axes, such as the names of groups in a scatter chart or the
+labels at the ends of lines; the titles, the ticks and the legend keep their places. The figure is changed in
+place and returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>figure</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a></span>) – A matplotlib figure, for example <code class="docutils literal notranslate"><span class="pre">pw.scatter(...,</span> <span class="pre">backend=&quot;matplotlib&quot;)</span></code>.</p></li>
+<li><p><strong>iterations</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – The most steps the search takes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The same figure.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="#pweza.errors.EngineNotInstalledError" title="pweza.errors.EngineNotInstalledError"><strong>EngineNotInstalledError</strong></a> – If adjustText is not installed; <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'pweza[labels]'</span></code>.</p></li>
+<li><p><a class="reference internal" href="#pweza.errors.UnsupportedFeatureError" title="pweza.errors.UnsupportedFeatureError"><strong>UnsupportedFeatureError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">figure</span></code> is not a matplotlib figure.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <p id="module-pweza.provenance">Provenance of a saved figure: which pweza and engine drew it, and what the author says it was made from.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.provenance.record">
@@ -920,6 +950,7 @@ files are for looking at, so check them by eye as well as with <a class="referen
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.lint.check_folder"><code class="docutils literal notranslate"><span class="pre">check_folder()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.lint.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.preview.preview"><code class="docutils literal notranslate"><span class="pre">preview()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.repel.repel"><code class="docutils literal notranslate"><span class="pre">repel()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.provenance.record"><code class="docutils literal notranslate"><span class="pre">record()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.provenance.embed"><code class="docutils literal notranslate"><span class="pre">embed()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.provenance.read"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>

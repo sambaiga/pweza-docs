@@ -528,10 +528,18 @@
 <li><p>The legend of <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> wraps to a second row when the series names are too long for one row at the figure width, so a long name is no longer clipped at half width (<code class="docutils literal notranslate"><span class="pre">legend_rows</span></code> in <code class="docutils literal notranslate"><span class="pre">pweza.charts.preparation</span></code>; all three engines).</p></li>
 </ul>
 </section>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">print</span></code> extra (scienceplots) is removed because no code used it; the <code class="docutils literal notranslate"><span class="pre">journal</span></code> preset is the print style.</p></li>
+</ul>
+</section>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pweza.repel.repel</span></code> moves the text labels of a matplotlib figure apart with adjustText, behind the <code class="docutils literal notranslate"><span class="pre">labels</span></code> extra.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pw.horizons</span></code> draws forecast horizons along a line of time, each with an icon, a name and the decision it serves.</p></li>
+<li><p>A size gate, <code class="docutils literal notranslate"><span class="pre">scripts/check_size.py</span></code>: no module over 1000 lines and no function over 150, run by <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check</span></code>, the pre-push hook and CI; <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check</span></code> now also runs the docstring gate.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pw.information</span></code> now draws one lane for each kind of input, with the look-back window, the horizon and the origin; an input is seen, forecast, unseen or absent on each side of the origin.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pw.tree</span></code> draws nodes with an <code class="docutils literal notranslate"><span class="pre">icon</span></code> as discs and names the levels with <code class="docutils literal notranslate"><span class="pre">levels=</span></code>; <code class="docutils literal notranslate"><span class="pre">pw.strategy</span></code> draws a series with its forecasts, the spans of the direct strategy and the hops and accumulating error of the recursive one.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pw.chain</span></code> draws a chain of sites with goods moving forward and orders, each a demand to forecast, moving back; the feeder and supply chain examples use it instead of <code class="docutils literal notranslate"><span class="pre">pw.flow</span></code>.</p></li>
@@ -677,6 +685,7 @@
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Fixed</a></li>

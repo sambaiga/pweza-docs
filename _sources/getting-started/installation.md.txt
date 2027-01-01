@@ -15,8 +15,7 @@ pip install "pweza[all]"          # every engine and the helpers
 | `letsplot`, `plotnine`, `matplotlib` | the engine and pandas | drawing with that engine |
 | `tables` | Great Tables | tables in the family style |
 | `export` | pillow and cairosvg | saving a lets-plot figure as PNG |
-| `print` | scienceplots | journal print styles |
-| `labels` | adjustText | labels that do not overlap |
+| `labels` | adjustText | `pweza.repel.repel`, which moves the labels of a matplotlib figure apart |
 
 ```{note}
 A chart asked to use an engine that is not installed raises `EngineNotInstalledError`, whose message gives

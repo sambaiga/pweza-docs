@@ -11,9 +11,15 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - The documentation pages no longer carry the logo: the navigation bar shows the name as text and the landing page opens on its tagline. The favicon and the README keep the mark.
 - The legend of `pw.line` wraps to a second row when the series names are too long for one row at the figure width, so a long name is no longer clipped at half width (`legend_rows` in `pweza.charts.preparation`; all three engines).
 
+### Removed
+
+- The `print` extra (scienceplots) is removed because no code used it; the `journal` preset is the print style.
+
 ### Added
 
+- `pweza.repel.repel` moves the text labels of a matplotlib figure apart with adjustText, behind the `labels` extra.
 - `pw.horizons` draws forecast horizons along a line of time, each with an icon, a name and the decision it serves.
+- A size gate, `scripts/check_size.py`: no module over 1000 lines and no function over 150, run by `make check`, the pre-push hook and CI; `make check` now also runs the docstring gate.
 - `pw.information` now draws one lane for each kind of input, with the look-back window, the horizon and the origin; an input is seen, forecast, unseen or absent on each side of the origin.
 - `pw.tree` draws nodes with an `icon` as discs and names the levels with `levels=`; `pw.strategy` draws a series with its forecasts, the spans of the direct strategy and the hops and accumulating error of the recursive one.
 - `pw.chain` draws a chain of sites with goods moving forward and orders, each a demand to forecast, moving back; the feeder and supply chain examples use it instead of `pw.flow`.
