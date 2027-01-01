@@ -57,7 +57,7 @@ diagrams in its branding, so one set of components serves every project.
 
 ## Units
 
-A canvas is measured in inches by default. Books and slides author their diagrams in millimetres, so
+A canvas is measured in inches by default. Reports and slides author their diagrams in millimetres, so
 `pw.canvas(158, 62, unit="mm")` makes an axes whose data units are millimetres and draws the same shapes, sized by
 the same rules. `pweza.diagrams.millimetres_to_inches` and `inches_to_millimetres` convert lengths. The builders take
 `scale=25.4` when you give them a millimetre axes of your own.

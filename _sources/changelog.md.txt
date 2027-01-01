@@ -11,7 +11,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - Colour scales of the palette (`palette.scale`: `sequential`, `diverging`, `worst_best`, `coverage`), `palette.significance` for a significance matrix, `colour.sample`, and `scale=` and `centre=` on `pw.heatmap`. A scale with a centre is symmetric about it.
 - Import layers enforced by import-linter (`make layers`, CI and the pre-push hook), and a contributing guide that states the layers, where new code goes and how tests mirror the package.
 - Colour maths in pure numpy: OKLab conversion, WCAG contrast, colour-vision simulation, tints, blends and ramps.
-- The role palette with the `book` and `pweza` presets, `Style`, and `use`, `using` and `reset`.
+- The role palette with the `standard` and `pweza` presets, `Style`, and `use`, `using` and `reset`.
 - The grammar engine (lets-plot and plotnine) and the matplotlib engine.
 - The `line`, `bar`, `heatmap`, `dumbbell` and `strip` charts, and `pw.save`.
 - `pw.table` and `pw.metrics`, the Great Tables theme in palette roles, with the best value of each metric marked.
@@ -19,8 +19,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - `pw.procedure`, `pw.flowchart` and `pw.contrast`, with sketch regions that the caller draws into, and a `gap` option for `pw.flow`.
 - `pw.lanes`, `pw.timeline`, `pw.nested` and `pw.gauge`, and the `Shape` component (ellipse, bar, wedge) that draws them.
 - Sizes `two_thirds` and `third`, a size given as a fraction of the text width, and an `aspect` argument on every chart. The figure grows around a plotting area of a fixed shape (`pweza.sizes.panel`), so a legend or a title never squashes the plot; the aspect by kind of chart is set in the style (`Style.aspects`), 2:1 for a line chart.
-- The book type scale: `Style.label_size` 8 pt, `note_size` 7 pt and `title_size` 9.5 pt, enlarged by `Style.scaled` for a slide or a phone, and the `thesis` preset.
-- The line chart follows the book's rules: `subject`, `dashed`, `points`, `reference`, `from_zero` and `unit_interval`, round axis limits (`pweza.axes.nice_limits`, ported from the fpqr axis rule), a 2:1 plot area, one legend row whose keys show colour, dash and weight; `pw.save(..., alt=...)` writes alt text into an SVG; a long axis title raises a warning.
+- The standard type scale: `Style.label_size` 8 pt, `note_size` 7 pt and `title_size` 9.5 pt, enlarged by `Style.scaled` for a slide or a phone, and the `thesis` preset.
+- The line chart follows the standard rules: `subject`, `dashed`, `points`, `reference`, `from_zero` and `unit_interval`, round axis limits (`pweza.axes.nice_limits`, ported from the fpqr axis rule), a 2:1 plot area, one legend row whose keys show colour, dash and weight; `pw.save(..., alt=...)` writes alt text into an SVG; a long axis title raises a warning.
 - The typefaces of both presets ship with pweza (Libre Franklin, Jost, Inter, Poppins), a `heading_font` for titles, line weights `subject_width`, `second_width` and `context_width`, the six-colour `palette.clusters`, `palette.colouring` and `palette.readable`.
 - Diagram primitives: curved arrows, dimension brackets, leader lines, dashed lines, icon badges, cards, pills, a plot area with data coordinates, vector gradients, `fit_size`, panel `crop`, and a millimetre canvas (`unit="mm"`).
 - The logo generator, the stylesheet tokens and these documentation pages.
@@ -34,6 +34,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Changed
 
 - `pweza.diagrams.builders` (531 lines) is split by family into `sequences`, `comparisons`, `measures` and `rendering`; `pw.flow`, `pw.timeline` and the other builders are imported as before. The table test no longer fails when the random table id spells "nan".
+- The default preset is named `standard` (`pw.STANDARD`, `STANDARD_STYLE`, `pw.preset("standard")`) instead of `book`, and the documentation no longer refers to books.
 
 - `tests/unit/test_mirror.py` fails when a new module has no test module at its mirrored path; the modules that predate the rule are listed and the list may only shrink.
 - The plot-area aspect is now tested on every engine by measuring rendered files: matplotlib within 2 %, lets-plot within 6 %, plotnine within 15 % (it reached 13 % with a legend and a title). The guides state these figures instead of "a few per cent".
@@ -43,5 +44,5 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - The number on a heatmap tile is ink or white by contrast with the tile's own colour (it was by the half of the value range), and is set at `label_size`.
 - Charts set axis titles and ticks at `label_size` and legends at `note_size`; `base_size` now sets the text of diagrams and tables. The `half` size is 0.49 of the text block, 3.09 in wide.
 - `Backend`, `SizeName` and `Deficiency` are PEP 695 `type` aliases, frozen dataclasses use `slots=True`, and CI tests Python 3.14.
-- `palette.series` is now the book's four categories in the book's order (subject, highlight, ink, support); the fourth was the dark highlight.
+- `palette.series` is now the four categories of the standard preset in their order (subject, highlight, ink, support); the fourth was the dark highlight.
 - Chart arguments are named `horizontal`, `vertical`, `category`, `value` and `group` instead of single letters, and `Titles` holds `horizontal` and `vertical`.

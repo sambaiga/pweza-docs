@@ -7,7 +7,7 @@ from pweza.colour import contrast_ratio, darken_to_contrast, smallest_distance, 
 
 contrast_ratio("#0A6D8C", "#FFFFFF")  # 5.87, above the 4.5 needed for text
 darken_to_contrast("#81B4D0", "#FFFFFF", 4.5)  # the same hue, dark enough for text
-smallest_distance(list(pw.BOOK.series))  # 15.0: the four categories stay apart
+smallest_distance(list(pw.STANDARD.series))  # 15.0: the four categories stay apart
 simulate("#D62728", "deuteranopia")  # how a deuteranope sees red
 ```
 

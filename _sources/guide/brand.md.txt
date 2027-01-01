@@ -17,7 +17,7 @@ script writes.
 
 ## Colours and fonts
 
-The palette is the balance of the book, pundamilia, popo, twiga and kobe: the ink `#1E242B`, the primary
+The palette is the balance of pundamilia, popo, twiga and kobe: the ink `#1E242B`, the primary
 `#0A6D8C`, the accent `#2BA4A4` and the highlight `#DC7B31`, each darkened until it meets its contrast target on
 white. Headings use Poppins and body text Inter, both under the SIL Open Font Licence and served from this site.
 

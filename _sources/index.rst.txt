@@ -14,7 +14,7 @@ pweza
        <img src="_static/logo-dark.svg" alt="pweza" class="pw-hero-logo only-dark" />
        <p class="pw-hero-tagline">
          pweza draws figures, tables and diagrams in one brand. Write a chart once, choose lets-plot,
-         plotnine or matplotlib to draw it, and every figure of a thesis, a book or a post keeps the same
+         plotnine or matplotlib to draw it, and every figure of a report, an article or a post keeps the same
          colours, sizes and rules.
        </p>
        <div class="pw-badges">
@@ -38,7 +38,7 @@ pweza
        <div class="pw-code"><pre><span class="k">import</span> pweza <span class="k">as</span> pw
 
    <span class="c"># one style, one engine, set once</span>
-   pw.use(<span class="s">"book"</span>, backend=<span class="s">"plotnine"</span>)
+   pw.use(<span class="s">"standard"</span>, backend=<span class="s">"plotnine"</span>)
 
    <span class="c"># a chart takes a frame and column names</span>
    figure = pw.line(frame, <span class="s">"hour"</span>, <span class="s">"load"</span>,
