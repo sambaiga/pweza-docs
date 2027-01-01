@@ -80,7 +80,7 @@ The rules the line chart keeps:
 - **Direct labels** (`label_ends=True`, with `by`): each line is named at its last point, in ink that reads on the
   white background (a light or orange colour is darkened to 4.5:1) with a halo of the background, so a label stays
   legible where it meets a line. Labels that would touch are moved apart about their mean, the axis widens on the
-  right to hold the longest name, and the vertical limits widen if a label had to move outside them. The standard preset
+  right to hold the longest name, and the vertical limits widen if a label had to move outside them. The ocean preset
   keeps the legend row as well; pass `legend=False` when the labels name the lines and the row would repeat them.
 
 Direct labels name each line at its end, so the legend row can be dropped:
@@ -150,11 +150,11 @@ Three sizes and two aspects of the same chart, drawn with matplotlib:
 | `"slide"` | 10 in | 1.59 times, the same size relative to the figure |
 | `"phone"` | 3.9 in, 390 px | 1.15 times, for a screen read at arm's length |
 
-The standard preset sets axis titles and ticks at 8 pt, legends and notes at 7 pt and titles at 9.5 pt
+The ocean preset sets axis titles and ticks at 8 pt, legends and notes at 7 pt and titles at 9.5 pt
 (`Style.label_size`, `note_size`, `title_size`). Every size is set at the printed page, so a half-width panel keeps
 the type of a full-width one and the figure is not scaled again in the document.
 
-The aspect of the plotting area comes from the style, by kind of chart, after print figures, the thesis
+The aspect of the plotting area comes from the style, by kind of chart, after print figures, the journal
 and the Bayes posts: a line chart is 2:1, so that a trend reads at a shallow slope and a half-width panel is not
 tall; a bar chart 1.6:1; a strip 1.8:1. A matrix takes its shape from its cells (1.7:1 each) and a dumbbell its
 height from its rows (0.3 in each). Change it for one chart with `aspect=`, or for a style:
@@ -162,12 +162,12 @@ height from its rows (0.3 in each). Change it for one chart with `aspect=`, or f
 ```python
 from pweza.style import DEFAULT_ASPECTS
 
-tall = pw.preset("standard").modified(aspects={**DEFAULT_ASPECTS, "line": 1.35})
+tall = pw.preset("ocean").modified(aspects={**DEFAULT_ASPECTS, "line": 1.35})
 pw.line(frame, "hour", "load", size="half", style=tall)
 ```
 
-The `thesis` preset sets type at 10 pt with an 8 pt legend and a 1.7:1 line plot, for a figure placed at its final
-width in a thesis. On matplotlib the plotting area has exactly the requested aspect; lets-plot and plotnine place
+The `journal` preset sets type at 10 pt with an 8 pt legend and a 1.7:1 line plot, for a figure placed at its final
+width in a journal. On matplotlib the plotting area has exactly the requested aspect; lets-plot and plotnine place
 their own margins, so there it holds to within about 6 % on lets-plot and 15 % on plotnine (measured from rendered files by the tests).
 
 ## Titles and alt text

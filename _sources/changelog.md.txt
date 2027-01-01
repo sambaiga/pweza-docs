@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Presets are named `ocean` (default), `pweza` and `journal`; the constants are `OCEAN`, `OCEAN_STYLE` and `JOURNAL_STYLE`.
 - `pw.change_bars`: one horizontal bar for each model from zero (the reference) for its change, best first, the subject in the subject colour, a worse-than-reference bar in the highlight colour, and the value printed at the bar end with a true minus sign.
 - `pw.coverage` (observed coverage against a binomial band computed from each point's count) and `pw.pit_ecdf` (the ECDF of PIT values minus the uniform one, inside a simultaneous band), with their computation in `pweza.calibration`. In the matplotlib line chart a series without a band no longer draws an empty band.
 - `label_ends=True` on `pw.line`: direct labels at the ends of the lines in readable ink with a halo, moved apart so none overlap, with room on the right; `legend=False` drops the legend row. On lets-plot the halo is a borderless background box, because lets-plot 4.11 fails to export its own halo option to PNG.

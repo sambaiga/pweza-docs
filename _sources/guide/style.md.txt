@@ -16,21 +16,20 @@ palette names colours by the **role** they play, so a figure says what it means.
 | `danger` | a violated limit | nothing else |
 
 ```{image} ../_static/guide/palette-roles.svg
-:alt: The role colours of the standard preset as labelled swatches
+:alt: The role colours of the ocean preset as labelled swatches
 :class: pw-figure
 ```
 
-Two presets ship, and the `thesis` preset is the standard colours with the type of a printed thesis: `"standard"` (the colours of the standard figures, read from the kinyonga brand file) and `"pweza"` (the
-colours of this library's logo).
+Three presets ship: `"ocean"`, the default, with the colours of the figures read from the kinyonga brand file; `"pweza"`, with the colours of this library's logo; and `"journal"`, the ocean colours with serif type sized for a printed journal page.
 
 ```python
-pw.preset("standard").palette.subject  # '#0369A1'
+pw.preset("ocean").palette.subject  # '#0369A1'
 pw.PWEZA.highlight  # '#DC7B31'
 ```
 
 ## Categories
 
-`palette.series` holds the four categorical colours of the standard preset: subject, highlight, ink and support. A figure
+`palette.series` holds the four categorical colours of the ocean preset: subject, highlight, ink and support. A figure
 draws at most four unordered categories; `palette.categories(5)` raises an error that tells you to group the rest.
 `palette.clusters` adds rust and a deep blue for up to six groups that must be told apart; the sixth needs a direct
 label.
@@ -47,16 +46,16 @@ orange, and a label beside a blue line stays blue.
 
 ## Type and line weights
 
-The `standard` preset sets body text and labels in Libre Franklin and titles in Jost; the `pweza` preset uses Inter and
+The `ocean` preset sets body text and labels in Libre Franklin and titles in Jost; the `pweza` preset uses Inter and
 Poppins. All four ship with pweza in their regular and semibold weights (SIL Open Font License; Inter 4.1 from its
 official release), so a figure looks the same on a machine without them and bold labels use a real semibold face.
 The four categories of each preset keep a 12-point step in greyscale lightness and a colour-vision distance above 10
 (a test pins it), so a chart survives a black-and-white print.
-Type follows the standard preset at the printed size: axis titles and ticks at `label_size` (8 pt), legends and notes at
-`note_size` (7 pt), titles at `title_size` (9.5 pt). `base_size` sets the text of diagrams and tables. The `thesis`
+Type follows the ocean preset at the printed size: axis titles and ticks at `label_size` (8 pt), legends and notes at
+`note_size` (7 pt), titles at `title_size` (9.5 pt). `base_size` sets the text of diagrams and tables. The `journal`
 preset sets 10 pt, an 8 pt legend, serif type and a 1.7:1 line plot. A figure for a slide or a phone gets larger type
 from `Style.scaled`, which the size applies for you (see [Sizes, aspect and type](charts.md#sizes-aspect-and-type)).
-Lines follow the standard preset: `subject_width` (1.7 pt) for the one subject line of a panel, `second_width` (0.85 pt, drawn
+Lines follow the ocean preset: `subject_width` (1.7 pt) for the one subject line of a panel, `second_width` (0.85 pt, drawn
 dashed) for a second series, and `context_width` (0.5 pt) for references and axes.
 
 ## Ramps
@@ -79,8 +78,8 @@ The same chart in each preset:
 ::::{grid} 1 1 2 2
 :gutter: 2
 :::{grid-item}
-```{image} ../_static/guide/preset-standard.svg
-:alt: A line chart in the standard preset
+```{image} ../_static/guide/preset-ocean.svg
+:alt: A line chart in the ocean preset
 :class: pw-figure
 ```
 :::
@@ -91,8 +90,8 @@ The same chart in each preset:
 ```
 :::
 :::{grid-item}
-```{image} ../_static/guide/preset-thesis.svg
-:alt: A line chart in the thesis preset
+```{image} ../_static/guide/preset-journal.svg
+:alt: A line chart in the journal preset
 :class: pw-figure
 ```
 :::
@@ -100,15 +99,15 @@ The same chart in each preset:
 
 ```python
 pw.use("pweza")  # a preset
-pw.use(pw.preset("standard").modified(label_size=9))  # a copy with one field changed
+pw.use(pw.preset("ocean").modified(label_size=9))  # a copy with one field changed
 with pw.using("pweza"):  # a block
     ...
-pw.reset()  # back to the standard style
+pw.reset()  # back to the ocean style
 ```
 
 State lives in `contextvars`, so a thread or an async task that sets a style does not change another's.
 
-## Where the standard colours come from
+## Where the ocean colours come from
 
 `pweza/brand/tokens.py` is generated from the kinyonga `brand.yml` by `scripts/sync_brand.py`, and a test fails
 when the committed file differs from the brand file. The colours therefore never drift from the brand file, and

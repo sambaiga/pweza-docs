@@ -547,17 +547,16 @@ palette names colours by the <strong>role</strong> they play, so a figure says w
 </tbody>
 </table>
 </div>
-<img alt="The role colours of the standard preset as labelled swatches" class="pw-figure" src="../_images/palette-roles.svg" />
-<p>Two presets ship, and the <code class="docutils literal notranslate"><span class="pre">thesis</span></code> preset is the standard colours with the type of a printed thesis: <code class="docutils literal notranslate"><span class="pre">&quot;standard&quot;</span></code> (the colours of the standard figures, read from the kinyonga brand file) and <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> (the
-colours of this library’s logo).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"standard"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">subject</span>  <span class="c1"># '#0369A1'</span>
+<img alt="The role colours of the ocean preset as labelled swatches" class="pw-figure" src="../_images/palette-roles.svg" />
+<p>Three presets ship: <code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;</span></code>, the default, with the colours of the figures read from the kinyonga brand file; <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code>, with the colours of this library’s logo; and <code class="docutils literal notranslate"><span class="pre">&quot;journal&quot;</span></code>, the ocean colours with serif type sized for a printed journal page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"ocean"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">subject</span>  <span class="c1"># '#0369A1'</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">PWEZA</span><span class="o">.</span><span class="n">highlight</span>  <span class="c1"># '#DC7B31'</span>
 </pre></div>
 </div>
 </section>
 <section id="categories">
 <h2>Categories<a class="headerlink" href="#categories" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">palette.series</span></code> holds the four categorical colours of the standard preset: subject, highlight, ink and support. A figure
+<p><code class="docutils literal notranslate"><span class="pre">palette.series</span></code> holds the four categorical colours of the ocean preset: subject, highlight, ink and support. A figure
 draws at most four unordered categories; <code class="docutils literal notranslate"><span class="pre">palette.categories(5)</span></code> raises an error that tells you to group the rest.
 <code class="docutils literal notranslate"><span class="pre">palette.clusters</span></code> adds rust and a deep blue for up to six groups that must be told apart; the sixth needs a direct
 label.</p>
@@ -573,16 +572,16 @@ orange, and a label beside a blue line stays blue.</p>
 </section>
 <section id="type-and-line-weights">
 <h2>Type and line weights<a class="headerlink" href="#type-and-line-weights" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">standard</span></code> preset sets body text and labels in Libre Franklin and titles in Jost; the <code class="docutils literal notranslate"><span class="pre">pweza</span></code> preset uses Inter and
+<p>The <code class="docutils literal notranslate"><span class="pre">ocean</span></code> preset sets body text and labels in Libre Franklin and titles in Jost; the <code class="docutils literal notranslate"><span class="pre">pweza</span></code> preset uses Inter and
 Poppins. All four ship with pweza in their regular and semibold weights (SIL Open Font License; Inter 4.1 from its
 official release), so a figure looks the same on a machine without them and bold labels use a real semibold face.
 The four categories of each preset keep a 12-point step in greyscale lightness and a colour-vision distance above 10
 (a test pins it), so a chart survives a black-and-white print.
-Type follows the standard preset at the printed size: axis titles and ticks at <code class="docutils literal notranslate"><span class="pre">label_size</span></code> (8 pt), legends and notes at
-<code class="docutils literal notranslate"><span class="pre">note_size</span></code> (7 pt), titles at <code class="docutils literal notranslate"><span class="pre">title_size</span></code> (9.5 pt). <code class="docutils literal notranslate"><span class="pre">base_size</span></code> sets the text of diagrams and tables. The <code class="docutils literal notranslate"><span class="pre">thesis</span></code>
+Type follows the ocean preset at the printed size: axis titles and ticks at <code class="docutils literal notranslate"><span class="pre">label_size</span></code> (8 pt), legends and notes at
+<code class="docutils literal notranslate"><span class="pre">note_size</span></code> (7 pt), titles at <code class="docutils literal notranslate"><span class="pre">title_size</span></code> (9.5 pt). <code class="docutils literal notranslate"><span class="pre">base_size</span></code> sets the text of diagrams and tables. The <code class="docutils literal notranslate"><span class="pre">journal</span></code>
 preset sets 10 pt, an 8 pt legend, serif type and a 1.7:1 line plot. A figure for a slide or a phone gets larger type
 from <code class="docutils literal notranslate"><span class="pre">Style.scaled</span></code>, which the size applies for you (see <a class="reference internal" href="charts.html#sizes-aspect-and-type"><span class="std std-ref">Sizes, aspect and type</span></a>).
-Lines follow the standard preset: <code class="docutils literal notranslate"><span class="pre">subject_width</span></code> (1.7 pt) for the one subject line of a panel, <code class="docutils literal notranslate"><span class="pre">second_width</span></code> (0.85 pt, drawn
+Lines follow the ocean preset: <code class="docutils literal notranslate"><span class="pre">subject_width</span></code> (1.7 pt) for the one subject line of a panel, <code class="docutils literal notranslate"><span class="pre">second_width</span></code> (0.85 pt, drawn
 dashed) for a second series, and <code class="docutils literal notranslate"><span class="pre">context_width</span></code> (0.5 pt) for references and axes.</p>
 </section>
 <section id="ramps">
@@ -600,27 +599,27 @@ dashed) for a second series, and <code class="docutils literal notranslate"><spa
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
 <div class="sd-col sd-d-flex-column docutils">
-<img alt="A line chart in the standard preset" class="pw-figure" src="../_images/preset-standard.svg" />
+<img alt="A line chart in the ocean preset" class="pw-figure" src="../_images/preset-ocean.svg" />
 </div>
 <div class="sd-col sd-d-flex-column docutils">
 <img alt="A line chart in the pweza preset" class="pw-figure" src="../_images/preset-pweza.svg" />
 </div>
 <div class="sd-col sd-d-flex-column docutils">
-<img alt="A line chart in the thesis preset" class="pw-figure" src="../_images/preset-thesis.svg" />
+<img alt="A line chart in the journal preset" class="pw-figure" src="../_images/preset-journal.svg" />
 </div>
 </div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">)</span>  <span class="c1"># a preset</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"standard"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">label_size</span><span class="o">=</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># a copy with one field changed</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"ocean"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">label_size</span><span class="o">=</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># a copy with one field changed</span>
 <span class="k">with</span> <span class="n">pw</span><span class="o">.</span><span class="n">using</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">):</span>  <span class="c1"># a block</span>
     <span class="o">...</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>  <span class="c1"># back to the standard style</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>  <span class="c1"># back to the ocean style</span>
 </pre></div>
 </div>
 <p>State lives in <code class="docutils literal notranslate"><span class="pre">contextvars</span></code>, so a thread or an async task that sets a style does not change another’s.</p>
 </section>
-<section id="where-the-standard-colours-come-from">
-<h2>Where the standard colours come from<a class="headerlink" href="#where-the-standard-colours-come-from" title="Link to this heading">#</a></h2>
+<section id="where-the-ocean-colours-come-from">
+<h2>Where the ocean colours come from<a class="headerlink" href="#where-the-ocean-colours-come-from" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pweza/brand/tokens.py</span></code> is generated from the kinyonga <code class="docutils literal notranslate"><span class="pre">brand.yml</span></code> by <code class="docutils literal notranslate"><span class="pre">scripts/sync_brand.py</span></code>, and a test fails
 when the committed file differs from the brand file. The colours therefore never drift from the brand file, and
 pweza has no run-time link to kinyonga.</p>
@@ -680,7 +679,7 @@ pweza has no run-time link to kinyonga.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#type-and-line-weights">Type and line weights</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ramps">Ramps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-and-changing-the-style">Setting and changing the style</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-standard-colours-come-from">Where the standard colours come from</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-ocean-colours-come-from">Where the ocean colours come from</a></li>
 </ul>
   </nav></div>
 

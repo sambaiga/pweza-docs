@@ -38,7 +38,7 @@ pweza
        <div class="pw-code"><pre><span class="k">import</span> pweza <span class="k">as</span> pw
 
    <span class="c"># one style, one engine, set once</span>
-   pw.use(<span class="s">"standard"</span>, backend=<span class="s">"plotnine"</span>)
+   pw.use(<span class="s">"ocean"</span>, backend=<span class="s">"plotnine"</span>)
 
    <span class="c"># a chart takes a frame and column names</span>
    figure = pw.line(frame, <span class="s">"hour"</span>, <span class="s">"load"</span>,

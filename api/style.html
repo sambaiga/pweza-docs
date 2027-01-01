@@ -558,7 +558,7 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">STANDARD</span><span class="o">.</span><span class="n">categories</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">OCEAN</span><span class="o">.</span><span class="n">categories</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 <span class="go">3</span>
 </pre></div>
 </div>
@@ -605,9 +605,9 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD</span><span class="o">.</span><span class="n">colouring</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">])[</span><span class="s2">"b"</span><span class="p">]</span> <span class="o">==</span> <span class="n">STANDARD</span><span class="o">.</span><span class="n">highlight</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN</span><span class="o">.</span><span class="n">colouring</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">])[</span><span class="s2">"b"</span><span class="p">]</span> <span class="o">==</span> <span class="n">OCEAN</span><span class="o">.</span><span class="n">highlight</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD</span><span class="o">.</span><span class="n">colouring</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s2">"abcdefgh"</span><span class="p">),</span> <span class="n">focus</span><span class="o">=</span><span class="s2">"c"</span><span class="p">)[</span><span class="s2">"c"</span><span class="p">]</span> <span class="o">==</span> <span class="n">STANDARD</span><span class="o">.</span><span class="n">subject</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN</span><span class="o">.</span><span class="n">colouring</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s2">"abcdefgh"</span><span class="p">),</span> <span class="n">focus</span><span class="o">=</span><span class="s2">"c"</span><span class="p">)[</span><span class="s2">"c"</span><span class="p">]</span> <span class="o">==</span> <span class="n">OCEAN</span><span class="o">.</span><span class="n">subject</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -632,9 +632,9 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD</span><span class="o">.</span><span class="n">readable</span><span class="p">(</span><span class="n">STANDARD</span><span class="o">.</span><span class="n">subject</span><span class="p">)</span> <span class="o">==</span> <span class="n">STANDARD</span><span class="o">.</span><span class="n">subject</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN</span><span class="o">.</span><span class="n">readable</span><span class="p">(</span><span class="n">OCEAN</span><span class="o">.</span><span class="n">subject</span><span class="p">)</span> <span class="o">==</span> <span class="n">OCEAN</span><span class="o">.</span><span class="n">subject</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD</span><span class="o">.</span><span class="n">readable</span><span class="p">(</span><span class="n">STANDARD</span><span class="o">.</span><span class="n">highlight</span><span class="p">)</span> <span class="o">!=</span> <span class="n">STANDARD</span><span class="o">.</span><span class="n">highlight</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN</span><span class="o">.</span><span class="n">readable</span><span class="p">(</span><span class="n">OCEAN</span><span class="o">.</span><span class="n">highlight</span><span class="p">)</span> <span class="o">!=</span> <span class="n">OCEAN</span><span class="o">.</span><span class="n">highlight</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -700,7 +700,7 @@ print the values, since the two ends are not told apart by lightness alone.</p><
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="s2">"diverging"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">STANDARD</span><span class="o">.</span><span class="n">background</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="s2">"diverging"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">OCEAN</span><span class="o">.</span><span class="n">background</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -800,8 +800,8 @@ height from their rows, so they are sized separately.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD_STYLE</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">base_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">)</span><span class="o">.</span><span class="n">base_size</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN_STYLE</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">base_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">)</span><span class="o">.</span><span class="n">base_size</span>
 <span class="go">12.0</span>
 </pre></div>
 </div>
@@ -826,7 +826,7 @@ height from their rows, so they are sized separately.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD_STYLE</span><span class="o">.</span><span class="n">aspect_of</span><span class="p">(</span><span class="s2">"line"</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN_STYLE</span><span class="o">.</span><span class="n">aspect_of</span><span class="p">(</span><span class="s2">"line"</span><span class="p">)</span>
 <span class="go">2.0</span>
 </pre></div>
 </div>
@@ -852,8 +852,8 @@ height from their rows, so they are sized separately.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">STANDARD_STYLE</span><span class="o">.</span><span class="n">scaled</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">label_size</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN_STYLE</span><span class="o">.</span><span class="n">scaled</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">label_size</span>
 <span class="go">16.0</span>
 </pre></div>
 </div>
@@ -862,12 +862,12 @@ height from their rows, so they are sized separately.</p>
 </dd></dl>
 
 <dl class="py data">
-<dt class="sig sig-object py" id="pweza.style.THESIS_STYLE">
-<span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">THESIS_STYLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Style(name='thesis',</span> <span class="pre">palette=Palette(ink='#1E293B',</span> <span class="pre">subject='#0369A1',</span> <span class="pre">highlight='#E26029',</span> <span class="pre">support='#81B4D0',</span> <span class="pre">band='#C0DAE8',</span> <span class="pre">highlight_light='#F0B094',</span> <span class="pre">highlight_dark='#983D21',</span> <span class="pre">grey='#CED4DA',</span> <span class="pre">grey_dark='#6B7280',</span> <span class="pre">rule='#E2E8F0',</span> <span class="pre">panel='#F8FAFC',</span> <span class="pre">background='#FFFFFF',</span> <span class="pre">danger='#A31515'),</span> <span class="pre">font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">heading_font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">fallback=('DejaVu</span> <span class="pre">Serif',</span> <span class="pre">'serif'),</span> <span class="pre">base_size=10.0,</span> <span class="pre">label_size=10.0,</span> <span class="pre">note_size=8.0,</span> <span class="pre">title_size=10.0,</span> <span class="pre">line_width=1.0,</span> <span class="pre">subject_width=1.7,</span> <span class="pre">second_width=0.85,</span> <span class="pre">context_width=0.5,</span> <span class="pre">point_size=3.0,</span> <span class="pre">grid=False,</span> <span class="pre">aspects={'line':</span> <span class="pre">1.7,</span> <span class="pre">'bar':</span> <span class="pre">1.6,</span> <span class="pre">'strip':</span> <span class="pre">1.8,</span> <span class="pre">'cloud':</span> <span class="pre">1.5})</span></span><a class="headerlink" href="#pweza.style.THESIS_STYLE" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="pweza.style.JOURNAL_STYLE">
+<span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">JOURNAL_STYLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Style(name='journal',</span> <span class="pre">palette=Palette(ink='#1E293B',</span> <span class="pre">subject='#0369A1',</span> <span class="pre">highlight='#E26029',</span> <span class="pre">support='#81B4D0',</span> <span class="pre">band='#C0DAE8',</span> <span class="pre">highlight_light='#F0B094',</span> <span class="pre">highlight_dark='#983D21',</span> <span class="pre">grey='#CED4DA',</span> <span class="pre">grey_dark='#6B7280',</span> <span class="pre">rule='#E2E8F0',</span> <span class="pre">panel='#F8FAFC',</span> <span class="pre">background='#FFFFFF',</span> <span class="pre">danger='#A31515'),</span> <span class="pre">font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">heading_font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">fallback=('DejaVu</span> <span class="pre">Serif',</span> <span class="pre">'serif'),</span> <span class="pre">base_size=10.0,</span> <span class="pre">label_size=10.0,</span> <span class="pre">note_size=8.0,</span> <span class="pre">title_size=10.0,</span> <span class="pre">line_width=1.0,</span> <span class="pre">subject_width=1.7,</span> <span class="pre">second_width=0.85,</span> <span class="pre">context_width=0.5,</span> <span class="pre">point_size=3.0,</span> <span class="pre">grid=False,</span> <span class="pre">aspects={'line':</span> <span class="pre">1.7,</span> <span class="pre">'bar':</span> <span class="pre">1.6,</span> <span class="pre">'strip':</span> <span class="pre">1.8,</span> <span class="pre">'cloud':</span> <span class="pre">1.5})</span></span><a class="headerlink" href="#pweza.style.JOURNAL_STYLE" title="Link to this definition">#</a></dt>
 <dd><p>serif type at the body size of the page, a smaller legend, and a plot area a little squarer.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The thesis figures</p>
+<dd class="field-odd"><p>The journal figures</p>
 </dd>
 </dl>
 </dd></dl>
@@ -878,7 +878,7 @@ height from their rows, so they are sized separately.</p>
 <dd><p>The preset style of a name.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;standard&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;thesis&quot;</span></code>.</p>
+<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;journal&quot;</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span></p>
@@ -891,7 +891,7 @@ height from their rows, so they are sized separately.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">preset</span><span class="p">(</span><span class="s2">"standard"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">subject</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">preset</span><span class="p">(</span><span class="s2">"ocean"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">subject</span>
 <span class="go">'#0369A1'</span>
 </pre></div>
 </div>
@@ -1064,8 +1064,8 @@ follows its rows.</p></li>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">panel</span><span class="p">(</span><span class="s2">"half"</span><span class="p">,</span> <span class="n">STANDARD_STYLE</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">panel</span><span class="p">(</span><span class="s2">"half"</span><span class="p">,</span> <span class="n">OCEAN_STYLE</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
 <span class="go">3.09</span>
 </pre></div>
 </div>
@@ -1215,7 +1215,7 @@ capital, directly or after a hyphen), are left unchanged.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.Style.scaled"><code class="docutils literal notranslate"><span class="pre">Style.scaled()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.THESIS_STYLE"><code class="docutils literal notranslate"><span class="pre">THESIS_STYLE</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.JOURNAL_STYLE"><code class="docutils literal notranslate"><span class="pre">JOURNAL_STYLE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.preset"><code class="docutils literal notranslate"><span class="pre">preset()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.TYPE_SCALE"><code class="docutils literal notranslate"><span class="pre">TYPE_SCALE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.LEFT_ROOM"><code class="docutils literal notranslate"><span class="pre">LEFT_ROOM</span></code></a></li>

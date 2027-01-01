@@ -7,7 +7,7 @@ from pweza.colour import contrast_ratio, darken_to_contrast, smallest_distance, 
 
 contrast_ratio("#0A6D8C", "#FFFFFF")  # 5.87, above the 4.5 needed for text
 darken_to_contrast("#81B4D0", "#FFFFFF", 4.5)  # the same hue, dark enough for text
-smallest_distance(list(pw.STANDARD.series))  # 15.0: the four categories stay apart
+smallest_distance(list(pw.OCEAN.series))  # 15.0: the four categories stay apart
 simulate("#D62728", "deuteranopia")  # how a deuteranope sees red
 ```
 
@@ -20,7 +20,7 @@ simulate("#D62728", "deuteranopia")  # how a deuteranope sees red
 
 A test checks each rule for both presets, so a changed colour that breaks one fails the build.
 
-The four categories of the standard preset as a viewer with each deficiency sees them; the steps in lightness keep them apart even where the hue is lost:
+The four categories of the ocean preset as a viewer with each deficiency sees them; the steps in lightness keep them apart even where the hue is lost:
 
 ```{image} ../_static/guide/palette-vision.svg
 :alt: The four categorical colours under normal vision, protanopia, deuteranopia and tritanopia
@@ -58,7 +58,7 @@ matrix.
 The palettes are tested against the checks of the data-visualisation method, with the numbers measured in OKLab
 (distances are OKLab x 100) on a white surface:
 
-| Check | Limit | `standard` | `pweza` |
+| Check | Limit | `ocean` | `pweza` |
 |---|---|---|---|
 | Lightness of subject and highlight (OKLCH L) | 0.43 to 0.78 | 0.50, 0.65 | 0.50, 0.68 |
 | Chroma of subject and highlight | at least 0.10 | 0.12, 0.18 | 0.09 (brand teal), 0.15 |

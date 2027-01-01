@@ -596,7 +596,7 @@ and the band; <code class="docutils literal notranslate"><span class="pre">from_
 <li><p><strong>Direct labels</strong> (<code class="docutils literal notranslate"><span class="pre">label_ends=True</span></code>, with <code class="docutils literal notranslate"><span class="pre">by</span></code>): each line is named at its last point, in ink that reads on the
 white background (a light or orange colour is darkened to 4.5:1) with a halo of the background, so a label stays
 legible where it meets a line. Labels that would touch are moved apart about their mean, the axis widens on the
-right to hold the longest name, and the vertical limits widen if a label had to move outside them. The standard preset
+right to hold the longest name, and the vertical limits widen if a label had to move outside them. The ocean preset
 keeps the legend row as well; pass <code class="docutils literal notranslate"><span class="pre">legend=False</span></code> when the labels name the lines and the row would repeat them.</p></li>
 </ul>
 <p>Direct labels name each line at its end, so the legend row can be dropped:</p>
@@ -666,21 +666,21 @@ figure grows around it by the room that ticks, axis titles, a legend row and a t
 </tbody>
 </table>
 </div>
-<p>The standard preset sets axis titles and ticks at 8 pt, legends and notes at 7 pt and titles at 9.5 pt
+<p>The ocean preset sets axis titles and ticks at 8 pt, legends and notes at 7 pt and titles at 9.5 pt
 (<code class="docutils literal notranslate"><span class="pre">Style.label_size</span></code>, <code class="docutils literal notranslate"><span class="pre">note_size</span></code>, <code class="docutils literal notranslate"><span class="pre">title_size</span></code>). Every size is set at the printed page, so a half-width panel keeps
 the type of a full-width one and the figure is not scaled again in the document.</p>
-<p>The aspect of the plotting area comes from the style, by kind of chart, after print figures, the thesis
+<p>The aspect of the plotting area comes from the style, by kind of chart, after print figures, the journal
 and the Bayes posts: a line chart is 2:1, so that a trend reads at a shallow slope and a half-width panel is not
 tall; a bar chart 1.6:1; a strip 1.8:1. A matrix takes its shape from its cells (1.7:1 each) and a dumbbell its
 height from its rows (0.3 in each). Change it for one chart with <code class="docutils literal notranslate"><span class="pre">aspect=</span></code>, or for a style:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_ASPECTS</span>
 
-<span class="n">tall</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"standard"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">aspects</span><span class="o">=</span><span class="p">{</span><span class="o">**</span><span class="n">DEFAULT_ASPECTS</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">:</span> <span class="mf">1.35</span><span class="p">})</span>
+<span class="n">tall</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"ocean"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">aspects</span><span class="o">=</span><span class="p">{</span><span class="o">**</span><span class="n">DEFAULT_ASPECTS</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">:</span> <span class="mf">1.35</span><span class="p">})</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">tall</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">thesis</span></code> preset sets type at 10 pt with an 8 pt legend and a 1.7:1 line plot, for a figure placed at its final
-width in a thesis. On matplotlib the plotting area has exactly the requested aspect; lets-plot and plotnine place
+<p>The <code class="docutils literal notranslate"><span class="pre">journal</span></code> preset sets type at 10 pt with an 8 pt legend and a 1.7:1 line plot, for a figure placed at its final
+width in a journal. On matplotlib the plotting area has exactly the requested aspect; lets-plot and plotnine place
 their own margins, so there it holds to within about 6 % on lets-plot and 15 % on plotnine (measured from rendered files by the tests).</p>
 </section>
 <section id="titles-and-alt-text">

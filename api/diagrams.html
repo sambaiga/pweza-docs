@@ -2273,8 +2273,8 @@ every fixed size is multiplied. Colours come from the style’s palette by role.
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">role_colour</span><span class="p">(</span><span class="n">STANDARD_STYLE</span><span class="p">,</span> <span class="s2">"highlight"</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">role_colour</span><span class="p">(</span><span class="n">OCEAN_STYLE</span><span class="p">,</span> <span class="s2">"highlight"</span><span class="p">)</span>
 <span class="go">'#E26029'</span>
 </pre></div>
 </div>
@@ -2303,8 +2303,8 @@ every fixed size is multiplied. Colours come from the style’s palette by role.
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">role_tint</span><span class="p">(</span><span class="n">STANDARD_STYLE</span><span class="p">,</span> <span class="s2">"muted"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">role_tint</span><span class="p">(</span><span class="n">OCEAN_STYLE</span><span class="p">,</span> <span class="s2">"muted"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 <span class="go">'#FFFFFF'</span>
 </pre></div>
 </div>
@@ -2455,9 +2455,9 @@ on an axes you own, in your own style. Regions are left empty for the caller to 
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">draw_shape</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">STANDARD_STYLE</span><span class="p">,</span> <span class="n">Shape</span><span class="p">(</span><span class="s2">"ellipse"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">))))</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">draw_shape</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">OCEAN_STYLE</span><span class="p">,</span> <span class="n">Shape</span><span class="p">(</span><span class="s2">"ellipse"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">))))</span><span class="o">.</span><span class="vm">__name__</span>
 <span class="go">'Ellipse'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">figure</span><span class="p">)</span>
 </pre></div>
@@ -2487,8 +2487,8 @@ on an axes you own, in your own style. Regions are left empty for the caller to 
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">tone_colour</span><span class="p">(</span><span class="n">STANDARD_STYLE</span><span class="p">,</span> <span class="s2">"muted"</span><span class="p">)</span> <span class="o">==</span> <span class="n">STANDARD_STYLE</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">grey_dark</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tone_colour</span><span class="p">(</span><span class="n">OCEAN_STYLE</span><span class="p">,</span> <span class="s2">"muted"</span><span class="p">)</span> <span class="o">==</span> <span class="n">OCEAN_STYLE</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">grey_dark</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -2544,8 +2544,8 @@ on an axes you own, in your own style. Regions are left empty for the caller to 
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">line_colour</span><span class="p">(</span><span class="n">STANDARD_STYLE</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="n">STANDARD_STYLE</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">grey_dark</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line_colour</span><span class="p">(</span><span class="n">OCEAN_STYLE</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="n">OCEAN_STYLE</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">grey_dark</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -2769,8 +2769,8 @@ diagram places the area in canvas units and draws data in the area’s own coord
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">area</span> <span class="o">=</span> <span class="n">PlotArea</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">STANDARD_STYLE</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">area</span> <span class="o">=</span> <span class="n">PlotArea</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">OCEAN_STYLE</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">area</span><span class="o">.</span><span class="n">map</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">])]</span>
 <span class="go">[[1.0, 3.0, 5.0], [2.0, 3.0, 4.0]]</span>
 </pre></div>
@@ -2907,8 +2907,8 @@ glyph and is hinted, so it measures a few percent more.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">STANDARD_STYLE</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">fit_size</span><span class="p">(</span><span class="s2">"Title"</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">STANDARD_STYLE</span><span class="p">)</span> <span class="o">/</span> <span class="n">fit_size</span><span class="p">(</span><span class="s2">"Title"</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">STANDARD_STYLE</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCEAN_STYLE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">fit_size</span><span class="p">(</span><span class="s2">"Title"</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">OCEAN_STYLE</span><span class="p">)</span> <span class="o">/</span> <span class="n">fit_size</span><span class="p">(</span><span class="s2">"Title"</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">OCEAN_STYLE</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span>
 <span class="go">2.0</span>
 </pre></div>
 </div>

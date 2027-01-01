@@ -35,7 +35,7 @@ build script. A call to `pw.use` overrides it.
 
 ```python
 pw.use("pweza")  # a preset, by name
-pw.use(pw.preset("standard").modified(label_size=9))  # a preset with one change
+pw.use(pw.preset("ocean").modified(label_size=9))  # a preset with one change
 ```
 
 ## Name the size, not the pixels
