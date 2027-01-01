@@ -673,6 +673,22 @@ their own margins, so there it holds to within about 6 % on lets-plot and 15 % o
 <code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;forecast.svg&quot;,</span> <span class="pre">alt=&quot;...&quot;)</span></code> writes the text into the SVG as its <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, which
 screen readers announce; the caption stays in the page.</p>
 </section>
+<section id="figure-lint">
+<h2>Figure lint<a class="headerlink" href="#figure-lint" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.save</span></code> checks a figure against the rules of the standard before it writes the file and raises a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> that
+names the file and the rule: text under 7 pt at the printed size, text contrast under 4.5:1 or mark contrast under 3:1
+on the background. Every preset passes. Pass <code class="docutils literal notranslate"><span class="pre">lint=False</span></code> to save without the check.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza</span><span class="w"> </span><span class="kn">import</span> <span class="n">lint</span>
+
+<span class="n">lint</span><span class="o">.</span><span class="n">check_style</span><span class="p">(</span><span class="s2">"ocean"</span><span class="p">)</span>  <span class="c1"># [] when the style passes</span>
+<span class="n">lint</span><span class="o">.</span><span class="n">check_svg</span><span class="p">(</span>
+    <span class="s2">"forecast.svg"</span>
+<span class="p">)</span>  <span class="c1"># a finding for a missing title or description</span>
+</pre></div>
+</div>
+<p>To check the alternative text of every SVG file of a folder, for example the figures of a site, run
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pweza.lint</span> <span class="pre">folder</span></code>; it prints each missing text and exits with 1 when any is missing, so it can gate a build.</p>
+</section>
 </section>
 
 
@@ -725,6 +741,7 @@ screen readers announce; the caption stays in the page.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-the-charts-keep">Rules the charts keep</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sizes-aspect-and-type">Sizes, aspect and type</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure-lint">Figure lint</a></li>
 </ul>
   </nav></div>
 

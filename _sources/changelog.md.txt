@@ -13,6 +13,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 - `change=False` on `pw.forest` for quantities that are not changes (a quoted life, a rate): one colour, no side names, unsigned estimates, and a reference that is a plain dotted level or `None`. `reference=None` with changes or a noise bar raises a `ValueError`.
 
+- Figure lint (`pweza.lint`): `pw.save` warns when a figure breaks a rule of the standard (text under 7 pt, text contrast under 4.5:1, mark contrast under 3:1), with `lint=False` to skip it; `check_style`, `check_figure` and `check_svg` return the findings, and `python -m pweza.lint folder` checks that every SVG file has a title and a description. The check found the palette figures of the guide drawn at 5.95 pt, now 7 pt.
 - Three case pages in the examples: groups and anomalies, battery end of life and a planting date from the rains. They use `pw.histogram`, `pw.scatter`, `pw.value_curves`, `pw.line` with a band, `pw.bar` with intervals and `pw.strip`, on simulated data that each page says so.
 
 - Three charts: `pw.histogram` (counts in equal bins with a dashed expected level, such as the uniform level for a p-value or a probability integral transform), `pw.scatter` (hollow markers by group, a highlighted subset and a diagonal of agreement) and `pw.value_curves` (relative value against the cost-loss ratio, with the best ratio of each curve marked). All draw on the three engines and are in the gallery.

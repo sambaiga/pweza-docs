@@ -104,3 +104,21 @@ their own margins, so there it holds to within about 6 % on lets-plot and 15 % o
 An axis title longer than its axis raises a `UserWarning`: name the quantity and define it in the caption.
 `pw.save(figure, "forecast.svg", alt="...")` writes the text into the SVG as its `<title>` and `<desc>`, which
 screen readers announce; the caption stays in the page.
+
+## Figure lint
+
+`pw.save` checks a figure against the rules of the standard before it writes the file and raises a `UserWarning` that
+names the file and the rule: text under 7 pt at the printed size, text contrast under 4.5:1 or mark contrast under 3:1
+on the background. Every preset passes. Pass `lint=False` to save without the check.
+
+```python
+from pweza import lint
+
+lint.check_style("ocean")  # [] when the style passes
+lint.check_svg(
+    "forecast.svg"
+)  # a finding for a missing title or description
+```
+
+To check the alternative text of every SVG file of a folder, for example the figures of a site, run
+`python -m pweza.lint folder`; it prints each missing text and exits with 1 when any is missing, so it can gate a build.
