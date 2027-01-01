@@ -575,19 +575,47 @@ rest into one node. A node without an icon is a block that carries its own name.
 </section>
 <section id="what-is-known-at-the-origin">
 <h2>What is known at the origin<a class="headerlink" href="#what-is-known-at-the-origin" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.information</span></code> cuts time at the forecast origin. The history is known, a calendar or a weather forecast is known
-in advance although it lies after the origin, and the quantity to forecast is not known. An input that belongs to the
-third segment leaks the future, so the diagram states which inputs a model may use.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">information</span><span class="p">(</span>
-    <span class="p">(</span><span class="s2">"History"</span><span class="p">,</span> <span class="s2">"Load and weather observed up to the origin"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"Known future"</span><span class="p">,</span> <span class="s2">"Calendar and weather forecast"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"Unknown"</span><span class="p">,</span> <span class="s2">"Load to be forecast"</span><span class="p">),</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">"What is known when the forecast is made"</span><span class="p">,</span>
-    <span class="n">width</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span>
+<p><code class="docutils literal notranslate"><span class="pre">pw.information</span></code> cuts time at the forecast origin and gives one lane to each kind of input of a model. The history of
+the target is seen up to the origin and not after it. A covariate that is observed, such as a temperature, is also
+unavailable after the origin. A calendar or a plan is known in advance, so it is available on both sides, and a weather
+forecast exists only from the origin, where it is issued. An input that belongs to a dashed panel leaks the future if
+a model uses it, so the diagram states which inputs a model may use.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">information</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Input</span><span class="p">(</span>
+            <span class="s2">"$y_{t-W+1:t}$"</span><span class="p">,</span>
+            <span class="s2">"History: load or sales"</span><span class="p">,</span>
+            <span class="s2">"graph-up"</span><span class="p">,</span>
+            <span class="n">after_note</span><span class="o">=</span><span class="s2">"Unknown at the origin"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span>
+            <span class="s2">"$u_{t-W+1:t}$"</span><span class="p">,</span>
+            <span class="s2">"Observed: temperature or price"</span><span class="p">,</span>
+            <span class="s2">"sliders"</span><span class="p">,</span>
+            <span class="n">after_note</span><span class="o">=</span><span class="s2">"Measured after $t$: unavailable"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span>
+            <span class="s2">"$c_{t-W+1:t+H}$"</span><span class="p">,</span>
+            <span class="s2">"Known: calendar or plan"</span><span class="p">,</span>
+            <span class="s2">"calendar3"</span><span class="p">,</span>
+            <span class="n">after</span><span class="o">=</span><span class="s2">"seen"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span>
+            <span class="sa">r</span><span class="s2">"$\hat</span><span class="si">{w}</span><span class="s2">_{t+1:t+H|t}$"</span><span class="p">,</span>
+            <span class="s2">"Forecast: weather or price"</span><span class="p">,</span>
+            <span class="s2">"cloud-sun"</span><span class="p">,</span>
+            <span class="n">before</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+            <span class="n">after</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+            <span class="n">after_note</span><span class="o">=</span><span class="s2">"Issued at $t$"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Three adjacent segments of time, history in blue, known future in light blue and the unknown in orange, cut by a dashed line named forecast origin between the first two" class="pw-figure" src="../_images/diagram-origin.svg" />
+<img alt="Four lanes of inputs on either side of a vertical line at the forecast origin under a look-back window and a horizon, the history and the observed covariate solid before and dashed and pale after, the calendar solid on both sides and the weather forecast dashed after only" class="pw-figure" src="../_images/diagram-origin.svg" />
 </section>
 <section id="direct-and-recursive-forecasting">
 <h2>Direct and recursive forecasting<a class="headerlink" href="#direct-and-recursive-forecasting" title="Link to this heading">#</a></h2>

@@ -42,22 +42,50 @@ rest into one node. A node without an icon is a block that carries its own name.
 
 ## What is known at the origin
 
-`pw.information` cuts time at the forecast origin. The history is known, a calendar or a weather forecast is known
-in advance although it lies after the origin, and the quantity to forecast is not known. An input that belongs to the
-third segment leaks the future, so the diagram states which inputs a model may use.
+`pw.information` cuts time at the forecast origin and gives one lane to each kind of input of a model. The history of
+the target is seen up to the origin and not after it. A covariate that is observed, such as a temperature, is also
+unavailable after the origin. A calendar or a plan is known in advance, so it is available on both sides, and a weather
+forecast exists only from the origin, where it is issued. An input that belongs to a dashed panel leaks the future if
+a model uses it, so the diagram states which inputs a model may use.
 
 ```python
+from pweza.diagrams import Input
+
 pw.information(
-    ("History", "Load and weather observed up to the origin"),
-    ("Known future", "Calendar and weather forecast"),
-    ("Unknown", "Load to be forecast"),
-    title="What is known when the forecast is made",
-    width=6.0,
+    [
+        Input(
+            "$y_{t-W+1:t}$",
+            "History: load or sales",
+            "graph-up",
+            after_note="Unknown at the origin",
+        ),
+        Input(
+            "$u_{t-W+1:t}$",
+            "Observed: temperature or price",
+            "sliders",
+            after_note="Measured after $t$: unavailable",
+        ),
+        Input(
+            "$c_{t-W+1:t+H}$",
+            "Known: calendar or plan",
+            "calendar3",
+            after="seen",
+        ),
+        Input(
+            r"$\hat{w}_{t+1:t+H|t}$",
+            "Forecast: weather or price",
+            "cloud-sun",
+            before="none",
+            after="forecast",
+            after_note="Issued at $t$",
+        ),
+    ],
+    width=7.0,
 )
 ```
 
 ```{image} ../_static/guide/diagram-origin.svg
-:alt: Three adjacent segments of time, history in blue, known future in light blue and the unknown in orange, cut by a dashed line named forecast origin between the first two
+:alt: Four lanes of inputs on either side of a vertical line at the forecast origin under a look-back window and a horizon, the history and the observed covariate solid before and dashed and pale after, the calendar solid on both sides and the weather forecast dashed after only
 :class: pw-figure
 ```
 

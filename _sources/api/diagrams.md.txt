@@ -41,6 +41,8 @@
    :members:
 .. automodule:: pweza.diagrams.origins
    :members:
+.. automodule:: pweza.diagrams.inputs
+   :members:
 .. automodule:: pweza.diagrams.strategies
    :members:
 .. automodule:: pweza.diagrams.trajectories

@@ -13,6 +13,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `pw.information` now draws one lane for each kind of input, with the look-back window, the horizon and the origin; an input is seen, forecast, unseen or absent on each side of the origin.
 - `pw.tree` draws nodes with an `icon` as discs and names the levels with `levels=`; `pw.strategy` draws a series with its forecasts, the spans of the direct strategy and the hops and accumulating error of the recursive one.
 - `pw.chain` draws a chain of sites with goods moving forward and orders, each a demand to forecast, moving back; the feeder and supply chain examples use it instead of `pw.flow`.
 - `pw.tree`, `pw.information` and `pw.strategy` draw a hierarchy, the information known at a forecast origin and the direct and recursive strategies; a docs page of forecasting ideas adds a low-voltage feeder and a retail supply chain drawn with `pw.flow`.
