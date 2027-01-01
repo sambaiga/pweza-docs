@@ -564,7 +564,14 @@ the forecast distribution is too wide; the opposite shape means it is too narrow
 with the diagonal of perfect calibration. The plot is square and both axes run from 0 to 1. A curve on the dotted
 diagonal is calibrated; a curve above it forecasts too low a probability, one below it too high. Each curve is named at
 its end, so there is no legend.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">reliability</span><span class="p">(</span><span class="n">curves</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"observed"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Nominal quantile level"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">reliability</span><span class="p">(</span>
+    <span class="n">curves</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="s2">"observed"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Nominal quantile level"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Two reliability curves against the dotted diagonal, the raw forecast above it and the recalibrated one on it" class="pw-figure" src="../_images/study-reliability.svg" />
@@ -577,7 +584,15 @@ frequency. A value outside 0 to 1 raises an error.</p>
 level as a dotted line named at the right edge. A method that holds its level sits on the line, and among those the
 narrower one is better; a method above the line buys coverage with width, and one below it is too narrow. Coverage and
 width are diagnostics: neither decides a comparison alone.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">coverage_width</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Normalised width"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">coverage_width</span><span class="p">(</span>
+    <span class="n">intervals</span><span class="p">,</span>
+    <span class="s2">"width"</span><span class="p">,</span>
+    <span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Normalised width"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Three methods as lines of coverage against width through three nominal levels, each level a dotted horizontal line" class="pw-figure" src="../_images/study-tradeoff.svg" />

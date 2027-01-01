@@ -93,7 +93,11 @@ pw.fan(
     day,
     "hour",
     "median",
-    bands=[("lower_10", "upper_10"), ("lower_25", "upper_25"), ("lower_40", "upper_40")],
+    bands=[
+        ("lower_10", "upper_10"),
+        ("lower_25", "upper_25"),
+        ("lower_40", "upper_40"),
+    ],
     observed="observed",
     widths_at=[3.0, 13.0],
     unit="kW",

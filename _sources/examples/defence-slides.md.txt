@@ -10,7 +10,16 @@ slide without a redesign.
 The fan of one day at slide size, on the light preset.
 
 ```python
-pw.fan(day, "hour", "median", bands=bands, ticks="hours", xlabel="Hour of the day", ylabel="Net load, kW", size="slide")
+pw.fan(
+    day,
+    "hour",
+    "median",
+    bands=bands,
+    ticks="hours",
+    xlabel="Hour of the day",
+    ylabel="Net load, kW",
+    size="slide",
+)
 ```
 
 ```{image} ../_static/guide/slide-forecast.svg
@@ -25,7 +34,15 @@ error a control decision can tolerate, and the column at the right is the share 
 be acted on at the substation and not at the household.
 
 ```python
-pw.ridgeline(errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="slide", style="night")
+pw.ridgeline(
+    errors,
+    "error",
+    "level",
+    band=(-0.5, 0.5),
+    xlabel="Forecast error, kW",
+    size="slide",
+    style="night",
+)
 ```
 
 ```{image} ../_static/guide/slide-ridgeline.svg
@@ -40,7 +57,13 @@ worse than the reference, is orange.
 
 ```python
 pw.change_bars(
-    heads, "model", "change", subject="FPQR (98%)", reference="quantile regression", size="slide", style="night"
+    heads,
+    "model",
+    "change",
+    subject="FPQR (98%)",
+    reference="quantile regression",
+    size="slide",
+    style="night",
 )
 ```
 

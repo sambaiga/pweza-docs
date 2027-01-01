@@ -9,9 +9,23 @@ import pweza as pw
 
 hours = np.arange(24)
 load = 52 + 18 * np.sin((hours - 6) / 24 * 2 * np.pi)
-frame = pd.DataFrame({"hour": hours, "load": load, "lower": load - 7, "upper": load + 7})
+frame = pd.DataFrame(
+    {
+        "hour": hours,
+        "load": load,
+        "lower": load - 7,
+        "upper": load + 7,
+    }
+)
 
-figure = pw.line(frame, "hour", "load", lower="lower", upper="upper", title="Forecast and 90 % interval")
+figure = pw.line(
+    frame,
+    "hour",
+    "load",
+    lower="lower",
+    upper="upper",
+    title="Forecast and 90 % interval",
+)
 pw.save(figure, "forecast.svg")
 ```
 

@@ -584,7 +584,14 @@ checked on its own before it is drawn.</p>
 <p>Scores of different datasets differ in scale, so <code class="docutils literal notranslate"><span class="pre">rescale</span></code> maps each dataset to 0 to 1 before methods are compared
 across them. A dataset on which every method ties, and a missing score, give <code class="docutils literal notranslate"><span class="pre">NaN</span></code> rather than a made-up value.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">rescaled</span><span class="o">=</span><span class="n">rescale</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">))</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"rescaled"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"method"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Rescaled score, 1 is best"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="n">summary</span><span class="p">,</span>
+    <span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="s2">"rescaled"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Rescaled score, 1 is best"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Grouped bars of the rescaled Winkler score of four methods on three feeders, the best method at one on each" class="pw-figure" src="../_images/study-rescaled.svg" />

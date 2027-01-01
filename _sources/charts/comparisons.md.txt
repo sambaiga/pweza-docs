@@ -11,7 +11,14 @@ and `reference` draws a dotted level such as a target.
 
 ```python
 pw.bar(
-    heads, "dataset", "cwe", by="head", lower="lower", upper="upper", ylabel="Coverage-width efficiency", size="half"
+    heads,
+    "dataset",
+    "cwe",
+    by="head",
+    lower="lower",
+    upper="upper",
+    ylabel="Coverage-width efficiency",
+    size="half",
 )
 ```
 
@@ -44,7 +51,8 @@ that is no better than the reference, stands out in orange. Pass `lower_is_bette
 line, the steadier the method.
 
 ```python
-best = extremes(daily, "method", "winkler")  # one row for each method: best, worst, ordered by gap
+# one row for each method: best, worst, ordered by the gap between them
+best = extremes(daily, "method", "winkler")
 pw.dumbbell(best, "method", "worst", "best", xlabel="Daily Winkler score", size="half")
 ```
 
@@ -61,7 +69,16 @@ the better side is blue, on the worse side orange, and one that crosses it is gr
 for example twice the spread between random seeds: an interval inside the bar is not an effect.
 
 ```python
-pw.forest(effects, "method", "change", "low", "high", noise="noise", xlabel="Change in Winkler score, %", size="half")
+pw.forest(
+    effects,
+    "method",
+    "change",
+    "low",
+    "high",
+    noise="noise",
+    xlabel="Change in Winkler score, %",
+    size="half",
+)
 ```
 
 ```{image} ../_static/guide/study-forest.svg

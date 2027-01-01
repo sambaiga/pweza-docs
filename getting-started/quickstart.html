@@ -545,9 +545,23 @@
 
 <span class="n">hours</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">24</span><span class="p">)</span>
 <span class="n">load</span> <span class="o">=</span> <span class="mi">52</span> <span class="o">+</span> <span class="mi">18</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">((</span><span class="n">hours</span> <span class="o">-</span> <span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
-<span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"hour"</span><span class="p">:</span> <span class="n">hours</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">:</span> <span class="n">load</span><span class="p">,</span> <span class="s2">"lower"</span><span class="p">:</span> <span class="n">load</span> <span class="o">-</span> <span class="mi">7</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">:</span> <span class="n">load</span> <span class="o">+</span> <span class="mi">7</span><span class="p">})</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"hour"</span><span class="p">:</span> <span class="n">hours</span><span class="p">,</span>
+        <span class="s2">"load"</span><span class="p">:</span> <span class="n">load</span><span class="p">,</span>
+        <span class="s2">"lower"</span><span class="p">:</span> <span class="n">load</span> <span class="o">-</span> <span class="mi">7</span><span class="p">,</span>
+        <span class="s2">"upper"</span><span class="p">:</span> <span class="n">load</span> <span class="o">+</span> <span class="mi">7</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
 
-<span class="n">figure</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Forecast and 90 </span><span class="si">% i</span><span class="s2">nterval"</span><span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"load"</span><span class="p">,</span>
+    <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Forecast and 90 </span><span class="si">% i</span><span class="s2">nterval"</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">figure</span><span class="p">,</span> <span class="s2">"forecast.svg"</span><span class="p">)</span>
 </pre></div>
 </div>

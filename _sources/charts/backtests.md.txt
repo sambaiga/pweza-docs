@@ -37,7 +37,14 @@ across them. A dataset on which every method ties, and a missing score, give `Na
 
 ```python
 summary = summary.assign(rescaled=rescale(summary, "dataset", "winkler"))
-pw.bar(summary, "dataset", "rescaled", by="method", ylabel="Rescaled score, 1 is best", size="two_thirds")
+pw.bar(
+    summary,
+    "dataset",
+    "rescaled",
+    by="method",
+    ylabel="Rescaled score, 1 is best",
+    size="two_thirds",
+)
 ```
 
 ```{image} ../_static/guide/study-rescaled.svg

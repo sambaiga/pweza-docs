@@ -37,7 +37,14 @@ diagonal is calibrated; a curve above it forecasts too low a probability, one be
 its end, so there is no legend.
 
 ```python
-pw.reliability(curves, "level", "observed", by="forecast", xlabel="Nominal quantile level", size="half")
+pw.reliability(
+    curves,
+    "level",
+    "observed",
+    by="forecast",
+    xlabel="Nominal quantile level",
+    size="half",
+)
 ```
 
 ```{image} ../_static/guide/study-reliability.svg
@@ -56,7 +63,15 @@ narrower one is better; a method above the line buys coverage with width, and on
 width are diagnostics: neither decides a comparison alone.
 
 ```python
-pw.coverage_width(intervals, "width", "coverage", "level", "method", xlabel="Normalised width", size="half")
+pw.coverage_width(
+    intervals,
+    "width",
+    "coverage",
+    "level",
+    "method",
+    xlabel="Normalised width",
+    size="half",
+)
 ```
 
 ```{image} ../_static/guide/study-tradeoff.svg

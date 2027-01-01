@@ -33,7 +33,15 @@ below.
 ```python
 matrix = with_mean(coverage, "method", "fold", "coverage", target=0.9)
 pw.heatmap(
-    matrix, "fold", "method", "coverage", scale="coverage", centre=0.9, xlabel="Test fold", ylabel="", size="two_thirds"
+    matrix,
+    "fold",
+    "method",
+    "coverage",
+    scale="coverage",
+    centre=0.9,
+    xlabel="Test fold",
+    ylabel="",
+    size="two_thirds",
 )
 ```
 
@@ -50,7 +58,14 @@ The worst and the best day of each method on the Winkler score, a lower score be
 steadier the method; the methods run from the most to the least consistent.
 
 ```python
-pw.dumbbell(extremes(daily, "method", "winkler"), "method", "worst", "best", xlabel="Daily Winkler score", size="half")
+pw.dumbbell(
+    extremes(daily, "method", "winkler"),
+    "method",
+    "worst",
+    "best",
+    xlabel="Daily Winkler score",
+    size="half",
+)
 ```
 
 ```{image} ../_static/guide/study-dumbbell.svg
@@ -66,7 +81,13 @@ before the methods are compared across feeders. FPQR is the subject colour.
 ```python
 summary = summary.assign(rescaled=rescale(summary, "dataset", "winkler"))
 pw.bar(
-    summary, "dataset", "rescaled", by="method", colours=colours, ylabel="Rescaled score, 1 is best", size="two_thirds"
+    summary,
+    "dataset",
+    "rescaled",
+    by="method",
+    colours=colours,
+    ylabel="Rescaled score, 1 is best",
+    size="two_thirds",
 )
 ```
 
@@ -81,7 +102,16 @@ The change in the Winkler score against quantile regression, with a bootstrap in
 twice the spread between random seeds: an interval inside it is not an effect.
 
 ```python
-pw.forest(effects, "method", "change", "low", "high", noise="noise", xlabel="Change in Winkler score, %", size="half")
+pw.forest(
+    effects,
+    "method",
+    "change",
+    "low",
+    "high",
+    noise="noise",
+    xlabel="Change in Winkler score, %",
+    size="half",
+)
 ```
 
 ```{image} ../_static/guide/study-forest.svg
@@ -95,8 +125,23 @@ Reliability of the nominal quantile levels before and after recalibration, and t
 its width.
 
 ```python
-pw.reliability(curves, "level", "observed", by="forecast", xlabel="Nominal quantile level", size="half")
-pw.coverage_width(intervals, "width", "coverage", "level", "method", xlabel="Normalised width", size="half")
+pw.reliability(
+    curves,
+    "level",
+    "observed",
+    by="forecast",
+    xlabel="Nominal quantile level",
+    size="half",
+)
+pw.coverage_width(
+    intervals,
+    "width",
+    "coverage",
+    "level",
+    "method",
+    xlabel="Normalised width",
+    size="half",
+)
 ```
 
 ::::{grid} 1 1 2 2

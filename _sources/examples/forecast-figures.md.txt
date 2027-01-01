@@ -92,7 +92,9 @@ with the median written out. It has no legend and no vertical axis, because the 
 between the medians.
 
 ```python
-pw.density(samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW", size="half")
+pw.density(
+    samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW", size="half"
+)
 ```
 
 ```{image} ../_static/guide/forecast-density.svg
@@ -107,7 +109,9 @@ line at each median. `band=` shades the region that matters, such as the errors 
 at the right prints the share of each group inside it. Rows with no value are named in the error, not smoothed.
 
 ```python
-pw.ridgeline(errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="half")
+pw.ridgeline(
+    errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="half"
+)
 ```
 
 ```{image} ../_static/guide/forecast-ridgeline.svg
@@ -122,7 +126,13 @@ line and the coverage is part of the row label, so a method that wins on the sco
 
 ```python
 pw.change_bars(
-    heads, "model", "change", subject="FPQR (98%)", reference="quantile regression", title="Winkler score", size="half"
+    heads,
+    "model",
+    "change",
+    subject="FPQR (98%)",
+    reference="quantile regression",
+    title="Winkler score",
+    size="half",
 )
 ```
 
@@ -211,7 +221,14 @@ reason to be read as a range: the interval over the folds of a backtest, not a s
 
 ```python
 pw.bar(
-    heads, "dataset", "cwe", by="head", lower="lower", upper="upper", ylabel="Coverage-width efficiency", size="half"
+    heads,
+    "dataset",
+    "cwe",
+    by="head",
+    lower="lower",
+    upper="upper",
+    ylabel="Coverage-width efficiency",
+    size="half",
 )
 ```
 

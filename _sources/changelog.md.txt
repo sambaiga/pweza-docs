@@ -43,6 +43,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 
+- Code blocks of the documentation are set at 88 characters, the width of the page, so none scrolls sideways; a test keeps them that way.
+- `pw.folds` on lets-plot no longer draws a dark border round the legend keys, and writes a tick every year as the year so the dates are not turned on their side.
 - `pw.density` names a group with fewer than two values, `pw.change_bars` refuses a frame with no value, `pw.fan` refuses a ruler outside the data, and `pw.significance` prints `n/a` for an undecided p-value instead of `nan`.
 - Row names left of the axis no longer run past the edge of a narrow figure: the left margin of `change_bars`, `dumbbell`, `heatmap` and `significance` grows with the longest name.
 - The danger colour now comes from the brand file again, which holds `#A31515` since the kinyonga change; pweza no longer overrides it.

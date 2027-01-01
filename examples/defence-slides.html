@@ -545,7 +545,16 @@ slide without a redesign.</p>
 <section id="the-forecast-of-a-day">
 <h2>The forecast of a day<a class="headerlink" href="#the-forecast-of-a-day" title="Link to this heading">#</a></h2>
 <p>The fan of one day at slide size, on the light preset.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">,</span> <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
+    <span class="n">day</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"median"</span><span class="p">,</span>
+    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">,</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="A forecast fan of one day on a slide-sized figure with three nested blue bands" class="pw-figure" src="../_images/slide-forecast.svg" />
@@ -555,7 +564,15 @@ slide without a redesign.</p>
 <p>The ridgeline of the forecast error at four levels of the low-voltage grid, on the dark preset. The shaded band is the
 error a control decision can tolerate, and the column at the right is the share of each level inside it: the forecast can
 be acted on at the substation and not at the household.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">ridgeline</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Forecast error, kW"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">"night"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">ridgeline</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span>
+    <span class="s2">"error"</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Forecast error, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="s2">"night"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Four stacked density ridges of forecast error on a dark background with the tolerable band shaded and the share inside it printed" class="pw-figure" src="../_images/slide-ridgeline.svg" />
@@ -565,7 +582,13 @@ be acted on at the substation and not at the household.</p>
 <p>The change in a score against the reference, best first, with the subject in blue. The honest finding, a method that is
 worse than the reference, is orange.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">change_bars</span><span class="p">(</span>
-    <span class="n">heads</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"FPQR (98%)"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"quantile regression"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">"night"</span>
+    <span class="n">heads</span><span class="p">,</span>
+    <span class="s2">"model"</span><span class="p">,</span>
+    <span class="s2">"change"</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"FPQR (98%)"</span><span class="p">,</span>
+    <span class="n">reference</span><span class="o">=</span><span class="s2">"quantile regression"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="s2">"night"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>

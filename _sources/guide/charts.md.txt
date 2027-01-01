@@ -3,7 +3,10 @@
 Every chart has the same contract: a frame, the names of its columns, and keyword options.
 
 ```python
-pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", aspect=None, backend=None, style=None)
+pw.chart(
+    frame, x, y, *, title=None, xlabel=None, ylabel=None,
+    size="column", aspect=None, backend=None, style=None,
+)
 ```
 
 - `xlabel` and `ylabel` default to the capitalised column name; pass `""` to hide a title.

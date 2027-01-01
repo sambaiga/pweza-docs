@@ -612,7 +612,9 @@ narrow at night and wide at midday is read as a number and not estimated by eye.
 <p><code class="docutils literal notranslate"><span class="pre">pw.density</span></code> draws one filled curve for each group, a dashed line at its median, and names each group on its curve
 with the median written out. It has no legend and no vertical axis, because the reading is the shape and the gap
 between the medians.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">density</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"sky"</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"kW"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Net load at 14:00, kW"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">density</span><span class="p">(</span>
+    <span class="n">samples</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"sky"</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"kW"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Net load at 14:00, kW"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Two filled density curves of net load at 14:00, clear days low and cloudy days high, with dashed median lines" class="pw-figure" src="../_images/forecast-density.svg" />
@@ -622,7 +624,9 @@ between the medians.</p>
 <p><code class="docutils literal notranslate"><span class="pre">pw.ridgeline</span></code> stacks one density for each group and orders them by median, the highest at the top, with a dashed
 line at each median. <code class="docutils literal notranslate"><span class="pre">band=</span></code> shades the region that matters, such as the errors a decision can tolerate, and a column
 at the right prints the share of each group inside it. Rows with no value are named in the error, not smoothed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">ridgeline</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Forecast error, kW"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">ridgeline</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Forecast error, kW"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Four stacked density ridges of forecast error, wide for households and narrow for substations, with the tolerable band shaded and the share inside it printed" class="pw-figure" src="../_images/forecast-ridgeline.svg" />
@@ -632,7 +636,13 @@ at the right prints the share of each group inside it. Rows with no value are na
 <p><code class="docutils literal notranslate"><span class="pre">pw.change_bars</span></code> compares methods with one reference on one measure. The name of the reference sits above the zero
 line and the coverage is part of the row label, so a method that wins on the score but not on coverage is seen.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">change_bars</span><span class="p">(</span>
-    <span class="n">heads</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"FPQR (98%)"</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="s2">"quantile regression"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Winkler score"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span>
+    <span class="n">heads</span><span class="p">,</span>
+    <span class="s2">"model"</span><span class="p">,</span>
+    <span class="s2">"change"</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"FPQR (98%)"</span><span class="p">,</span>
+    <span class="n">reference</span><span class="o">=</span><span class="s2">"quantile regression"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Winkler score"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -701,7 +711,14 @@ reading for a skill or a coverage. Name the three colours in the caption.</p>
 <p><code class="docutils literal notranslate"><span class="pre">lower</span></code> and <code class="docutils literal notranslate"><span class="pre">upper</span></code> add an error bar to every bar, drawn in ink so that it reads on any bar colour. Give the bar a
 reason to be read as a range: the interval over the folds of a backtest, not a standard error of a single run.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
-    <span class="n">heads</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"cwe"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"head"</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Coverage-width efficiency"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span>
+    <span class="n">heads</span><span class="p">,</span>
+    <span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="s2">"cwe"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"head"</span><span class="p">,</span>
+    <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Coverage-width efficiency"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>

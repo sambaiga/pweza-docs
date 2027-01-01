@@ -11,7 +11,9 @@ the median written out. It has no legend and no vertical axis, because the readi
 medians. The kernel density is computed in numpy, with Silverman's bandwidth for each group unless `bandwidth=` is given.
 
 ```python
-pw.density(samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW", size="half")
+pw.density(
+    samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW", size="half"
+)
 ```
 
 ```{image} ../_static/guide/forecast-density.svg
@@ -28,7 +30,9 @@ line at each median. `band=` shades the region that matters, such as the errors 
 at the right prints the share of each group inside it.
 
 ```python
-pw.ridgeline(errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="half")
+pw.ridgeline(
+    errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="half"
+)
 ```
 
 ```{image} ../_static/guide/forecast-ridgeline.svg

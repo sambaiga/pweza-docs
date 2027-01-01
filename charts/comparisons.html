@@ -548,7 +548,14 @@ the heatmap shows how a score varies over two categories.</p>
 <p><code class="docutils literal notranslate"><span class="pre">pw.bar</span></code> draws one bar for each category, grouped by <code class="docutils literal notranslate"><span class="pre">by</span></code>. <code class="docutils literal notranslate"><span class="pre">lower</span></code> and <code class="docutils literal notranslate"><span class="pre">upper</span></code> add an error bar to every bar in ink,
 and <code class="docutils literal notranslate"><span class="pre">reference</span></code> draws a dotted level such as a target.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
-    <span class="n">heads</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"cwe"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"head"</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Coverage-width efficiency"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span>
+    <span class="n">heads</span><span class="p">,</span>
+    <span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="s2">"cwe"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"head"</span><span class="p">,</span>
+    <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Coverage-width efficiency"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -571,7 +578,8 @@ that is no better than the reference, stands out in orange. Pass <code class="do
 <p><code class="docutils literal notranslate"><span class="pre">pw.dumbbell</span></code> joins two values for each row. For the consistency of a method, take its worst and best day with
 <a class="reference internal" href="backtests.html#reducing-scores-to-a-figure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">extremes</span></code></span></a> and draw the move from the worst to the best: the shorter the
 line, the steadier the method.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">best</span> <span class="o">=</span> <span class="n">extremes</span><span class="p">(</span><span class="n">daily</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">)</span>  <span class="c1"># one row for each method: best, worst, ordered by gap</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># one row for each method: best, worst, ordered by the gap between them</span>
+<span class="n">best</span> <span class="o">=</span> <span class="n">extremes</span><span class="p">(</span><span class="n">daily</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">)</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">dumbbell</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"worst"</span><span class="p">,</span> <span class="s2">"best"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Daily Winkler score"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -583,7 +591,16 @@ line, the steadier the method.</p>
 column at the right and the two sides of the reference are named above the rows. An interval clear of the reference on
 the better side is blue, on the worse side orange, and one that crosses it is grey. <code class="docutils literal notranslate"><span class="pre">noise=</span></code> adds a grey bar behind a row,
 for example twice the spread between random seeds: an interval inside the bar is not an effect.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span><span class="n">effects</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="s2">"noise"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Change in Winkler score, %"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span>
+    <span class="n">effects</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"change"</span><span class="p">,</span>
+    <span class="s2">"low"</span><span class="p">,</span>
+    <span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">noise</span><span class="o">=</span><span class="s2">"noise"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Change in Winkler score, %"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear" class="pw-figure" src="../_images/study-forest.svg" />

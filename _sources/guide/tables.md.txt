@@ -8,7 +8,9 @@ functions load on first use.
 import pweza as pw
 
 pw.table(frame, title="Skill by horizon", stub="horizon")
-pw.metrics(runs, lower_is_better=["mae", "crps"], higher_is_better=["skill"], stub="model")
+pw.metrics(
+    runs, lower_is_better=["mae", "crps"], higher_is_better=["skill"], stub="model"
+)
 ```
 
 ```{eval-rst}

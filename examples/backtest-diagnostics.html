@@ -561,7 +561,15 @@ of their mean from the nominal level, so the method that holds 0.9 best is at th
 below.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matrix</span> <span class="o">=</span> <span class="n">with_mean</span><span class="p">(</span><span class="n">coverage</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
-    <span class="n">matrix</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"coverage"</span><span class="p">,</span> <span class="n">centre</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Test fold"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span>
+    <span class="n">matrix</span><span class="p">,</span>
+    <span class="s2">"fold"</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="n">scale</span><span class="o">=</span><span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="n">centre</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Test fold"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -572,7 +580,14 @@ below.</p>
 <h2>The steadiest method<a class="headerlink" href="#the-steadiest-method" title="Link to this heading">#</a></h2>
 <p>The worst and the best day of each method on the Winkler score, a lower score being better. The shorter the line, the
 steadier the method; the methods run from the most to the least consistent.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">dumbbell</span><span class="p">(</span><span class="n">extremes</span><span class="p">(</span><span class="n">daily</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">),</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"worst"</span><span class="p">,</span> <span class="s2">"best"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Daily Winkler score"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">dumbbell</span><span class="p">(</span>
+    <span class="n">extremes</span><span class="p">(</span><span class="n">daily</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">),</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"worst"</span><span class="p">,</span>
+    <span class="s2">"best"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Daily Winkler score"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Four methods as dumbbells from their worst to their best day, the most consistent method first" class="pw-figure" src="../_images/study-dumbbell.svg" />
@@ -583,7 +598,13 @@ steadier the method; the methods run from the most to the least consistent.</p>
 before the methods are compared across feeders. FPQR is the subject colour.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">rescaled</span><span class="o">=</span><span class="n">rescale</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">))</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
-    <span class="n">summary</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"rescaled"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"method"</span><span class="p">,</span> <span class="n">colours</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Rescaled score, 1 is best"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span>
+    <span class="n">summary</span><span class="p">,</span>
+    <span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="s2">"rescaled"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">colours</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Rescaled score, 1 is best"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -593,7 +614,16 @@ before the methods are compared across feeders. FPQR is the subject colour.</p>
 <h2>Which differences are real<a class="headerlink" href="#which-differences-are-real" title="Link to this heading">#</a></h2>
 <p>The change in the Winkler score against quantile regression, with a bootstrap interval. The grey bar behind a row is
 twice the spread between random seeds: an interval inside it is not an effect.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span><span class="n">effects</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="s2">"noise"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Change in Winkler score, %"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span>
+    <span class="n">effects</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"change"</span><span class="p">,</span>
+    <span class="s2">"low"</span><span class="p">,</span>
+    <span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">noise</span><span class="o">=</span><span class="s2">"noise"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Change in Winkler score, %"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear" class="pw-figure" src="../_images/study-forest.svg" />
@@ -602,8 +632,23 @@ twice the spread between random seeds: an interval inside it is not an effect.</
 <h2>Calibration and the cost of width<a class="headerlink" href="#calibration-and-the-cost-of-width" title="Link to this heading">#</a></h2>
 <p>Reliability of the nominal quantile levels before and after recalibration, and the coverage that each method buys with
 its width.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">reliability</span><span class="p">(</span><span class="n">curves</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"observed"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Nominal quantile level"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">coverage_width</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Normalised width"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">reliability</span><span class="p">(</span>
+    <span class="n">curves</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="s2">"observed"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Nominal quantile level"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">coverage_width</span><span class="p">(</span>
+    <span class="n">intervals</span><span class="p">,</span>
+    <span class="s2">"width"</span><span class="p">,</span>
+    <span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Normalised width"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
