@@ -7,11 +7,13 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 
+- The legend of a lets-plot figure in the `night` style had a white background that hid its text; it now takes the background of the style (all engines).
 - The documentation pages no longer carry the logo: the navigation bar shows the name as text and the landing page opens on its tagline. The favicon and the README keep the mark.
 - The legend of `pw.line` wraps to a second row when the series names are too long for one row at the figure width, so a long name is no longer clipped at half width (`legend_rows` in `pweza.charts.preparation`; all three engines).
 
 ### Added
 
+- `subtitle=` and `source=` on every chart: a grey line under the title and a left-aligned Source line under the plot, each with its own room so the plotting area keeps its aspect, on the three engines.
 - Every documentation figure is written with its text alternative, taken from the page that shows it, and the docs workflow runs `python -m pweza.lint` over the built figures so that a figure without one fails the build.
 - `change=False` on `pw.forest` for quantities that are not changes (a quoted life, a rate): one colour, no side names, unsigned estimates, and a reference that is a plain dotted level or `None`. `reference=None` with changes or a noise bar raises a `ValueError`.
 

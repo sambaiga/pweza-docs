@@ -669,6 +669,20 @@ their own margins, so there it holds to within about 6 % on lets-plot and 15 % o
 <code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;forecast.svg&quot;,</span> <span class="pre">alt=&quot;...&quot;)</span></code> writes the text into the SVG as its <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, which
 screen readers announce; the caption stays in the page.</p>
 </section>
+<section id="subtitle-and-source">
+<h2>Subtitle and source<a class="headerlink" href="#subtitle-and-source" title="Link to this heading">#</a></h2>
+<p>Every chart takes <code class="docutils literal notranslate"><span class="pre">subtitle=</span></code>, a line under the title that says what is plotted and in which unit, and <code class="docutils literal notranslate"><span class="pre">source=</span></code>, where the data come from. The source is written under the plot after the word “Source:”. Both are left aligned, set in the grey of the style and given their own room, so the plotting area keeps its aspect.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"load"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"The evening peak moves later"</span><span class="p">,</span>
+    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Hourly load of one feeder, kW"</span><span class="p">,</span>
+    <span class="n">source</span><span class="o">=</span><span class="s2">"Simulated feeder"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
 <section id="figure-lint">
 <h2>Figure lint<a class="headerlink" href="#figure-lint" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.save</span></code> checks a figure against the rules of the standard before it writes the file and raises a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> that
@@ -737,6 +751,7 @@ on the background. Every preset passes. Pass <code class="docutils literal notra
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-the-charts-keep">Rules the charts keep</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sizes-aspect-and-type">Sizes, aspect and type</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subtitle-and-source">Subtitle and source</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure-lint">Figure lint</a></li>
 </ul>
   </nav></div>

@@ -105,6 +105,21 @@ An axis title longer than its axis raises a `UserWarning`: name the quantity and
 `pw.save(figure, "forecast.svg", alt="...")` writes the text into the SVG as its `<title>` and `<desc>`, which
 screen readers announce; the caption stays in the page.
 
+## Subtitle and source
+
+Every chart takes `subtitle=`, a line under the title that says what is plotted and in which unit, and `source=`, where the data come from. The source is written under the plot after the word "Source:". Both are left aligned, set in the grey of the style and given their own room, so the plotting area keeps its aspect.
+
+```python
+pw.line(
+    frame,
+    "hour",
+    "load",
+    title="The evening peak moves later",
+    subtitle="Hourly load of one feeder, kW",
+    source="Simulated feeder",
+)
+```
+
 ## Figure lint
 
 `pw.save` checks a figure against the rules of the standard before it writes the file and raises a `UserWarning` that
