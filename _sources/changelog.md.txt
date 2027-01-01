@@ -33,6 +33,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- `tests/unit/test_mirror.py` fails when a new module has no test module at its mirrored path; the modules that predate the rule are listed and the list may only shrink.
+
 - The gallery shows direct end labels and a diverging heatmap on every engine.
 
 - The number on a heatmap tile is ink or white by contrast with the tile's own colour (it was by the half of the value range), and is set at `label_size`.

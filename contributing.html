@@ -566,7 +566,10 @@ helps; the examples run as tests. Nested helpers need them too (<code class="doc
 <li><p>A test for every function: known answers, edge cases and the documented errors. A fix has a regression test that
 fails on the old code.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tests/unit/</span></code> mirrors the package: <code class="docutils literal notranslate"><span class="pre">pweza/sizes.py</span></code> is tested in <code class="docutils literal notranslate"><span class="pre">tests/unit/test_sizes.py</span></code>,
-<code class="docutils literal notranslate"><span class="pre">pweza/charts/line.py</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/unit/charts/</span></code>, <code class="docutils literal notranslate"><span class="pre">pweza/engines/pyplot.py</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/unit/engines/</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">pweza/charts/line.py</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/unit/charts/</span></code>, <code class="docutils literal notranslate"><span class="pre">pweza/engines/pyplot.py</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/unit/engines/</span></code>.
+<code class="docutils literal notranslate"><span class="pre">tests/unit/test_mirror.py</span></code> fails when a new module has no <code class="docutils literal notranslate"><span class="pre">test_&lt;name&gt;.py</span></code> at its mirrored path. Modules that
+predate the rule are listed in <code class="docutils literal notranslate"><span class="pre">WITHOUT_MIRROR</span></code>; the list may only shrink, so a test that is moved to its mirror
+path must also be removed from it.</p></li>
 <li><p>A chart enters pweza when two projects need it and it names no domain object.</p></li>
 <li><p>No domain words in the library: feeders and forecasts belong to the gallery’s data, not to a chart.</p></li>
 </ul>

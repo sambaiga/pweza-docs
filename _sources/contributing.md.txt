@@ -46,6 +46,9 @@ Where new code goes:
   fails on the old code.
 - `tests/unit/` mirrors the package: `pweza/sizes.py` is tested in `tests/unit/test_sizes.py`,
   `pweza/charts/line.py` in `tests/unit/charts/`, `pweza/engines/pyplot.py` in `tests/unit/engines/`.
+  `tests/unit/test_mirror.py` fails when a new module has no `test_<name>.py` at its mirrored path. Modules that
+  predate the rule are listed in `WITHOUT_MIRROR`; the list may only shrink, so a test that is moved to its mirror
+  path must also be removed from it.
 - A chart enters pweza when two projects need it and it names no domain object.
 - No domain words in the library: feeders and forecasts belong to the gallery's data, not to a chart.
 
