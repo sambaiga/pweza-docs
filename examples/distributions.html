@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Groups and anomalies &#8212; pweza</title>
+    <title>Densities, ridgelines and histograms &#8212; pweza</title>
   
   
   
@@ -56,13 +56,13 @@
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/groups-and-anomalies';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/distributions';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Battery end of life" href="battery-end-of-life.html" />
-    <link rel="prev" title="Diagrams of forecasting ideas" href="forecast-concepts.html" />
+    <link rel="next" title="Matrices, scatters and folds" href="matrices-and-scatters.html" />
+    <link rel="prev" title="Bars, dumbbells and effects" href="bars.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -469,15 +469,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="forecast-figures.html">A forecast study in figures</a></li>
-<li class="toctree-l1"><a class="reference internal" href="backtest-diagnostics.html">Backtest diagnostics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Diagrams from courses, reviews and studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lines.html">Lines, bands and fans</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bars.html">Bars, dumbbells and effects</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Densities, ridgelines and histograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices-and-scatters.html">Matrices, scatters and folds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">Reliability and width</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Block diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="forecast-concepts.html">Diagrams of forecasting ideas</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Groups and anomalies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="battery-end-of-life.html">Battery end of life</a></li>
-<li class="toctree-l1"><a class="reference internal" href="planting-date.html">Planting date from the rains</a></li>
-<li class="toctree-l1"><a class="reference internal" href="calibration-of-a-forecast.html">Calibration of a forecast</a></li>
-<li class="toctree-l1"><a class="reference internal" href="defence-slides.html">Defence slides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sizes-and-presets.html">Sizes and presets</a></li>
 </ul>
 </div>
 </nav></div>
@@ -521,7 +520,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Groups and anomalies</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Densities, ridgelines and histograms</span></li>
   </ul>
 </nav>
 </div>
@@ -538,30 +537,42 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="groups-and-anomalies">
-<h1>Groups and anomalies<a class="headerlink" href="#groups-and-anomalies" title="Link to this heading">#</a></h1>
-<p>A utility that studies the daily load profiles of its customers asks two questions in turn. How many groups of
-customers are there? Which customers do not belong to their group? This page draws the evidence for each answer. The
-data are simulated for the documentation: 400 households, of which 40 have an unusual daily peak.</p>
-<p>Each figure is a separate chart, because a figure has one panel.</p>
-<section id="how-many-groups">
-<h2>How many groups<a class="headerlink" href="#how-many-groups" title="Link to this heading">#</a></h2>
-<p>A clustering method needs the number of groups in advance. The silhouette index scores a clustering from -1 to 1, a
-higher value meaning groups that are tight and well apart, so the number of groups is read at its highest point.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">selection</span><span class="p">,</span>
-    <span class="s2">"groups"</span><span class="p">,</span>
-    <span class="s2">"silhouette"</span><span class="p">,</span>
-    <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">notes</span><span class="o">=</span><span class="p">[(</span><span class="mf">4.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"Best: 4 groups"</span><span class="p">)],</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Number of groups"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Silhouette index"</span><span class="p">,</span>
+  <section class="tex2jax_ignore mathjax_ignore" id="densities-ridgelines-and-histograms">
+<h1>Densities, ridgelines and histograms<a class="headerlink" href="#densities-ridgelines-and-histograms" title="Link to this heading">#</a></h1>
+<p>A distribution chart shows how values spread. <code class="docutils literal notranslate"><span class="pre">pw.density</span></code> compares two groups, <code class="docutils literal notranslate"><span class="pre">pw.ridgeline</span></code> stacks the density of many groups with the share inside a band, <code class="docutils literal notranslate"><span class="pre">pw.histogram</span></code> counts values against an expected level, <code class="docutils literal notranslate"><span class="pre">pw.strip</span></code> draws every observation and <code class="docutils literal notranslate"><span class="pre">pw.pit_ecdf</span></code> compares the probability integral transform with the uniform distribution. The data are simulated for the documentation.</p>
+<section id="the-distribution-on-two-kinds-of-day">
+<h2>The distribution on two kinds of day<a class="headerlink" href="#the-distribution-on-two-kinds-of-day" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.density</span></code> draws one filled curve for each group, a dashed line at its median, and names each group on its curve
+with the median written out. It has no legend and no vertical axis, because the reading is the shape and the gap
+between the medians.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">density</span><span class="p">(</span>
+    <span class="n">samples</span><span class="p">,</span>
+    <span class="s2">"load"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"sky"</span><span class="p">,</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"kW"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Net load at 14:00, kW"</span><span class="p">,</span>
     <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="The silhouette index for two to ten groups, highest at four groups and falling after it" class="pw-figure" src="../_images/case-group-index.svg" />
-<p>The index peaks at four groups and falls steadily for more, so four is the number to use.</p>
+<img alt="Two filled density curves of net load at 14:00, clear days low and cloudy days high, with dashed median lines" class="pw-figure" src="../_images/forecast-density.svg" />
+</section>
+<section id="the-error-across-levels-of-the-grid">
+<h2>The error across levels of the grid<a class="headerlink" href="#the-error-across-levels-of-the-grid" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.ridgeline</span></code> stacks one density for each group and orders them by median, the highest at the top, with a dashed
+line at each median. <code class="docutils literal notranslate"><span class="pre">band=</span></code> shades the region that matters, such as the errors a decision can tolerate, and a column
+at the right prints the share of each group inside it. Rows with no value are named in the error, not smoothed.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">ridgeline</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span>
+    <span class="s2">"error"</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Forecast error, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Four stacked density ridges of forecast error, wide for households and narrow for substations, with the tolerable band shaded and the share inside it printed" class="pw-figure" src="../_images/forecast-ridgeline.svg" />
 </section>
 <section id="which-households-are-unusual">
 <h2>Which households are unusual<a class="headerlink" href="#which-households-are-unusual" title="Link to this heading">#</a></h2>
@@ -582,42 +593,59 @@ above that level is the evidence of anomalies.</p>
 <p>The bars are flat at the expected level except the first, so the excess is confined to small p-values, which is the
 signature of a few true anomalies among many typical households.</p>
 </section>
-<section id="how-many-to-flag">
-<h2>How many to flag<a class="headerlink" href="#how-many-to-flag" title="Link to this heading">#</a></h2>
-<p>Flagging every household with a p-value below 0.05 also flags about 5 % of the typical ones. The Benjamini-Hochberg rule
-instead controls the share of false flags among the flagged households.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
-    <span class="n">flagged</span><span class="p">,</span>
-    <span class="s2">"rule"</span><span class="p">,</span>
-    <span class="s2">"flagged"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Households flagged"</span><span class="p">,</span>
+<section id="when-the-rains-begin">
+<h2>When the rains begin<a class="headerlink" href="#when-the-rains-begin" title="Link to this heading">#</a></h2>
+<p>The day of the year on which the rains began in 30 seasons, in three zones. Each dot is a season and the bar is the
+mean.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span>
+    <span class="n">onsets</span><span class="p">,</span>
+    <span class="s2">"zone"</span><span class="p">,</span>
+    <span class="s2">"onset"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Onset, day of year"</span><span class="p">,</span>
     <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Two bars of the households flagged, many under the uncorrected threshold and fewer under the Benjamini-Hochberg rule" class="pw-figure" src="../_images/case-group-flags.svg" />
-<p>The uncorrected threshold flags 65 households, more than the 40 that are unusual, so at least 25 of the flags are false.
-The corrected rule flags 26, and it is the one to act on.</p>
+<img alt="Dots of the onset day of 30 seasons in three zones with a mean bar, later from the coast to the highlands" class="pw-figure" src="../_images/case-rains-onset.svg" />
+<p>The onset is later inland and spans more than five weeks from the earliest to the latest season in every zone, so no single calendar date suits every season.</p>
 </section>
-<section id="what-the-detector-can-find">
-<h2>What the detector can find<a class="headerlink" href="#what-the-detector-can-find" title="Link to this heading">#</a></h2>
-<p>The last question is how large an anomaly must be before a detector finds it. Inject anomalies of known size into
-typical profiles and record the share found.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">detection</span><span class="p">,</span>
-    <span class="s2">"size"</span><span class="p">,</span>
-    <span class="s2">"detected"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"detector"</span><span class="p">,</span>
-    <span class="n">unit_interval</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Size of the anomaly, </span><span class="si">% o</span><span class="s2">f the peak"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Share detected"</span><span class="p">,</span>
+<section id="the-probability-integral-transform">
+<h2>The probability integral transform<a class="headerlink" href="#the-probability-integral-transform" title="Link to this heading">#</a></h2>
+<p>The probability integral transform (PIT) of a season is the forecast probability of an onset no later than the one that
+occurred. For a calibrated forecast the PIT values are uniform. The chart draws the empirical distribution of the PIT
+values minus the uniform distribution, so a calibrated forecast stays near zero, inside a band that holds a uniform sample of
+the same size at every point with probability 0.95.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">pit_ecdf</span><span class="p">(</span>
+    <span class="n">pit</span><span class="p">,</span>
+    <span class="s2">"pit"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
     <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Detection curves of three detectors rising with the size of the anomaly, the distance to the group earliest" class="pw-figure" src="../_images/case-group-detection.svg" />
-<p>All three detectors find large anomalies. They differ on small ones: the distance to the group finds half of the
-anomalies at 25 % of the peak, where the threshold needs 40 %.</p>
+<img alt="The ECDF of PIT values minus the uniform one for three forecasts, the posterior inside the band and the other two outside it" class="pw-figure" src="../_images/calibration-pit.svg" />
+<p>The posterior stays inside the band. Climatology lies below zero along the whole curve, so its PIT values are too high:
+the onset came later than it forecast, which is a bias. The seasonal outlook rises above zero on the left and falls
+below it on the right, so its PIT values gather at the two ends: the outlook is too narrow, and the onset falls outside
+its range more often than it says.</p>
+</section>
+<section id="the-same-values-as-a-histogram">
+<h2>The same values as a histogram<a class="headerlink" href="#the-same-values-as-a-histogram" title="Link to this heading">#</a></h2>
+<p>A histogram of the PIT values of the posterior against the uniform level is the older form of the same check. It shows
+the shape of a departure less clearly than the ECDF difference, and it has no band, so it is best used to explain the
+check.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span>
+    <span class="n">posterior</span><span class="p">,</span>
+    <span class="s2">"pit"</span><span class="p">,</span>
+    <span class="n">bins</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">expected</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Probability integral transform"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A histogram of ten bins of the posterior PIT values around the dashed uniform level" class="pw-figure" src="../_images/calibration-histogram.svg" />
+<p>The bars scatter about the dashed level without a pattern, which is what 300 uniform values look like.</p>
 </section>
 </section>
 
@@ -632,20 +660,20 @@ anomalies at 25 % of the peak, where the threshold needs 40 %.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="forecast-concepts.html"
+       href="bars.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Diagrams of forecasting ideas</p>
+        <p class="prev-next-title">Bars, dumbbells and effects</p>
       </div>
     </a>
     <a class="right-next"
-       href="battery-end-of-life.html"
+       href="matrices-and-scatters.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Battery end of life</p>
+        <p class="prev-next-title">Matrices, scatters and folds</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -668,10 +696,12 @@ anomalies at 25 % of the peak, where the threshold needs 40 %.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-groups">How many groups</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-distribution-on-two-kinds-of-day">The distribution on two kinds of day</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-across-levels-of-the-grid">The error across levels of the grid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-households-are-unusual">Which households are unusual</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-to-flag">How many to flag</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-detector-can-find">What the detector can find</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-rains-begin">When the rains begin</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-probability-integral-transform">The probability integral transform</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-values-as-a-histogram">The same values as a histogram</a></li>
 </ul>
   </nav></div>
 

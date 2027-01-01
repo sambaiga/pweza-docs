@@ -1,4 +1,4 @@
-# Defence slides
+# Sizes and presets
 
 A slide is read from a distance, so a figure for a slide is the same chart at a larger size with larger type, and often
 on a dark background. The chart does not change: `size="slide"` sets a width of 10 inches and scales the type to match,

@@ -1,9 +1,9 @@
-# Diagrams from courses, reviews and studies
+# Block diagrams
 
 A diagram explains a procedure or a choice that a chart cannot show: the order of the steps of a project, a rule
-that guards a commit, the records a review keeps at each stage. These seven diagrams were drawn for a teaching
-course on machine learning practice, a systematic review and a study of case-based recommendation. Each is rebuilt
-here in a few lines of pweza, with the same colours by role, the same type and the same card shapes as the charts, so
+that guards a commit, the records a review keeps at each stage. These seven diagrams cover a project workflow, a
+time split, a gate, a contract, a screening of records, a funnel of checks and a procedure. Each is drawn
+in a few lines of pweza, with the same colours by role, the same type and the same card shapes as the charts, so
 a diagram and a chart on one page look like one document.
 
 Every diagram draws with matplotlib whichever engine the charts use, takes the names of

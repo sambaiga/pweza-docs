@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Calibration of a forecast &#8212; pweza</title>
+    <title>Reliability and width &#8212; pweza</title>
   
   
   
@@ -56,13 +56,13 @@
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/calibration-of-a-forecast';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/reliability';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Defence slides" href="defence-slides.html" />
-    <link rel="prev" title="Planting date from the rains" href="planting-date.html" />
+    <link rel="next" title="Block diagrams" href="diagrams.html" />
+    <link rel="prev" title="Matrices, scatters and folds" href="matrices-and-scatters.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -469,15 +469,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="forecast-figures.html">A forecast study in figures</a></li>
-<li class="toctree-l1"><a class="reference internal" href="backtest-diagnostics.html">Backtest diagnostics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Diagrams from courses, reviews and studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lines.html">Lines, bands and fans</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bars.html">Bars, dumbbells and effects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distributions.html">Densities, ridgelines and histograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices-and-scatters.html">Matrices, scatters and folds</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Reliability and width</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Block diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="forecast-concepts.html">Diagrams of forecasting ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="groups-and-anomalies.html">Groups and anomalies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="battery-end-of-life.html">Battery end of life</a></li>
-<li class="toctree-l1"><a class="reference internal" href="planting-date.html">Planting date from the rains</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Calibration of a forecast</a></li>
-<li class="toctree-l1"><a class="reference internal" href="defence-slides.html">Defence slides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sizes-and-presets.html">Sizes and presets</a></li>
 </ul>
 </div>
 </nav></div>
@@ -521,7 +520,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Calibration of a forecast</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Reliability and width</span></li>
   </ul>
 </nav>
 </div>
@@ -538,71 +537,9 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="calibration-of-a-forecast">
-<h1>Calibration of a forecast<a class="headerlink" href="#calibration-of-a-forecast" title="Link to this heading">#</a></h1>
-<p>A probabilistic forecast is calibrated when its probabilities match how often events happen. This page checks three
-forecasts of the onset of the rains over 300 seasons: the posterior of a model, a seasonal outlook issued once before the
-season, and climatology, the distribution of past onsets. The forecasts and the outcomes are simulated for the
-documentation.</p>
-<p>Each figure is a separate chart, because a figure has one panel.</p>
-<section id="the-probability-integral-transform">
-<h2>The probability integral transform<a class="headerlink" href="#the-probability-integral-transform" title="Link to this heading">#</a></h2>
-<p>The probability integral transform (PIT) of a season is the forecast probability of an onset no later than the one that
-occurred. For a calibrated forecast the PIT values are uniform. The chart draws the empirical distribution of the PIT
-values minus the uniform distribution, so a calibrated forecast stays near zero, inside a band that holds a uniform sample of
-the same size at every point with probability 0.95.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">pit_ecdf</span><span class="p">(</span>
-    <span class="n">pit</span><span class="p">,</span>
-    <span class="s2">"pit"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="The ECDF of PIT values minus the uniform one for three forecasts, the posterior inside the band and the other two outside it" class="pw-figure" src="../_images/calibration-pit.svg" />
-<p>The posterior stays inside the band. Climatology lies below zero along the whole curve, so its PIT values are too high:
-the onset came later than it forecast, which is a bias. The seasonal outlook rises above zero on the left and falls
-below it on the right, so its PIT values gather at the two ends: the outlook is too narrow, and the onset falls outside
-its range more often than it says.</p>
-</section>
-<section id="the-same-values-as-a-histogram">
-<h2>The same values as a histogram<a class="headerlink" href="#the-same-values-as-a-histogram" title="Link to this heading">#</a></h2>
-<p>A histogram of the PIT values of the posterior against the uniform level is the older form of the same check. It shows
-the shape of a departure less clearly than the ECDF difference, and it has no band, so it is best used to explain the
-check.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span>
-    <span class="n">posterior</span><span class="p">,</span>
-    <span class="s2">"pit"</span><span class="p">,</span>
-    <span class="n">bins</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-    <span class="n">expected</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Probability integral transform"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="A histogram of ten bins of the posterior PIT values around the dashed uniform level" class="pw-figure" src="../_images/calibration-histogram.svg" />
-<p>The bars scatter about the dashed level without a pattern, which is what 300 uniform values look like.</p>
-</section>
-<section id="coverage-by-days-ahead">
-<h2>Coverage by days ahead<a class="headerlink" href="#coverage-by-days-ahead" title="Link to this heading">#</a></h2>
-<p>An 80 % interval should hold the onset in 80 % of the seasons. The chart draws the observed coverage at each lead inside
-the range that a calibrated interval takes, which widens where fewer seasons stand behind a point.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">coverage</span><span class="p">(</span>
-    <span class="n">coverage</span><span class="p">,</span>
-    <span class="s2">"lead"</span><span class="p">,</span>
-    <span class="s2">"coverage"</span><span class="p">,</span>
-    <span class="s2">"seasons"</span><span class="p">,</span>
-    <span class="mf">0.8</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Days ahead"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="Observed coverage of an 80 per cent interval by days ahead, the posterior inside the band and the outlook below it" class="pw-figure" src="../_images/calibration-coverage.svg" />
-<p>The posterior holds its nominal coverage at every lead. The seasonal outlook starts below 0.8 and falls below 0.6
-three weeks ahead, because its interval does not widen as the onset becomes harder to forecast.</p>
-</section>
+  <section class="tex2jax_ignore mathjax_ignore" id="reliability-and-width">
+<h1>Reliability and width<a class="headerlink" href="#reliability-and-width" title="Link to this heading">#</a></h1>
+<p>A probabilistic forecast is judged by whether its probabilities are right and by what its intervals cost. <code class="docutils literal notranslate"><span class="pre">pw.reliability</span></code> draws observed frequency against the stated probability and <code class="docutils literal notranslate"><span class="pre">pw.coverage_width</span></code> draws coverage against the width of the interval. The data are simulated for the documentation.</p>
 <section id="reliability-of-a-probability">
 <h2>Reliability of a probability<a class="headerlink" href="#reliability-of-a-probability" title="Link to this heading">#</a></h2>
 <p>For the forecast probability of an onset within a week, the chart draws the observed frequency against each forecast
@@ -621,6 +558,40 @@ probability. A calibrated forecast lies on the dotted diagonal.</p>
 <p>The raw probabilities are too extreme: an onset forecast at 0.9 happened 72 % of the time and one forecast at 0.1
 happened 28 % of the time. The recalibrated probabilities follow the diagonal.</p>
 </section>
+<section id="calibration-and-the-cost-of-width">
+<h2>Calibration and the cost of width<a class="headerlink" href="#calibration-and-the-cost-of-width" title="Link to this heading">#</a></h2>
+<p>Reliability of the nominal quantile levels before and after recalibration, and the coverage that each method buys with
+its width.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">reliability</span><span class="p">(</span>
+    <span class="n">curves</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="s2">"observed"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Nominal quantile level"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">coverage_width</span><span class="p">(</span>
+    <span class="n">intervals</span><span class="p">,</span>
+    <span class="s2">"width"</span><span class="p">,</span>
+    <span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Normalised width"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<img alt="Two reliability curves against the dotted diagonal, the raw forecast above it and the recalibrated one on it" class="pw-figure" src="../_images/study-reliability.svg" />
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<img alt="Three methods as lines of coverage against width through three nominal levels, each level a dotted horizontal line" class="pw-figure" src="../_images/study-tradeoff.svg" />
+</div>
+</div>
+</div>
+</section>
 </section>
 
 
@@ -634,20 +605,20 @@ happened 28 % of the time. The recalibrated probabilities follow the diagonal.</
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="planting-date.html"
+       href="matrices-and-scatters.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Planting date from the rains</p>
+        <p class="prev-next-title">Matrices, scatters and folds</p>
       </div>
     </a>
     <a class="right-next"
-       href="defence-slides.html"
+       href="diagrams.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Defence slides</p>
+        <p class="prev-next-title">Block diagrams</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -670,10 +641,8 @@ happened 28 % of the time. The recalibrated probabilities follow the diagonal.</
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-probability-integral-transform">The probability integral transform</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-values-as-a-histogram">The same values as a histogram</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coverage-by-days-ahead">Coverage by days ahead</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reliability-of-a-probability">Reliability of a probability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calibration-and-the-cost-of-width">Calibration and the cost of width</a></li>
 </ul>
   </nav></div>
 

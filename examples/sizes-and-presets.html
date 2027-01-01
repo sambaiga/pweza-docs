@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Planting date from the rains &#8212; pweza</title>
+    <title>Sizes and presets &#8212; pweza</title>
   
   
   
@@ -56,13 +56,13 @@
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/planting-date';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/sizes-and-presets';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Calibration of a forecast" href="calibration-of-a-forecast.html" />
-    <link rel="prev" title="Battery end of life" href="battery-end-of-life.html" />
+    <link rel="next" title="Gallery" href="../gallery.html" />
+    <link rel="prev" title="Diagrams of forecasting ideas" href="forecast-concepts.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -469,15 +469,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="forecast-figures.html">A forecast study in figures</a></li>
-<li class="toctree-l1"><a class="reference internal" href="backtest-diagnostics.html">Backtest diagnostics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Diagrams from courses, reviews and studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lines.html">Lines, bands and fans</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bars.html">Bars, dumbbells and effects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distributions.html">Densities, ridgelines and histograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices-and-scatters.html">Matrices, scatters and folds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">Reliability and width</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Block diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="forecast-concepts.html">Diagrams of forecasting ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="groups-and-anomalies.html">Groups and anomalies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="battery-end-of-life.html">Battery end of life</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Planting date from the rains</a></li>
-<li class="toctree-l1"><a class="reference internal" href="calibration-of-a-forecast.html">Calibration of a forecast</a></li>
-<li class="toctree-l1"><a class="reference internal" href="defence-slides.html">Defence slides</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Sizes and presets</a></li>
 </ul>
 </div>
 </nav></div>
@@ -521,7 +520,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Planting date from the rains</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Sizes and presets</span></li>
   </ul>
 </nav>
 </div>
@@ -538,87 +537,74 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="planting-date-from-the-rains">
-<h1>Planting date from the rains<a class="headerlink" href="#planting-date-from-the-rains" title="Link to this heading">#</a></h1>
-<p>A farmer plants when the rains begin. Plant early and the seedlings may die in a dry spell; wait and the season’s yield
-shrinks. This page draws the evidence for choosing the day. The data are simulated for the documentation and have the
-shape of a regional study.</p>
-<p>Each figure is a separate chart, because a figure has one panel.</p>
-<section id="when-the-rains-begin">
-<h2>When the rains begin<a class="headerlink" href="#when-the-rains-begin" title="Link to this heading">#</a></h2>
-<p>The day of the year on which the rains began in 30 seasons, in three zones. Each dot is a season and the bar is the
-mean.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span>
-    <span class="n">onsets</span><span class="p">,</span>
-    <span class="s2">"zone"</span><span class="p">,</span>
-    <span class="s2">"onset"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Onset, day of year"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+  <section class="tex2jax_ignore mathjax_ignore" id="sizes-and-presets">
+<h1>Sizes and presets<a class="headerlink" href="#sizes-and-presets" title="Link to this heading">#</a></h1>
+<p>A slide is read from a distance, so a figure for a slide is the same chart at a larger size with larger type, and often
+on a dark background. The chart does not change: <code class="docutils literal notranslate"><span class="pre">size=&quot;slide&quot;</span></code> sets a width of 10 inches and scales the type to match,
+and <code class="docutils literal notranslate"><span class="pre">style=&quot;night&quot;</span></code> draws on the dark preset. The plotting area keeps its shape, so a figure moves between a page and a
+slide without a redesign.</p>
+<section id="the-forecast-of-a-day">
+<h2>The forecast of a day<a class="headerlink" href="#the-forecast-of-a-day" title="Link to this heading">#</a></h2>
+<p>The fan of one day at slide size, on the light preset.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
+    <span class="n">day</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"median"</span><span class="p">,</span>
+    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">,</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Dots of the onset day of 30 seasons in three zones with a mean bar, later from the coast to the highlands" class="pw-figure" src="../_images/case-rains-onset.svg" />
-<p>The onset is later inland and spans more than five weeks from the earliest to the latest season in every zone, so no single calendar date suits every season.</p>
+<img alt="A forecast fan of one day on a slide-sized figure with three nested blue bands" class="pw-figure" src="../_images/slide-forecast.svg" />
 </section>
-<section id="the-best-day-to-plant">
-<h2>The best day to plant<a class="headerlink" href="#the-best-day-to-plant" title="Link to this heading">#</a></h2>
-<p>The expected loss of planting on each day adds the cost of waiting to the cost of a failed crop weighted by the chance
-of failure. The loss falls while the failure risk falls faster than the cost of waiting grows, and rises after that.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">loss</span><span class="p">,</span>
-    <span class="s2">"day"</span><span class="p">,</span>
-    <span class="s2">"loss"</span><span class="p">,</span>
-    <span class="n">from_zero</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">notes</span><span class="o">=</span><span class="p">[(</span><span class="mf">309.0</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">,</span> <span class="s2">"Best day 318"</span><span class="p">)],</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Planting day of the year"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Expected loss"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<section id="the-error-at-each-level-of-the-grid">
+<h2>The error at each level of the grid<a class="headerlink" href="#the-error-at-each-level-of-the-grid" title="Link to this heading">#</a></h2>
+<p>The ridgeline of the forecast error at four levels of the low-voltage grid, on the dark preset. The shaded band is the
+error a control decision can tolerate, and the column at the right is the share of each level inside it: the forecast can
+be acted on at the substation and not at the household.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">ridgeline</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span>
+    <span class="s2">"error"</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Forecast error, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="s2">"night"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="The expected loss of planting by day, with its lowest point at day 318" class="pw-figure" src="../_images/case-rains-loss.svg" />
-<p>The lowest point is the best day. The loss is flat near it, so a few days either way cost little.</p>
+<img alt="Four stacked density ridges of forecast error on a dark background with the tolerable band shaded and the share inside it printed" class="pw-figure" src="../_images/slide-ridgeline.svg" />
 </section>
-<section id="how-far-ahead-the-forecast-helps">
-<h2>How far ahead the forecast helps<a class="headerlink" href="#how-far-ahead-the-forecast-helps" title="Link to this heading">#</a></h2>
-<p>The Brier skill of the posterior chance of onset is measured against climatology, 0 meaning no better. The seasonal
-outlook is the forecast that is issued once before the season.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">skill</span><span class="p">,</span>
-    <span class="s2">"lead"</span><span class="p">,</span>
-    <span class="s2">"skill"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
-    <span class="n">subject</span><span class="o">=</span><span class="s2">"Posterior"</span><span class="p">,</span>
-    <span class="n">reference</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">label_ends</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Days ahead"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Brier skill"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<section id="methods-against-a-reference">
+<h2>Methods against a reference<a class="headerlink" href="#methods-against-a-reference" title="Link to this heading">#</a></h2>
+<p>The change in a score against the reference, best first, with the subject in blue. The honest finding, a method that is
+worse than the reference, is orange.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">change_bars</span><span class="p">(</span>
+    <span class="n">heads</span><span class="p">,</span>
+    <span class="s2">"model"</span><span class="p">,</span>
+    <span class="s2">"change"</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"FPQR (98%)"</span><span class="p">,</span>
+    <span class="n">reference</span><span class="o">=</span><span class="s2">"quantile regression"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"slide"</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="s2">"night"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Brier skill against days ahead for a posterior forecast and a seasonal outlook, both falling, the posterior higher" class="pw-figure" src="../_images/case-rains-skill.svg" />
-<p>The posterior beats climatology up to three weeks ahead, and the seasonal outlook only for the first 16 days.</p>
+<img alt="Horizontal bars of the change in score against a reference for four methods on a dark background, the subject in blue" class="pw-figure" src="../_images/slide-change.svg" />
 </section>
-<section id="a-signal-from-the-ocean">
-<h2>A signal from the ocean<a class="headerlink" href="#a-signal-from-the-ocean" title="Link to this heading">#</a></h2>
-<p>The ocean dipole index of each season against the delay of the onset. Seasons whose onset was late by over eight days
-are marked.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
-    <span class="n">seasons</span><span class="p">,</span>
-    <span class="s2">"dipole"</span><span class="p">,</span>
-    <span class="s2">"delay"</span><span class="p">,</span>
-    <span class="n">highlight</span><span class="o">=</span><span class="s2">"late"</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Dipole index"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Delay of the onset, days"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="Delay of the onset against the dipole index, falling, with the seasons of a late onset filled in orange" class="pw-figure" src="../_images/case-rains-dipole.svg" />
-<p>A negative index goes with a late onset, and five of the six late seasons have a negative index, so the index warns of
-a late season before it starts.</p>
+<section id="checking-a-figure-for-a-slide">
+<h2>Checking a figure for a slide<a class="headerlink" href="#checking-a-figure-for-a-slide" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Choose the size and the preset, not pixel values: <code class="docutils literal notranslate"><span class="pre">size=&quot;slide&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">style=&quot;night&quot;</span></code>.</p></li>
+<li><p>Save with <code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;slide.png&quot;)</span></code> for a raster slide or <code class="docutils literal notranslate"><span class="pre">.svg</span></code> for a vector one. <code class="docutils literal notranslate"><span class="pre">save</span></code> takes <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>.</p></li>
+<li><p>For a version that must also work on a phone screen use <code class="docutils literal notranslate"><span class="pre">size=&quot;phone&quot;</span></code>, which sets a width of 3.9 inches with type
+scaled up by 15 %.</p></li>
+<li><p>The night palette is validated for colour-vision deficiency on its own background; see
+<a class="reference internal" href="../guide/colour.html#the-night-palette"><span class="std std-ref">Colour and accessibility</span></a>.</p></li>
+</ul>
 </section>
 </section>
 
@@ -633,20 +619,20 @@ a late season before it starts.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="battery-end-of-life.html"
+       href="forecast-concepts.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Battery end of life</p>
+        <p class="prev-next-title">Diagrams of forecasting ideas</p>
       </div>
     </a>
     <a class="right-next"
-       href="calibration-of-a-forecast.html"
+       href="../gallery.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Calibration of a forecast</p>
+        <p class="prev-next-title">Gallery</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -669,10 +655,10 @@ a late season before it starts.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-rains-begin">When the rains begin</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-best-day-to-plant">The best day to plant</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-far-ahead-the-forecast-helps">How far ahead the forecast helps</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-signal-from-the-ocean">A signal from the ocean</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-forecast-of-a-day">The forecast of a day</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-at-each-level-of-the-grid">The error at each level of the grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods-against-a-reference">Methods against a reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-a-figure-for-a-slide">Checking a figure for a slide</a></li>
 </ul>
   </nav></div>
 

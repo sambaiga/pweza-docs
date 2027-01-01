@@ -56,5 +56,5 @@ pw.bar(
 
 ## See also
 
-- [Backtest diagnostics](../examples/backtest-diagnostics.md) uses every page of this section on one study and maps
-  the functions of the earlier experiment code to pweza.
+- [Matrices, scatters and folds](../examples/matrices-and-scatters.md) and [Reliability and width](../examples/reliability.md) draw the
+  pages of this section on simulated backtests, and the first maps the functions of the earlier experiment code to pweza.

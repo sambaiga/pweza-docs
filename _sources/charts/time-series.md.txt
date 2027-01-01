@@ -149,7 +149,7 @@ the sentence.
 
 Nine lines that carry one meaning, such as nine learned quantile levels, are drawn at one light weight with
 `uniform=True`, in one colour, with the levels they started from as dotted references. See
-[the worked example](../examples/forecast-figures.md#many-levels-on-one-axis).
+[the worked example](../examples/lines.md#many-levels-on-one-axis).
 
 ## The autocorrelation chart
 
@@ -179,5 +179,5 @@ The load is simulated. With more than thirty lags only the retained lags carry a
 
 ## See also
 
-- [A forecast study in figures](../examples/forecast-figures.md) draws a day, its spread and the methods that produced it.
+- [Lines, bands and fans](../examples/lines.md) draws a day, its spread and the methods that produced it.
 - [The chart contract](../guide/charts.md) explains sizes, aspect and type.

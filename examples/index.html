@@ -61,7 +61,7 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="A forecast study in figures" href="forecast-figures.html" />
+    <link rel="next" title="Lines, bands and fans" href="lines.html" />
     <link rel="prev" title="Backtests" href="../charts/backtests.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -465,15 +465,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="forecast-figures.html">A forecast study in figures</a></li>
-<li class="toctree-l1"><a class="reference internal" href="backtest-diagnostics.html">Backtest diagnostics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Diagrams from courses, reviews and studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lines.html">Lines, bands and fans</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bars.html">Bars, dumbbells and effects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distributions.html">Densities, ridgelines and histograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices-and-scatters.html">Matrices, scatters and folds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">Reliability and width</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Block diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="forecast-concepts.html">Diagrams of forecasting ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="groups-and-anomalies.html">Groups and anomalies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="battery-end-of-life.html">Battery end of life</a></li>
-<li class="toctree-l1"><a class="reference internal" href="planting-date.html">Planting date from the rains</a></li>
-<li class="toctree-l1"><a class="reference internal" href="calibration-of-a-forecast.html">Calibration of a forecast</a></li>
-<li class="toctree-l1"><a class="reference internal" href="defence-slides.html">Defence slides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sizes-and-presets.html">Sizes and presets</a></li>
 </ul>
 </div>
 </nav></div>
@@ -533,42 +532,47 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="examples">
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
-<p>The examples reproduce the figures of real forecasting work with pweza: the figures of a study of probabilistic
-forecasts, the diagnostics of its backtest, the block diagrams that explain its procedure, three case studies and the slides that present it. Each page states the question a figure
-answers, gives the call that draws it and says how to read it. The data are synthetic and have the shape of the real
-case, so every example runs as written.</p>
+<p>The examples are organised by the kind of chart and by the function that draws it. Each page states the question a
+figure answers, gives the call that draws it and says how to read it. The data are simulated for the documentation and
+have the shape of real forecasting cases, so every example runs as written.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>Functions</p></th>
 <th class="head"><p>You will draw</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="forecast-figures.html"><span class="std std-doc">A forecast study in figures</span></a></p></td>
-<td><p>a fan of one day, its spread, a distribution on two kinds of day, methods against a reference, learned quantile levels</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="lines.html"><span class="std std-doc">Lines, bands and fans</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.line</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.fan</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.value_curves</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.coverage</span></code></p></td>
+<td><p>the forecast of a day and its spread, many quantile levels on one axis, survival, value against a cost ratio, expected loss, skill by days ahead, coverage by days ahead</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="backtest-diagnostics.html"><span class="std std-doc">Backtest diagnostics</span></a></p></td>
-<td><p>the folds, a matrix of scores, best and worst days, scores rescaled across datasets, effects with intervals, reliability, coverage against width</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="bars.html"><span class="std std-doc">Bars, dumbbells and effects</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.bar</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.change_bars</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.dumbbell</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.forest</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.significance</span></code></p></td>
+<td><p>methods against a reference, pairs of methods that differ, best and worst days, scores rescaled across datasets, effects with intervals</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="diagrams.html"><span class="std std-doc">Diagrams</span></a></p></td>
-<td><p>a workflow, a split of time series data, a gate with a way back, a contract, the records of a review, a funnel of checks, a recommendation from past cases</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="distributions.html"><span class="std std-doc">Densities, ridgelines and histograms</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.density</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.ridgeline</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.histogram</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.strip</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.pit_ecdf</span></code></p></td>
+<td><p>a distribution on two kinds of day, the error across levels, p-values against their expected level, onsets by zone, PIT values</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="forecast-concepts.html"><span class="std std-doc">Diagrams of forecasting ideas</span></a></p></td>
-<td><p>a hierarchy that adds up, what is known at the forecast origin, direct and recursive forecasting, a low-voltage feeder, a retail supply chain</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="matrices-and-scatters.html"><span class="std std-doc">Matrices, scatters and folds</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.folds</span></code></p></td>
+<td><p>the folds of a backtest, coverage on every fold, a signal against an index</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="groups-and-anomalies.html"><span class="std std-doc">Groups and anomalies</span></a></p></td>
-<td><p>how many groups, the p-values of a test for anomalies against their expected level, flags with and without correction, detection by anomaly size</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="reliability.html"><span class="std std-doc">Reliability and width</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.reliability</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.coverage_width</span></code></p></td>
+<td><p>observed frequency against the stated probability, coverage against the width of an interval</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="battery-end-of-life.html"><span class="std std-doc">Battery end of life</span></a></p></td>
-<td><p>a survival curve with a band, the value of a forecast against the cost-loss ratio, a quoted life under three priors</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="diagrams.html"><span class="std std-doc">Block diagrams</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.flow</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.flowchart</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.contrast</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.stack</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.procedure</span></code></p></td>
+<td><p>a workflow, a split of time series data, a gate with a way back, a contract, the records kept at each stage, a funnel of checks</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="planting-date.html"><span class="std std-doc">Planting date from the rains</span></a></p></td>
-<td><p>onsets by zone, an expected loss with its best day, skill by days ahead, a seasonal signal</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="forecast-concepts.html"><span class="std std-doc">Diagrams of forecasting ideas</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.tree</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.information</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.strategy</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.chain</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.horizons</span></code></p></td>
+<td><p>a hierarchy that adds up, what is known at the forecast origin, direct and recursive forecasting, a low-voltage feeder, a retail supply chain, the horizons of a forecast</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="calibration-of-a-forecast.html"><span class="std std-doc">Calibration of a forecast</span></a></p></td>
-<td><p>the PIT values of three forecasts against the uniform distribution, coverage by days ahead, the reliability of a probability</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="defence-slides.html"><span class="std std-doc">Defence slides</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="sizes-and-presets.html"><span class="std std-doc">Sizes and presets</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.save</span></code>, <code class="docutils literal notranslate"><span class="pre">size=</span></code>, <code class="docutils literal notranslate"><span class="pre">style=</span></code></p></td>
 <td><p>the same charts at the size of a slide, on the light and the dark preset</p></td>
 </tr>
 </tbody>
@@ -598,11 +602,11 @@ case, so every example runs as written.</p>
       </div>
     </a>
     <a class="right-next"
-       href="forecast-figures.html"
+       href="lines.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">A forecast study in figures</p>
+        <p class="prev-next-title">Lines, bands and fans</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

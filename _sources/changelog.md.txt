@@ -5,6 +5,10 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## Unreleased
 
+### Changed
+
+- The examples are organised by the kind of chart and the function that draws it: lines, bars, densities, matrices and scatters, reliability, block diagrams, diagrams of forecasting ideas, and sizes and presets. The pages named after a study, a case or a defence are merged into them, with every figure kept.
+
 ### Fixed
 
 - The legend of a lets-plot figure in the `night` style had a white background that hid its text; it now takes the background of the style (all engines).

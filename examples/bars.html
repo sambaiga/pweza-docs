@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>A forecast study in figures &#8212; pweza</title>
+    <title>Bars, dumbbells and effects &#8212; pweza</title>
   
   
   
@@ -56,13 +56,13 @@
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/forecast-figures';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/bars';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Backtest diagnostics" href="backtest-diagnostics.html" />
-    <link rel="prev" title="Examples" href="index.html" />
+    <link rel="next" title="Densities, ridgelines and histograms" href="distributions.html" />
+    <link rel="prev" title="Lines, bands and fans" href="lines.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -469,15 +469,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">A forecast study in figures</a></li>
-<li class="toctree-l1"><a class="reference internal" href="backtest-diagnostics.html">Backtest diagnostics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Diagrams from courses, reviews and studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lines.html">Lines, bands and fans</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Bars, dumbbells and effects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distributions.html">Densities, ridgelines and histograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices-and-scatters.html">Matrices, scatters and folds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">Reliability and width</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Block diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="forecast-concepts.html">Diagrams of forecasting ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="groups-and-anomalies.html">Groups and anomalies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="battery-end-of-life.html">Battery end of life</a></li>
-<li class="toctree-l1"><a class="reference internal" href="planting-date.html">Planting date from the rains</a></li>
-<li class="toctree-l1"><a class="reference internal" href="calibration-of-a-forecast.html">Calibration of a forecast</a></li>
-<li class="toctree-l1"><a class="reference internal" href="defence-slides.html">Defence slides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sizes-and-presets.html">Sizes and presets</a></li>
 </ul>
 </div>
 </nav></div>
@@ -521,7 +520,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">A forecast study in figures</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Bars, dumbbells and effects</span></li>
   </ul>
 </nav>
 </div>
@@ -538,115 +537,9 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="a-forecast-study-in-figures">
-<h1>A forecast study in figures<a class="headerlink" href="#a-forecast-study-in-figures" title="Link to this heading">#</a></h1>
-<p>The figures that a forecasting study needs, each drawn in a few lines from synthetic data with the shape of the real
-case: the forecast of one day and the spread round it, the width of that spread at two hours, the distribution of the
-load on two kinds of day, a comparison of methods with the reference, the quantile levels a model chose and how far
-they moved from the fixed ones. Every figure uses the same colours by role, the same line weights and the same type,
-on any of the three engines.</p>
-<section id="the-forecast-of-a-day">
-<h2>The forecast of a day<a class="headerlink" href="#the-forecast-of-a-day" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.fan</span></code> draws the median as the heavy line and each band as a tint of the subject colour that deepens towards the
-median. The observed load is a row of small hollow markers in the highlight colour, so a reader sees at once where
-the day left the fan. A fan has no legend: name the bands in the caption.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bands</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">"lower_10"</span><span class="p">,</span> <span class="s2">"upper_10"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"lower_25"</span><span class="p">,</span> <span class="s2">"upper_25"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"lower_40"</span><span class="p">,</span> <span class="s2">"upper_40"</span><span class="p">),</span>
-<span class="p">]</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
-    <span class="n">day</span><span class="p">,</span>
-    <span class="s2">"hour"</span><span class="p">,</span>
-    <span class="s2">"median"</span><span class="p">,</span>
-    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">,</span>
-    <span class="n">observed</span><span class="o">=</span><span class="s2">"observed"</span><span class="p">,</span>
-    <span class="n">ticks</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="A net-load forecast of one day as a heavy median inside three nested blue bands, with observed loads as orange markers" class="pw-figure" src="../_images/forecast-fan.svg" />
-</section>
-<section id="a-window-and-a-note">
-<h2>A window and a note<a class="headerlink" href="#a-window-and-a-note" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">spans</span></code> shades a range of the horizontal axis behind the data, in a pale wash of the highlight colour, for a window or
-a regime such as the hours of a peak; <code class="docutils literal notranslate"><span class="pre">notes</span></code> writes text at data positions in ink with a halo; <code class="docutils literal notranslate"><span class="pre">reference</span></code> draws a dotted
-level. All three work on <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.fan</span></code>, and <code class="docutils literal notranslate"><span class="pre">reference</span></code> also on <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.strip</span></code>. <code class="docutils literal notranslate"><span class="pre">ticks=&quot;hours&quot;</span></code> gives
-the ticks of one day at 0, 6, 12, 18 and 24.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
-    <span class="n">day</span><span class="p">,</span>
-    <span class="s2">"hour"</span><span class="p">,</span>
-    <span class="s2">"median"</span><span class="p">,</span>
-    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span>
-    <span class="n">spans</span><span class="o">=</span><span class="p">[(</span><span class="mf">17.0</span><span class="p">,</span> <span class="mf">23.0</span><span class="p">)],</span>
-    <span class="n">notes</span><span class="o">=</span><span class="p">[(</span><span class="mf">17.3</span><span class="p">,</span> <span class="mf">58.0</span><span class="p">,</span> <span class="s2">"Evening peak"</span><span class="p">)],</span>
-    <span class="n">reference</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">ticks</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="A forecast fan with the evening hours shaded in pale orange and the words Evening peak written beside the peak" class="pw-figure" src="../_images/forecast-window.svg" />
-</section>
-<section id="the-width-of-the-spread">
-<h2>The width of the spread<a class="headerlink" href="#the-width-of-the-spread" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">widths_at</span></code> draws a ruler across the outermost band at chosen hours and writes its width, so that a spread that is
-narrow at night and wide at midday is read as a number and not estimated by eye.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
-    <span class="n">day</span><span class="p">,</span>
-    <span class="s2">"hour"</span><span class="p">,</span>
-    <span class="s2">"median"</span><span class="p">,</span>
-    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span>
-    <span class="n">widths_at</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>
-    <span class="n">unit</span><span class="o">=</span><span class="s2">"kW"</span><span class="p">,</span>
-    <span class="n">ticks</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="A forecast band with two vertical rulers labelled with the width of the band at 6 and at 14 hours" class="pw-figure" src="../_images/forecast-widths.svg" />
-</section>
-<section id="the-distribution-on-two-kinds-of-day">
-<h2>The distribution on two kinds of day<a class="headerlink" href="#the-distribution-on-two-kinds-of-day" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.density</span></code> draws one filled curve for each group, a dashed line at its median, and names each group on its curve
-with the median written out. It has no legend and no vertical axis, because the reading is the shape and the gap
-between the medians.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">density</span><span class="p">(</span>
-    <span class="n">samples</span><span class="p">,</span>
-    <span class="s2">"load"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"sky"</span><span class="p">,</span>
-    <span class="n">unit</span><span class="o">=</span><span class="s2">"kW"</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Net load at 14:00, kW"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="Two filled density curves of net load at 14:00, clear days low and cloudy days high, with dashed median lines" class="pw-figure" src="../_images/forecast-density.svg" />
-</section>
-<section id="the-error-across-levels-of-the-grid">
-<h2>The error across levels of the grid<a class="headerlink" href="#the-error-across-levels-of-the-grid" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.ridgeline</span></code> stacks one density for each group and orders them by median, the highest at the top, with a dashed
-line at each median. <code class="docutils literal notranslate"><span class="pre">band=</span></code> shades the region that matters, such as the errors a decision can tolerate, and a column
-at the right prints the share of each group inside it. Rows with no value are named in the error, not smoothed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">ridgeline</span><span class="p">(</span>
-    <span class="n">errors</span><span class="p">,</span>
-    <span class="s2">"error"</span><span class="p">,</span>
-    <span class="s2">"level"</span><span class="p">,</span>
-    <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Forecast error, kW"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="Four stacked density ridges of forecast error, wide for households and narrow for substations, with the tolerable band shaded and the share inside it printed" class="pw-figure" src="../_images/forecast-ridgeline.svg" />
-</section>
+  <section class="tex2jax_ignore mathjax_ignore" id="bars-dumbbells-and-effects">
+<h1>Bars, dumbbells and effects<a class="headerlink" href="#bars-dumbbells-and-effects" title="Link to this heading">#</a></h1>
+<p>Bars compare a value across categories. <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code> draws the value of each category with an optional interval, <code class="docutils literal notranslate"><span class="pre">pw.change_bars</span></code> the change of each method against one reference, <code class="docutils literal notranslate"><span class="pre">pw.dumbbell</span></code> two values for each row, <code class="docutils literal notranslate"><span class="pre">pw.forest</span></code> estimates with intervals and <code class="docutils literal notranslate"><span class="pre">pw.significance</span></code> the pairs of methods that differ. The data are simulated for the documentation and each figure is a separate chart.</p>
 <section id="methods-against-a-reference">
 <h2>Methods against a reference<a class="headerlink" href="#methods-against-a-reference" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.change_bars</span></code> compares methods with one reference on one measure. The name of the reference sits above the zero
@@ -663,52 +556,6 @@ line and the coverage is part of the row label, so a method that wins on the sco
 </pre></div>
 </div>
 <img alt="Horizontal bars of the change in Winkler score against quantile regression for four methods, the first in blue" class="pw-figure" src="../_images/forecast-heads.svg" />
-</section>
-<section id="many-levels-on-one-axis">
-<h2>Many levels on one axis<a class="headerlink" href="#many-levels-on-one-axis" title="Link to this heading">#</a></h2>
-<p>Nine lines that carry one meaning are drawn at one light weight with <code class="docutils literal notranslate"><span class="pre">uniform=True</span></code>, in one colour, and the fixed
-levels they started from are dotted reference lines behind them.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">levels</span><span class="p">,</span>
-    <span class="s2">"hour"</span><span class="p">,</span>
-    <span class="s2">"level"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"slot"</span><span class="p">,</span>
-    <span class="n">uniform</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">colours</span><span class="o">=</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span> <span class="o">*</span> <span class="mi">9</span><span class="p">,</span>
-    <span class="n">reference</span><span class="o">=</span><span class="p">[</span><span class="n">slot</span> <span class="o">/</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)],</span>
-    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">unit_interval</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">ticks</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Quantile level"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="Nine blue lines of learned quantile levels over a day, each near its dotted fixed level" class="pw-figure" src="../_images/forecast-levels.svg" />
-</section>
-<section id="a-value-for-each-slot">
-<h2>A value for each slot<a class="headerlink" href="#a-value-for-each-slot" title="Link to this heading">#</a></h2>
-<p>A line of a few points takes <code class="docutils literal notranslate"><span class="pre">markers=True</span></code>, whole-number ticks follow from whole-number data, and <code class="docutils literal notranslate"><span class="pre">label_ends=True</span></code>
-names the lines on the figure. The dotted line at one is the reference.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">ratios</span><span class="p">,</span>
-    <span class="s2">"slot"</span><span class="p">,</span>
-    <span class="s2">"ratio"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
-    <span class="n">subject</span><span class="o">=</span><span class="s2">"Dataset A"</span><span class="p">,</span>
-    <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">reference</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">from_zero</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">label_ends</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Quantile slot"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Dispersion ratio"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<img alt="Two lines with markers of the dispersion ratio at nine quantile slots, named at their ends" class="pw-figure" src="../_images/forecast-dispersion.svg" />
 </section>
 <section id="which-methods-differ">
 <h2>Which methods differ<a class="headerlink" href="#which-methods-differ" title="Link to this heading">#</a></h2>
@@ -742,6 +589,100 @@ reason to be read as a range: the interval over the folds of a backtest, not a s
 <p>One panel for each metric is not a chart option: a figure has one panel, so draw one figure for each metric and lay
 them side by side in the document.</p>
 </section>
+<section id="the-steadiest-method">
+<h2>The steadiest method<a class="headerlink" href="#the-steadiest-method" title="Link to this heading">#</a></h2>
+<p>The worst and the best day of each method on the Winkler score, a lower score being better. The shorter the line, the
+steadier the method; the methods run from the most to the least consistent.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">dumbbell</span><span class="p">(</span>
+    <span class="n">extremes</span><span class="p">(</span><span class="n">daily</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">),</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"worst"</span><span class="p">,</span>
+    <span class="s2">"best"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Daily Winkler score"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Four methods as dumbbells from their worst to their best day, the most consistent method first" class="pw-figure" src="../_images/study-dumbbell.svg" />
+</section>
+<section id="scores-across-datasets">
+<h2>Scores across datasets<a class="headerlink" href="#scores-across-datasets" title="Link to this heading">#</a></h2>
+<p>Mean scores of different feeders differ in scale, so each feeder is rescaled to 0 for its worst method and 1 for its best
+before the methods are compared across feeders. FPQR is the subject colour.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+    <span class="n">rescaled</span><span class="o">=</span><span class="n">rescale</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="n">summary</span><span class="p">,</span>
+    <span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="s2">"rescaled"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">colours</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Rescaled score, 1 is best"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Grouped bars of the rescaled Winkler score of four methods on three feeders, the best method at one on each" class="pw-figure" src="../_images/study-rescaled.svg" />
+</section>
+<section id="which-differences-are-real">
+<h2>Which differences are real<a class="headerlink" href="#which-differences-are-real" title="Link to this heading">#</a></h2>
+<p>The change in the Winkler score against quantile regression, with a bootstrap interval. The grey bar behind a row is
+twice the spread between random seeds: an interval inside it is not an effect.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span>
+    <span class="n">effects</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"change"</span><span class="p">,</span>
+    <span class="s2">"low"</span><span class="p">,</span>
+    <span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">noise</span><span class="o">=</span><span class="s2">"noise"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Change in Winkler score, %"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear" class="pw-figure" src="../_images/study-forest.svg" />
+</section>
+<section id="the-life-quoted-under-three-priors">
+<h2>The life quoted under three priors<a class="headerlink" href="#the-life-quoted-under-three-priors" title="Link to this heading">#</a></h2>
+<p>The life quoted to a customer is the posterior median with a 90 % interval, and it depends on the prior. The dotted line is
+the warranty of 1,500 cycles.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span>
+    <span class="n">quoted</span><span class="p">,</span>
+    <span class="s2">"prior"</span><span class="p">,</span>
+    <span class="s2">"life"</span><span class="p">,</span>
+    <span class="s2">"low"</span><span class="p">,</span>
+    <span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">change</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">reference</span><span class="o">=</span><span class="mf">1500.0</span><span class="p">,</span>
+    <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Quoted life, cycles"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Three quoted lives with intervals that narrow from a flat prior to a prior from the fleet history" class="pw-figure" src="../_images/case-battery-quotes.svg" />
+<p>The medians agree within about 10 %, but the interval narrows as the prior carries more knowledge. The flat prior cannot rule out a
+life below the warranty; the fleet prior can.</p>
+</section>
+<section id="how-many-to-flag">
+<h2>How many to flag<a class="headerlink" href="#how-many-to-flag" title="Link to this heading">#</a></h2>
+<p>Flagging every household with a p-value below 0.05 also flags about 5 % of the typical ones. The Benjamini-Hochberg rule
+instead controls the share of false flags among the flagged households.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="n">flagged</span><span class="p">,</span>
+    <span class="s2">"rule"</span><span class="p">,</span>
+    <span class="s2">"flagged"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Households flagged"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Two bars of the households flagged, many under the uncorrected threshold and fewer under the Benjamini-Hochberg rule" class="pw-figure" src="../_images/case-group-flags.svg" />
+<p>The uncorrected threshold flags 65 households, more than the 40 that are unusual, so at least 25 of the flags are false.
+The corrected rule flags 26, and it is the one to act on.</p>
+</section>
 </section>
 
 
@@ -755,20 +696,20 @@ them side by side in the document.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="lines.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Examples</p>
+        <p class="prev-next-title">Lines, bands and fans</p>
       </div>
     </a>
     <a class="right-next"
-       href="backtest-diagnostics.html"
+       href="distributions.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Backtest diagnostics</p>
+        <p class="prev-next-title">Densities, ridgelines and histograms</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -791,16 +732,14 @@ them side by side in the document.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-forecast-of-a-day">The forecast of a day</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-window-and-a-note">A window and a note</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-width-of-the-spread">The width of the spread</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-distribution-on-two-kinds-of-day">The distribution on two kinds of day</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-across-levels-of-the-grid">The error across levels of the grid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods-against-a-reference">Methods against a reference</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#many-levels-on-one-axis">Many levels on one axis</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-value-for-each-slot">A value for each slot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-methods-differ">Which methods differ</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bars-with-an-interval">Bars with an interval</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-steadiest-method">The steadiest method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scores-across-datasets">Scores across datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-differences-are-real">Which differences are real</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-life-quoted-under-three-priors">The life quoted under three priors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-to-flag">How many to flag</a></li>
 </ul>
   </nav></div>
 

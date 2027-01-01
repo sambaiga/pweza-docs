@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Battery end of life &#8212; pweza</title>
+    <title>Matrices, scatters and folds &#8212; pweza</title>
   
   
   
@@ -56,13 +56,13 @@
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/battery-end-of-life';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/matrices-and-scatters';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Planting date from the rains" href="planting-date.html" />
-    <link rel="prev" title="Groups and anomalies" href="groups-and-anomalies.html" />
+    <link rel="next" title="Reliability and width" href="reliability.html" />
+    <link rel="prev" title="Densities, ridgelines and histograms" href="distributions.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -469,15 +469,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="forecast-figures.html">A forecast study in figures</a></li>
-<li class="toctree-l1"><a class="reference internal" href="backtest-diagnostics.html">Backtest diagnostics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Diagrams from courses, reviews and studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lines.html">Lines, bands and fans</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bars.html">Bars, dumbbells and effects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distributions.html">Densities, ridgelines and histograms</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Matrices, scatters and folds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">Reliability and width</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagrams.html">Block diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="forecast-concepts.html">Diagrams of forecasting ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="groups-and-anomalies.html">Groups and anomalies</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Battery end of life</a></li>
-<li class="toctree-l1"><a class="reference internal" href="planting-date.html">Planting date from the rains</a></li>
-<li class="toctree-l1"><a class="reference internal" href="calibration-of-a-forecast.html">Calibration of a forecast</a></li>
-<li class="toctree-l1"><a class="reference internal" href="defence-slides.html">Defence slides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sizes-and-presets.html">Sizes and presets</a></li>
 </ul>
 </div>
 </nav></div>
@@ -521,7 +520,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Battery end of life</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Matrices, scatters and folds</span></li>
   </ul>
 </nav>
 </div>
@@ -538,77 +537,105 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="battery-end-of-life">
-<h1>Battery end of life<a class="headerlink" href="#battery-end-of-life" title="Link to this heading">#</a></h1>
-<p>A battery operator replaces a unit when its capacity falls below 80 % of new. Replace too early and the remaining life is
-wasted; too late and the unit fails in service. This page draws the forecast of the end of life and what it is worth.
-The data are simulated for the documentation and have the shape of a fleet study.</p>
-<p>Each figure is a separate chart, because a figure has one panel.</p>
-<section id="the-chance-that-a-battery-survives">
-<h2>The chance that a battery survives<a class="headerlink" href="#the-chance-that-a-battery-survives" title="Link to this heading">#</a></h2>
-<p>The posterior chance that a battery still holds 80 % of its capacity, by cycles, with a 90 % band, against the curve of
-a warranty model. The dotted line marks the even chance.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">curves</span><span class="p">,</span>
-    <span class="s2">"cycles"</span><span class="p">,</span>
-    <span class="s2">"survival"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"curve"</span><span class="p">,</span>
-    <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
-    <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
-    <span class="n">subject</span><span class="o">=</span><span class="s2">"Posterior"</span><span class="p">,</span>
-    <span class="n">dashed</span><span class="o">=</span><span class="p">[</span><span class="s2">"Warranty model"</span><span class="p">],</span>
-    <span class="n">unit_interval</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">reference</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Cycles"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Chance of survival"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
-<span class="p">)</span>
+  <section class="tex2jax_ignore mathjax_ignore" id="matrices-scatters-and-folds">
+<h1>Matrices, scatters and folds<a class="headerlink" href="#matrices-scatters-and-folds" title="Link to this heading">#</a></h1>
+<p>A matrix shows a value for each pair of categories and a scatter shows two quantities against each other. <code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code> draws the matrix, <code class="docutils literal notranslate"><span class="pre">pw.scatter</span></code> the points with an optional line or limit and <code class="docutils literal notranslate"><span class="pre">pw.folds</span></code> the windows of every fold of a backtest on a time axis. The data are simulated for the documentation.</p>
+<section id="the-design-of-the-backtest">
+<h2>The design of the backtest<a class="headerlink" href="#the-design-of-the-backtest" title="Link to this heading">#</a></h2>
+<p>Eight folds of an expanding window: a long training window, a validation window and a test window of 30 days that moves
+forward.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">folds</span><span class="p">(</span><span class="n">windows</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"part"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A falling survival curve with a pale band, and a dashed warranty curve that falls earlier" class="pw-figure" src="../_images/case-battery-survival.svg" />
-<p>The posterior reaches the even chance at about 1,900 cycles and the warranty model at about 1,500, so the warranty
-model retires batteries early.</p>
+<img alt="Eight folds of an expanding backtest, each a grey training bar followed by a light validation and a blue test segment" class="pw-figure" src="../_images/study-folds.svg" />
+<p>The test windows do not overlap and each lies after its training window, so no test day was seen in training.</p>
 </section>
-<section id="what-the-forecast-is-worth">
-<h2>What the forecast is worth<a class="headerlink" href="#what-the-forecast-is-worth" title="Link to this heading">#</a></h2>
-<p>The value of a replacement rule depends on the operator’s cost-loss ratio, the cost of replacing early divided by the
-loss from a failure. Relative value is 0 for a rule no better than always or never replacing, and 1 for perfect
-knowledge. Each best ratio is marked.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">value_curves</span><span class="p">(</span>
-    <span class="n">value</span><span class="p">,</span>
-    <span class="s2">"ratio"</span><span class="p">,</span>
-    <span class="s2">"value"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"rule"</span><span class="p">,</span>
-    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<section id="coverage-on-every-fold">
+<h2>Coverage on every fold<a class="headerlink" href="#coverage-on-every-fold" title="Link to this heading">#</a></h2>
+<p>The coverage of a 90 % interval on each test fold, with the mean closing each row. The rows are ordered by the distance
+of their mean from the nominal level, so the method that holds 0.9 best is at the top. Blue is above nominal and orange
+below.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matrix</span> <span class="o">=</span> <span class="n">with_mean</span><span class="p">(</span><span class="n">coverage</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+    <span class="n">matrix</span><span class="p">,</span>
+    <span class="s2">"fold"</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="n">scale</span><span class="o">=</span><span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="n">centre</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Test fold"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Relative value against the cost-loss ratio for three replacement rules, each with its best ratio marked" class="pw-figure" src="../_images/case-battery-value.svg" />
-<p>The Bayesian rule is worth the most, and its best ratio is higher than that of the wear model, so it serves operators
-for whom a failure is cheaper. The fixed interval is worth little at every ratio.</p>
+<img alt="A heatmap of the coverage of four methods on eight test folds with a Mean column, orange below 0.9 and blue above" class="pw-figure" src="../_images/study-matrix.svg" />
+<p>Quantile regression falls short of 0.9 on every fold, so its shortfall is systematic rather than a bad fold.</p>
 </section>
-<section id="the-life-quoted-under-three-priors">
-<h2>The life quoted under three priors<a class="headerlink" href="#the-life-quoted-under-three-priors" title="Link to this heading">#</a></h2>
-<p>The life quoted to a customer is the posterior median with a 90 % interval, and it depends on the prior. The dotted line is
-the warranty of 1,500 cycles.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span>
-    <span class="n">quoted</span><span class="p">,</span>
-    <span class="s2">"prior"</span><span class="p">,</span>
-    <span class="s2">"life"</span><span class="p">,</span>
-    <span class="s2">"low"</span><span class="p">,</span>
-    <span class="s2">"high"</span><span class="p">,</span>
-    <span class="n">change</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">reference</span><span class="o">=</span><span class="mf">1500.0</span><span class="p">,</span>
-    <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Quoted life, cycles"</span><span class="p">,</span>
+<section id="a-signal-from-the-ocean">
+<h2>A signal from the ocean<a class="headerlink" href="#a-signal-from-the-ocean" title="Link to this heading">#</a></h2>
+<p>The ocean dipole index of each season against the delay of the onset. Seasons whose onset was late by over eight days
+are marked.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+    <span class="n">seasons</span><span class="p">,</span>
+    <span class="s2">"dipole"</span><span class="p">,</span>
+    <span class="s2">"delay"</span><span class="p">,</span>
+    <span class="n">highlight</span><span class="o">=</span><span class="s2">"late"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Dipole index"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Delay of the onset, days"</span><span class="p">,</span>
     <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Three quoted lives with intervals that narrow from a flat prior to a prior from the fleet history" class="pw-figure" src="../_images/case-battery-quotes.svg" />
-<p>The medians agree within about 10 %, but the interval narrows as the prior carries more knowledge. The flat prior cannot rule out a
-life below the warranty; the fleet prior can.</p>
+<img alt="Delay of the onset against the dipole index, falling, with the seasons of a late onset filled in orange" class="pw-figure" src="../_images/case-rains-dipole.svg" />
+<p>A negative index goes with a late onset, and five of the six late seasons have a negative index, so the index warns of
+a late season before it starts.</p>
+</section>
+<section id="moving-from-the-earlier-experiment-code">
+<h2>Moving from the earlier experiment code<a class="headerlink" href="#moving-from-the-earlier-experiment-code" title="Link to this heading">#</a></h2>
+<p>Two experiment repositories each kept a copy of these diagnostics as matplotlib functions that drew on an axes. The
+table maps each to pweza. A chart now returns a whole figure on any engine; the data work that sat inside a function is
+a reduction in <code class="docutils literal notranslate"><span class="pre">pweza.summaries</span></code> that can be tested on its own.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Earlier function</p></th>
+<th class="head"><p>In pweza</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">significance_matrix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.significance</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fold_heatmap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">with_mean(...)</span></code> then <code class="docutils literal notranslate"><span class="pre">pw.heatmap(...,</span> <span class="pre">scale=&quot;coverage&quot;,</span> <span class="pre">centre=...)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reliability_panel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.reliability</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fold_timeline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.folds</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">best_worst_dumbbell</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">extremes(...)</span></code> then <code class="docutils literal notranslate"><span class="pre">pw.dumbbell(...,</span> <span class="pre">&quot;worst&quot;,</span> <span class="pre">&quot;best&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normalised_comparison</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rescale(...)</span></code> then <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">effect_forest</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.forest</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coverage_width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.coverage_width</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_annotate</span></code> (the value written on a cell)</p></td>
+<td><p>built into <code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code>, which picks ink or white for each tile</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Differences worth knowing: the forest prints its estimates and names the two sides of the reference; the reliability
+chart names each curve at its end instead of a legend; the dumbbell reads a frame with one row for each method rather than
+a frame of days; and one panel for each metric is several calls, not an option.</p>
 </section>
 </section>
 
@@ -623,20 +650,20 @@ life below the warranty; the fleet prior can.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="groups-and-anomalies.html"
+       href="distributions.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Groups and anomalies</p>
+        <p class="prev-next-title">Densities, ridgelines and histograms</p>
       </div>
     </a>
     <a class="right-next"
-       href="planting-date.html"
+       href="reliability.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Planting date from the rains</p>
+        <p class="prev-next-title">Reliability and width</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -659,9 +686,10 @@ life below the warranty; the fleet prior can.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-chance-that-a-battery-survives">The chance that a battery survives</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-forecast-is-worth">What the forecast is worth</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-life-quoted-under-three-priors">The life quoted under three priors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-design-of-the-backtest">The design of the backtest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coverage-on-every-fold">Coverage on every fold</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-signal-from-the-ocean">A signal from the ocean</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-from-the-earlier-experiment-code">Moving from the earlier experiment code</a></li>
 </ul>
   </nav></div>
 

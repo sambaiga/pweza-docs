@@ -98,7 +98,7 @@ of the frame and `decimals=` for the printed digits.
 
 For a quantity that is not a change, such as a quoted life or a rate, pass `change=False`. Every interval is then blue,
 the sides are not named and the estimates are printed without a sign. `reference=` becomes an ordinary dotted level such
-as a warranty, and `None` draws no line. The [battery example](../examples/battery-end-of-life.md) draws the life quoted
+as a warranty, and `None` draws no line. The [line examples](../examples/lines.md) draws the life quoted
 under three priors this way.
 
 ## Which methods differ

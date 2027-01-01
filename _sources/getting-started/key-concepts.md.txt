@@ -45,4 +45,4 @@ column) are pure functions in `pweza.summaries`, so they can be tested without d
 ## Next
 
 - [Charts](../charts/index.md) lists every chart by the question it answers.
-- [Examples](../examples/index.md) reproduces the figures of a forecasting study and its slides.
+- [Examples](../examples/index.md) lists every function by the kind of chart it draws.
