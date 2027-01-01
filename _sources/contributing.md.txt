@@ -3,7 +3,7 @@
 ```bash
 git clone https://github.com/sambaiga/pweza && cd pweza
 uv sync
-make check        # ruff, ty, deptry, the import layers and the tests with coverage
+make check        # lint, types, import layers, tests
 ```
 
 ## How the code is organised

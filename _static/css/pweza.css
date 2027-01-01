@@ -92,7 +92,7 @@ dl.py .sig-name { color: var(--pw-primary-deep); }
 dl.field-list > dt { color: var(--pw-primary-deep); font-family: var(--pst-font-family-heading); }
 
 /* ── Gallery ──────────────────────────────────────────────── */
-.pw-figure img { width: 100%; max-width: 760px; background: #FFFFFF; border: 1px solid var(--pw-border); border-radius: 6px; padding: 0.5rem; }
+.pw-figure img { width: auto; max-width: 100%; height: auto; background: #FFFFFF; border: 1px solid var(--pw-border); border-radius: 6px; padding: 0.5rem; }
 
 /* ── Landing page ─────────────────────────────────────────── */
 .bd-article section:has(.pw-landing) > h1 { display: none; }

@@ -107,7 +107,7 @@ pw.fan(
 )
 ```
 
-```{image} ../_static/guide/forecast-fan.svg
+```{image} ../_static/gallery/fan-letsplot.svg
 :alt: A forecast fan of net load over a day, with three nested bands, a heavy median and hollow observed markers
 :class: pw-figure
 ```
@@ -137,8 +137,8 @@ pw.fan(
 )
 ```
 
-```{image} ../_static/guide/forecast-window.svg
-:alt: A forecast fan with the evening hours shaded in pale orange and the words Evening peak written beside the peak
+```{image} ../_static/gallery/line-annotated-letsplot.svg
+:alt: Observed and forecast net load over a day, with the evening hours shaded in pale orange and the words Evening peak written beside the peak
 :class: pw-figure
 ```
 

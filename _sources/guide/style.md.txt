@@ -67,7 +67,9 @@ dashed) for a second series, and `context_width` (0.5 pt) for references and axe
 
 ```python
 palette.sequential(7)  # pale to the subject colour, for ordered values
-palette.diverging(7)  # subject, background, highlight, for values around a centre
+palette.diverging(
+    7
+)  # subject, background, highlight, for values around a centre
 palette.role_tint("subject", 0.85)  # a fill under a mark
 ```
 
@@ -105,7 +107,9 @@ The same chart in each preset:
 
 ```python
 pw.use("pweza")  # a preset
-pw.use(pw.preset("ocean").modified(label_size=9))  # a copy with one field changed
+pw.use(
+    pw.preset("ocean").modified(label_size=9)
+)  # a copy with one field changed
 with pw.using("pweza"):  # a block
     ...
 pw.reset()  # back to the ocean style

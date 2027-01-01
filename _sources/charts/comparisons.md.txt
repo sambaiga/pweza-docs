@@ -22,8 +22,8 @@ pw.bar(
 )
 ```
 
-```{image} ../_static/guide/forecast-bars.svg
-:alt: Grouped bars of coverage-width efficiency for four heads on two datasets, each with an error bar
+```{image} ../_static/gallery/bar-letsplot.svg
+:alt: Grouped bars of the error of three models on two feeders, falling from persistence to the neural model
 :class: pw-figure
 ```
 
@@ -53,11 +53,18 @@ line, the steadier the method.
 ```python
 # one row for each method: best, worst, ordered by the gap between them
 best = extremes(daily, "method", "winkler")
-pw.dumbbell(best, "method", "worst", "best", xlabel="Daily Winkler score", size="half")
+pw.dumbbell(
+    best,
+    "method",
+    "worst",
+    "best",
+    xlabel="Daily Winkler score",
+    size="half",
+)
 ```
 
-```{image} ../_static/guide/study-dumbbell.svg
-:alt: Four methods as dumbbells from their worst to their best day, the most consistent method first
+```{image} ../_static/gallery/dumbbell-letsplot.svg
+:alt: Four feeders as dumbbells from the CRPS of persistence to the CRPS of the method
 :class: pw-figure
 ```
 
@@ -81,7 +88,7 @@ pw.forest(
 )
 ```
 
-```{image} ../_static/guide/study-forest.svg
+```{image} ../_static/gallery/forest-letsplot.svg
 :alt: Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear
 :class: pw-figure
 ```
@@ -100,8 +107,8 @@ diagonal is empty. `effect` is the row method's score minus the column method's.
 pw.significance(pairs, "method", "other", "p", "effect", size="half")
 ```
 
-```{image} ../_static/guide/forecast-significance.svg
-:alt: A four by four matrix of methods with blue, orange and grey tiles and adjusted p-values printed on them
+```{image} ../_static/gallery/significance-letsplot.svg
+:alt: A four by four matrix of models with blue, orange and grey tiles and adjusted p-values printed on them
 :class: pw-figure
 ```
 
@@ -157,7 +164,9 @@ the reader sees there rather than from the position in the value range. The numb
 
 ```python
 pw.heatmap(change, "horizon", "model", "change", scale="diverging")
-pw.heatmap(coverage, "hour", "model", "coverage", scale="coverage", centre=0.9)
+pw.heatmap(
+    coverage, "hour", "model", "coverage", scale="coverage", centre=0.9
+)
 ```
 
 A matrix of scores over folds, closed by a Mean column and ordered by the distance of each row from a target, is built
@@ -177,39 +186,9 @@ pw.heatmap(
 )
 ```
 
-```{image} ../_static/guide/study-matrix.svg
-:alt: A heatmap of the coverage of four methods on eight test folds with a Mean column, orange below 0.9 and blue above
-:class: pw-figure
-```
-
-## The basic charts on every engine
-
-::::{grid} 1 1 2 2
-:gutter: 2
-:::{grid-item}
-```{image} ../_static/gallery/bar-letsplot.svg
-:alt: A grouped bar chart of error by model
-:class: pw-figure
-```
-:::
-:::{grid-item}
-```{image} ../_static/gallery/dumbbell-letsplot.svg
-:alt: A dumbbell chart of CRPS before and after a method
-:class: pw-figure
-```
-:::
-:::{grid-item}
-```{image} ../_static/gallery/strip-letsplot.svg
-:alt: A strip chart of fold errors by model
-:class: pw-figure
-```
-:::
-:::{grid-item}
 ```{image} ../_static/gallery/heatmap-letsplot.svg
-:alt: A heatmap of skill over persistence by model and horizon
+:alt: A heatmap of the skill over persistence of three models at four forecast horizons
 :class: pw-figure
 ```
-:::
-::::
 
 See the [gallery](../gallery.rst) for each chart on each engine.

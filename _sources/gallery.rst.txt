@@ -6,7 +6,7 @@ documentation is built, so they always match the code.
 
 .. raw:: html
 
-   <style>.pw-gallery img { width: 100%; background: #fff; border: 1px solid var(--pw-border); border-radius: 6px; padding: .5rem; }</style>
+   <style>.pw-gallery img { width: auto; max-width: 100%; background: #fff; border: 1px solid var(--pw-border); border-radius: 6px; padding: .5rem; }</style>
 
 .. tab-set::
    :class: pw-gallery
@@ -25,6 +25,11 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/forest-letsplot.svg
       .. image:: _static/gallery/reliability-letsplot.svg
       .. image:: _static/gallery/folds-letsplot.svg
+      .. image:: _static/gallery/line-annotated-letsplot.svg
+      .. image:: _static/gallery/density-letsplot.svg
+      .. image:: _static/gallery/significance-letsplot.svg
+      .. image:: _static/gallery/coverage-width-letsplot.svg
+      .. image:: _static/gallery/bar-rescaled-letsplot.svg
 
    .. tab-item:: plotnine
 
@@ -40,6 +45,11 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/forest-plotnine.svg
       .. image:: _static/gallery/reliability-plotnine.svg
       .. image:: _static/gallery/folds-plotnine.svg
+      .. image:: _static/gallery/line-annotated-plotnine.svg
+      .. image:: _static/gallery/density-plotnine.svg
+      .. image:: _static/gallery/significance-plotnine.svg
+      .. image:: _static/gallery/coverage-width-plotnine.svg
+      .. image:: _static/gallery/bar-rescaled-plotnine.svg
 
    .. tab-item:: matplotlib
 
@@ -55,6 +65,11 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/forest-matplotlib.svg
       .. image:: _static/gallery/reliability-matplotlib.svg
       .. image:: _static/gallery/folds-matplotlib.svg
+      .. image:: _static/gallery/line-annotated-matplotlib.svg
+      .. image:: _static/gallery/density-matplotlib.svg
+      .. image:: _static/gallery/significance-matplotlib.svg
+      .. image:: _static/gallery/coverage-width-matplotlib.svg
+      .. image:: _static/gallery/bar-rescaled-matplotlib.svg
 
 Diagrams
 --------

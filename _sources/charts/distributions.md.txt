@@ -12,12 +12,17 @@ medians. The kernel density is computed in numpy, with Silverman's bandwidth for
 
 ```python
 pw.density(
-    samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW", size="half"
+    samples,
+    "load",
+    by="sky",
+    unit="kW",
+    xlabel="Net load at 14:00, kW",
+    size="half",
 )
 ```
 
-```{image} ../_static/guide/forecast-density.svg
-:alt: Two filled density curves of net load at 14:00, clear days low and cloudy days high, with dashed median lines
+```{image} ../_static/gallery/density-letsplot.svg
+:alt: Two filled density curves of the peak load of a feeder, weekdays high and weekends low, with dashed median lines
 :class: pw-figure
 ```
 
@@ -31,12 +36,17 @@ at the right prints the share of each group inside it.
 
 ```python
 pw.ridgeline(
-    errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="half"
+    errors,
+    "error",
+    "level",
+    band=(-0.5, 0.5),
+    xlabel="Forecast error, kW",
+    size="half",
 )
 ```
 
-```{image} ../_static/guide/forecast-ridgeline.svg
-:alt: Four stacked density ridges of forecast error, wide for households and narrow for substations, with the tolerable band shaded and the share inside it printed
+```{image} ../_static/gallery/ridgeline-letsplot.svg
+:alt: Stacked density ridges of forecast error by grid level, with the tolerable band shaded and the share inside it printed
 :class: pw-figure
 ```
 

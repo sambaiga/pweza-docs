@@ -9,7 +9,10 @@ import pweza as pw
 
 pw.table(frame, title="Skill by horizon", stub="horizon")
 pw.metrics(
-    runs, lower_is_better=["mae", "crps"], higher_is_better=["skill"], stub="model"
+    runs,
+    lower_is_better=["mae", "crps"],
+    higher_is_better=["skill"],
+    stub="model",
 )
 ```
 

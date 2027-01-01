@@ -3,11 +3,22 @@
 The colour layer is pure numpy and has no plotting dependency, so it is usable on its own.
 
 ```python
-from pweza.colour import contrast_ratio, darken_to_contrast, smallest_distance, simulate
+from pweza.colour import (
+    contrast_ratio,
+    darken_to_contrast,
+    smallest_distance,
+    simulate,
+)
 
-contrast_ratio("#0A6D8C", "#FFFFFF")  # 5.87, above the 4.5 needed for text
-darken_to_contrast("#81B4D0", "#FFFFFF", 4.5)  # the same hue, dark enough for text
-smallest_distance(list(pw.OCEAN.series))  # 15.0: the four categories stay apart
+contrast_ratio(
+    "#0A6D8C", "#FFFFFF"
+)  # 5.87, above the 4.5 needed for text
+darken_to_contrast(
+    "#81B4D0", "#FFFFFF", 4.5
+)  # the same hue, dark enough for text
+smallest_distance(
+    list(pw.OCEAN.series)
+)  # 15.0: the four categories stay apart
 simulate("#D62728", "deuteranopia")  # how a deuteranope sees red
 ```
 

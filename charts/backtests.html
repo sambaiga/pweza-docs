@@ -35,8 +35,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=12df2496" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e1145555" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=6c504a6d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e4bd5a7d" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -550,7 +550,7 @@ any overlap of a test window with training data would be seen at once.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">folds</span><span class="p">(</span><span class="n">windows</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"part"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Eight folds of an expanding backtest, each a grey training bar followed by a light validation and a blue test segment" class="pw-figure" src="../_images/study-folds.svg" />
+<img alt="Eight folds of an expanding backtest, each a grey training bar followed by a light validation and a blue test segment" class="pw-figure" src="../_images/folds-letsplot.svg" />
 <p>The frame has one row for each window of each fold. Time ticks are every quarter for a short span, every half year for a
 longer one and every year beyond that. A window that ends before it starts raises an error.</p>
 </section>
@@ -583,7 +583,9 @@ checked on its own before it is drawn.</p>
 </div>
 <p>Scores of different datasets differ in scale, so <code class="docutils literal notranslate"><span class="pre">rescale</span></code> maps each dataset to 0 to 1 before methods are compared
 across them. A dataset on which every method ties, and a missing score, give <code class="docutils literal notranslate"><span class="pre">NaN</span></code> rather than a made-up value.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">rescaled</span><span class="o">=</span><span class="n">rescale</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+    <span class="n">rescaled</span><span class="o">=</span><span class="n">rescale</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">)</span>
+<span class="p">)</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
     <span class="n">summary</span><span class="p">,</span>
     <span class="s2">"dataset"</span><span class="p">,</span>
@@ -594,7 +596,7 @@ across them. A dataset on which every method ties, and a missing score, give <co
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Grouped bars of the rescaled Winkler score of four methods on three feeders, the best method at one on each" class="pw-figure" src="../_images/study-rescaled.svg" />
+<img alt="Grouped bars of the rescaled Winkler score of three methods on three feeders, the best method at one on each and the worst at zero" class="pw-figure" src="../_images/bar-rescaled-letsplot.svg" />
 </section>
 <section id="see-also">
 <h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>

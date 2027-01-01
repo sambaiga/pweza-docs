@@ -35,8 +35,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=12df2496" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e1145555" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=6c504a6d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e4bd5a7d" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -626,7 +626,9 @@ dashed) for a second series, and <code class="docutils literal notranslate"><spa
 <h2>Ramps<a class="headerlink" href="#ramps" title="Link to this heading">#</a></h2>
 <img alt="A sequential and a diverging ramp built in OKLab" class="pw-figure" src="../_images/palette-ramps.svg" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span><span class="o">.</span><span class="n">sequential</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>  <span class="c1"># pale to the subject colour, for ordered values</span>
-<span class="n">palette</span><span class="o">.</span><span class="n">diverging</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>  <span class="c1"># subject, background, highlight, for values around a centre</span>
+<span class="n">palette</span><span class="o">.</span><span class="n">diverging</span><span class="p">(</span>
+    <span class="mi">7</span>
+<span class="p">)</span>  <span class="c1"># subject, background, highlight, for values around a centre</span>
 <span class="n">palette</span><span class="o">.</span><span class="n">role_tint</span><span class="p">(</span><span class="s2">"subject"</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">)</span>  <span class="c1"># a fill under a mark</span>
 </pre></div>
 </div>
@@ -651,7 +653,9 @@ dashed) for a second series, and <code class="docutils literal notranslate"><spa
 </div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">)</span>  <span class="c1"># a preset</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"ocean"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">label_size</span><span class="o">=</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># a copy with one field changed</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span>
+    <span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"ocean"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">label_size</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="p">)</span>  <span class="c1"># a copy with one field changed</span>
 <span class="k">with</span> <span class="n">pw</span><span class="o">.</span><span class="n">using</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">):</span>  <span class="c1"># a block</span>
     <span class="o">...</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>  <span class="c1"># back to the ocean style</span>

@@ -47,6 +47,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 
+- No figure of the documentation is embedded on two pages: the chart pages show the gallery figure of their chart and the Examples pages keep the worked figures. Five charts joined the gallery (`line-annotated`, `density`, `significance`, `coverage-width`, `bar-rescaled`) and a test fails when a figure repeats. Every figure is shown at its designed size, so type is the same size on every page, the gallery is drawn at the worked-figure size without titles that clip, and code blocks are set at 72 columns so none is cut off by the code box.
 - Code blocks of the documentation are set at 88 characters, the width of the page, so none scrolls sideways; a test keeps them that way.
 - `pw.folds` on lets-plot no longer draws a dark border round the legend keys, and writes a tick every year as the year so the dates are not turned on their side.
 - `pw.density` names a group with fewer than two values, `pw.change_bars` refuses a frame with no value, `pw.fan` refuses a ruler outside the data, and `pw.significance` prints `n/a` for an undecided p-value instead of `nan`.

@@ -47,7 +47,7 @@ pw.reliability(
 )
 ```
 
-```{image} ../_static/guide/study-reliability.svg
+```{image} ../_static/gallery/reliability-letsplot.svg
 :alt: Two reliability curves against the dotted diagonal, the raw forecast above it and the recalibrated one on it
 :class: pw-figure
 ```
@@ -74,8 +74,8 @@ pw.coverage_width(
 )
 ```
 
-```{image} ../_static/guide/study-tradeoff.svg
-:alt: Three methods as lines of coverage against width through three nominal levels, each level a dotted horizontal line
+```{image} ../_static/gallery/coverage-width-letsplot.svg
+:alt: Two interval methods as lines of coverage against width through three nominal levels, each level a dotted horizontal line
 :class: pw-figure
 ```
 

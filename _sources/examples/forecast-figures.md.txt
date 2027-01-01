@@ -13,7 +13,11 @@ median. The observed load is a row of small hollow markers in the highlight colo
 the day left the fan. A fan has no legend: name the bands in the caption.
 
 ```python
-bands = [("lower_10", "upper_10"), ("lower_25", "upper_25"), ("lower_40", "upper_40")]
+bands = [
+    ("lower_10", "upper_10"),
+    ("lower_25", "upper_25"),
+    ("lower_40", "upper_40"),
+]
 pw.fan(
     day,
     "hour",
@@ -93,7 +97,12 @@ between the medians.
 
 ```python
 pw.density(
-    samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW", size="half"
+    samples,
+    "load",
+    by="sky",
+    unit="kW",
+    xlabel="Net load at 14:00, kW",
+    size="half",
 )
 ```
 
@@ -110,7 +119,12 @@ at the right prints the share of each group inside it. Rows with no value are na
 
 ```python
 pw.ridgeline(
-    errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="half"
+    errors,
+    "error",
+    "level",
+    band=(-0.5, 0.5),
+    xlabel="Forecast error, kW",
+    size="half",
 )
 ```
 

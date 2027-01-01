@@ -13,7 +13,7 @@ any overlap of a test window with training data would be seen at once.
 pw.folds(windows, "fold", "part", "start", "end", size="half")
 ```
 
-```{image} ../_static/guide/study-folds.svg
+```{image} ../_static/gallery/folds-letsplot.svg
 :alt: Eight folds of an expanding backtest, each a grey training bar followed by a light validation and a blue test segment
 :class: pw-figure
 ```
@@ -36,7 +36,9 @@ Scores of different datasets differ in scale, so `rescale` maps each dataset to 
 across them. A dataset on which every method ties, and a missing score, give `NaN` rather than a made-up value.
 
 ```python
-summary = summary.assign(rescaled=rescale(summary, "dataset", "winkler"))
+summary = summary.assign(
+    rescaled=rescale(summary, "dataset", "winkler")
+)
 pw.bar(
     summary,
     "dataset",
@@ -47,8 +49,8 @@ pw.bar(
 )
 ```
 
-```{image} ../_static/guide/study-rescaled.svg
-:alt: Grouped bars of the rescaled Winkler score of four methods on three feeders, the best method at one on each
+```{image} ../_static/gallery/bar-rescaled-letsplot.svg
+:alt: Grouped bars of the rescaled Winkler score of three methods on three feeders, the best method at one on each and the worst at zero
 :class: pw-figure
 ```
 

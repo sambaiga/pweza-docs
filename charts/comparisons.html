@@ -35,8 +35,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=12df2496" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e1145555" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=6c504a6d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e4bd5a7d" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -559,7 +559,7 @@ and <code class="docutils literal notranslate"><span class="pre">reference</span
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Grouped bars of coverage-width efficiency for four heads on two datasets, each with an error bar" class="pw-figure" src="../_images/forecast-bars.svg" />
+<img alt="Grouped bars of the error of three models on two feeders, falling from persistence to the neural model" class="pw-figure" src="../_images/bar-letsplot.svg" />
 <p>Give the interval a reason to be read as a range: the spread over the folds of a backtest, not a standard error of a
 single run. At most four groups are coloured; more raise an error that says to group the rest.</p>
 </section>
@@ -580,10 +580,17 @@ that is no better than the reference, stands out in orange. Pass <code class="do
 line, the steadier the method.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># one row for each method: best, worst, ordered by the gap between them</span>
 <span class="n">best</span> <span class="o">=</span> <span class="n">extremes</span><span class="p">(</span><span class="n">daily</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"winkler"</span><span class="p">)</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">dumbbell</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"worst"</span><span class="p">,</span> <span class="s2">"best"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Daily Winkler score"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">dumbbell</span><span class="p">(</span>
+    <span class="n">best</span><span class="p">,</span>
+    <span class="s2">"method"</span><span class="p">,</span>
+    <span class="s2">"worst"</span><span class="p">,</span>
+    <span class="s2">"best"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Daily Winkler score"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Four methods as dumbbells from their worst to their best day, the most consistent method first" class="pw-figure" src="../_images/study-dumbbell.svg" />
+<img alt="Four feeders as dumbbells from the CRPS of persistence to the CRPS of the method" class="pw-figure" src="../_images/dumbbell-letsplot.svg" />
 </section>
 <section id="effects-with-their-intervals">
 <h2>Effects with their intervals<a class="headerlink" href="#effects-with-their-intervals" title="Link to this heading">#</a></h2>
@@ -603,7 +610,7 @@ for example twice the spread between random seeds: an interval inside the bar is
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear" class="pw-figure" src="../_images/study-forest.svg" />
+<img alt="Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear" class="pw-figure" src="../_images/forest-letsplot.svg" />
 <p>Rows run best first. Pass <code class="docutils literal notranslate"><span class="pre">lower_is_better=False</span></code> for a score that should be large, <code class="docutils literal notranslate"><span class="pre">sort=False</span></code> to keep the order
 of the frame and <code class="docutils literal notranslate"><span class="pre">decimals=</span></code> for the printed digits.</p>
 </section>
@@ -616,7 +623,7 @@ diagonal is empty. <code class="docutils literal notranslate"><span class="pre">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">significance</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"effect"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A four by four matrix of methods with blue, orange and grey tiles and adjusted p-values printed on them" class="pw-figure" src="../_images/forecast-significance.svg" />
+<img alt="A four by four matrix of models with blue, orange and grey tiles and adjusted p-values printed on them" class="pw-figure" src="../_images/significance-letsplot.svg" />
 <p>Name the three colours in the caption. A missing p-value is printed as <code class="docutils literal notranslate"><span class="pre">n/a</span></code> and the tile stays grey.</p>
 </section>
 <section id="heatmaps-and-their-scales">
@@ -672,7 +679,9 @@ apart by lightness alone, so print the values (<code class="docutils literal not
 <p>Each number is drawn in ink or white, whichever has the higher contrast with its own tile, computed from the colour
 the reader sees there rather than from the position in the value range. The numbers use the style’s <code class="docutils literal notranslate"><span class="pre">label_size</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">change</span><span class="p">,</span> <span class="s2">"horizon"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"diverging"</span><span class="p">)</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">coverage</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"coverage"</span><span class="p">,</span> <span class="n">centre</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+    <span class="n">coverage</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"coverage"</span><span class="p">,</span> <span class="n">centre</span><span class="o">=</span><span class="mf">0.9</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <p>A matrix of scores over folds, closed by a Mean column and ordered by the distance of each row from a target, is built
@@ -690,26 +699,7 @@ by <a class="reference internal" href="backtests.html#reducing-scores-to-a-figur
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A heatmap of the coverage of four methods on eight test folds with a Mean column, orange below 0.9 and blue above" class="pw-figure" src="../_images/study-matrix.svg" />
-</section>
-<section id="the-basic-charts-on-every-engine">
-<h2>The basic charts on every engine<a class="headerlink" href="#the-basic-charts-on-every-engine" title="Link to this heading">#</a></h2>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A grouped bar chart of error by model" class="pw-figure" src="../_images/bar-letsplot.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A dumbbell chart of CRPS before and after a method" class="pw-figure" src="../_images/dumbbell-letsplot.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A strip chart of fold errors by model" class="pw-figure" src="../_images/strip-letsplot.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A heatmap of skill over persistence by model and horizon" class="pw-figure" src="../_images/heatmap-letsplot.svg" />
-</div>
-</div>
-</div>
+<img alt="A heatmap of the skill over persistence of three models at four forecast horizons" class="pw-figure" src="../_images/heatmap-letsplot.svg" />
 <p>See the <a class="reference internal" href="../gallery.html"><span class="std std-doc">gallery</span></a> for each chart on each engine.</p>
 </section>
 </section>
@@ -767,7 +757,6 @@ by <a class="reference internal" href="backtests.html#reducing-scores-to-a-figur
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effects-with-their-intervals">Effects with their intervals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-methods-differ">Which methods differ</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmaps-and-their-scales">Heatmaps and their scales</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-basic-charts-on-every-engine">The basic charts on every engine</a></li>
 </ul>
   </nav></div>
 

@@ -89,7 +89,9 @@ height from its rows (0.3 in each). Change it for one chart with `aspect=`, or f
 ```python
 from pweza.style import DEFAULT_ASPECTS
 
-tall = pw.preset("ocean").modified(aspects={**DEFAULT_ASPECTS, "line": 1.35})
+tall = pw.preset("ocean").modified(
+    aspects={**DEFAULT_ASPECTS, "line": 1.35}
+)
 pw.line(frame, "hour", "load", size="half", style=tall)
 ```
 

@@ -1,1 +1,1 @@
-.pw-figure { background: #fff; border: 1px solid var(--pw-border, #dde3e8); border-radius: 6px; padding: .5rem; width: 100%; }
+.pw-figure { background: #fff; border: 1px solid var(--pw-border, #dde3e8); border-radius: 6px; padding: .5rem; width: auto; max-width: 100%; height: auto; }

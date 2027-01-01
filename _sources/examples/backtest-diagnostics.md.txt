@@ -79,7 +79,9 @@ Mean scores of different feeders differ in scale, so each feeder is rescaled to 
 before the methods are compared across feeders. FPQR is the subject colour.
 
 ```python
-summary = summary.assign(rescaled=rescale(summary, "dataset", "winkler"))
+summary = summary.assign(
+    rescaled=rescale(summary, "dataset", "winkler")
+)
 pw.bar(
     summary,
     "dataset",

@@ -7,7 +7,7 @@ libraries you use as extras.
 pip install "pweza[letsplot]"     # lets-plot, the default engine
 pip install "pweza[plotnine]"     # plotnine
 pip install "pweza[matplotlib]"   # matplotlib
-pip install "pweza[all]"          # every engine and the optional helpers
+pip install "pweza[all]"          # every engine and the helpers
 ```
 
 | Extra | Adds | Needed for |
