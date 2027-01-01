@@ -759,6 +759,23 @@ logarithmic unless <code class="docutils literal notranslate"><span class="pre">
 <img alt="Active against reactive power of a simulated transformer, with a dashed circle of radius 130 and the points beyond it in orange" class="pw-figure" src="../_images/scatter-limit-letsplot.svg" />
 <p>The half-hours are simulated, and about 5 % of them lie beyond the limit.</p>
 </section>
+<section id="a-covariance-ellipse-on-a-scatter">
+<h2>A covariance ellipse on a scatter<a class="headerlink" href="#a-covariance-ellipse-on-a-scatter" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ellipse=</span></code> draws, for each group, the outline that holds that share of a bivariate normal distribution with the mean and the covariance of the group. The outline shows two things the markers hide when they overlap: how wide the cloud is on each axis and whether the two quantities move together. A tilted, narrow ellipse means the errors of two feeders are correlated, so a forecast of their sum is wider than two independent errors would give; a round one means they are not. A group with fewer than three points, or with all its points on a line, has no ellipse.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span>
+    <span class="s2">"feeder_a"</span><span class="p">,</span>
+    <span class="s2">"feeder_b"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"season"</span><span class="p">,</span>
+    <span class="n">ellipse</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Error of feeder A (kW)"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Error of feeder B (kW)"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Errors of two feeders in two seasons, each with a 95 per cent ellipse, narrow and tilted in winter and rounder in summer" class="pw-figure" src="../_images/scatter-ellipse-letsplot.svg" />
+<p>The errors are simulated: 150 days in each season, with a correlation of 0.7 in winter and 0.1 in summer.</p>
+</section>
 <section id="a-surface-over-two-settings">
 <h2>A surface over two settings<a class="headerlink" href="#a-surface-over-two-settings" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.contour</span></code> draws a score over a complete grid of two settings as bands of one hue, the palest for the lowest values, and <code class="docutils literal notranslate"><span class="pre">mark=&quot;min&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">mark=&quot;max&quot;</span></code> rings the best point in the highlight colour. It answers where the valley is and how flat it is: a wide pale region means the score is forgiving, a narrow one means the settings must be tuned. The frame holds one row for each grid point, and a frame with a missing or a repeated grid point is refused.</p>
@@ -847,6 +864,7 @@ logarithmic unless <code class="docutils literal notranslate"><span class="pre">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-between-two-measures">Agreement between two measures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-against-the-cost-loss-ratio">Value against the cost-loss ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-limit-on-a-scatter">A limit on a scatter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-covariance-ellipse-on-a-scatter">A covariance ellipse on a scatter</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-surface-over-two-settings">A surface over two settings</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rank-lines">Rank lines</a></li>
 </ul>

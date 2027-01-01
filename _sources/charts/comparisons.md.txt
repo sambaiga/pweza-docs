@@ -272,6 +272,29 @@ pw.scatter(
 
 The half-hours are simulated, and about 5 % of them lie beyond the limit.
 
+## A covariance ellipse on a scatter
+
+`ellipse=` draws, for each group, the outline that holds that share of a bivariate normal distribution with the mean and the covariance of the group. The outline shows two things the markers hide when they overlap: how wide the cloud is on each axis and whether the two quantities move together. A tilted, narrow ellipse means the errors of two feeders are correlated, so a forecast of their sum is wider than two independent errors would give; a round one means they are not. A group with fewer than three points, or with all its points on a line, has no ellipse.
+
+```python
+pw.scatter(
+    errors,
+    "feeder_a",
+    "feeder_b",
+    by="season",
+    ellipse=0.95,
+    xlabel="Error of feeder A (kW)",
+    ylabel="Error of feeder B (kW)",
+)
+```
+
+```{image} ../_static/gallery/scatter-ellipse-letsplot.svg
+:alt: Errors of two feeders in two seasons, each with a 95 per cent ellipse, narrow and tilted in winter and rounder in summer
+:class: pw-figure
+```
+
+The errors are simulated: 150 days in each season, with a correlation of 0.7 in winter and 0.1 in summer.
+
 ## A surface over two settings
 
 `pw.contour` draws a score over a complete grid of two settings as bands of one hue, the palest for the lowest values, and `mark="min"` or `mark="max"` rings the best point in the highlight colour. It answers where the valley is and how flat it is: a wide pale region means the score is forgiving, a narrow one means the settings must be tuned. The frame holds one row for each grid point, and a frame with a missing or a repeated grid point is refused.
