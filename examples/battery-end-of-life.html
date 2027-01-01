@@ -593,20 +593,22 @@ for whom a failure is cheaper. The fixed interval is worth little at every ratio
 <h2>The life quoted under three priors<a class="headerlink" href="#the-life-quoted-under-three-priors" title="Link to this heading">#</a></h2>
 <p>The life quoted to a customer is the posterior median with a 90 % interval, and it depends on the prior. The dotted line is
 the warranty of 1,500 cycles.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">forest</span><span class="p">(</span>
     <span class="n">quoted</span><span class="p">,</span>
     <span class="s2">"prior"</span><span class="p">,</span>
     <span class="s2">"life"</span><span class="p">,</span>
-    <span class="n">lower</span><span class="o">=</span><span class="s2">"low"</span><span class="p">,</span>
-    <span class="n">upper</span><span class="o">=</span><span class="s2">"high"</span><span class="p">,</span>
+    <span class="s2">"low"</span><span class="p">,</span>
+    <span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">change</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">reference</span><span class="o">=</span><span class="mf">1500.0</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Prior"</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Quoted life, cycles"</span><span class="p">,</span>
+    <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Quoted life, cycles"</span><span class="p">,</span>
     <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Three bars of quoted life with intervals that narrow from a flat prior to a prior from the fleet history" class="pw-figure" src="../_images/case-battery-quotes.svg" />
+<img alt="Three quoted lives with intervals that narrow from a flat prior to a prior from the fleet history" class="pw-figure" src="../_images/case-battery-quotes.svg" />
 <p>The medians agree within about 10 %, but the interval narrows as the prior carries more knowledge. The flat prior cannot rule out a
 life below the warranty; the fleet prior can.</p>
 </section>

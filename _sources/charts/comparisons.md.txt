@@ -96,6 +96,11 @@ pw.forest(
 Rows run best first. Pass `lower_is_better=False` for a score that should be large, `sort=False` to keep the order
 of the frame and `decimals=` for the printed digits.
 
+For a quantity that is not a change, such as a quoted life or a rate, pass `change=False`. Every interval is then blue,
+the sides are not named and the estimates are printed without a sign. `reference=` becomes an ordinary dotted level such
+as a warranty, and `None` draws no line. The [battery example](../examples/battery-end-of-life.md) draws the life quoted
+under three priors this way.
+
 ## Which methods differ
 
 `pw.significance` turns a table of pairwise tests into a matrix that is read by colour first and by number second. A

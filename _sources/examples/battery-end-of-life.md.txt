@@ -67,21 +67,23 @@ The life quoted to a customer is the posterior median with a 90 % interval, and 
 the warranty of 1,500 cycles.
 
 ```python
-pw.bar(
+pw.forest(
     quoted,
     "prior",
     "life",
-    lower="low",
-    upper="high",
+    "low",
+    "high",
+    change=False,
     reference=1500.0,
-    xlabel="Prior",
-    ylabel="Quoted life, cycles",
+    sort=False,
+    decimals=0,
+    xlabel="Quoted life, cycles",
     size="half",
 )
 ```
 
 ```{image} ../_static/guide/case-battery-quotes.svg
-:alt: Three bars of quoted life with intervals that narrow from a flat prior to a prior from the fleet history
+:alt: Three quoted lives with intervals that narrow from a flat prior to a prior from the fleet history
 :class: pw-figure
 ```
 

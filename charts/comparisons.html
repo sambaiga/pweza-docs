@@ -613,6 +613,10 @@ for example twice the spread between random seeds: an interval inside the bar is
 <img alt="Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear" class="pw-figure" src="../_images/forest-letsplot.svg" />
 <p>Rows run best first. Pass <code class="docutils literal notranslate"><span class="pre">lower_is_better=False</span></code> for a score that should be large, <code class="docutils literal notranslate"><span class="pre">sort=False</span></code> to keep the order
 of the frame and <code class="docutils literal notranslate"><span class="pre">decimals=</span></code> for the printed digits.</p>
+<p>For a quantity that is not a change, such as a quoted life or a rate, pass <code class="docutils literal notranslate"><span class="pre">change=False</span></code>. Every interval is then blue,
+the sides are not named and the estimates are printed without a sign. <code class="docutils literal notranslate"><span class="pre">reference=</span></code> becomes an ordinary dotted level such
+as a warranty, and <code class="docutils literal notranslate"><span class="pre">None</span></code> draws no line. The <a class="reference internal" href="../examples/battery-end-of-life.html"><span class="std std-doc">battery example</span></a> draws the life quoted
+under three priors this way.</p>
 </section>
 <section id="which-methods-differ">
 <h2>Which methods differ<a class="headerlink" href="#which-methods-differ" title="Link to this heading">#</a></h2>
