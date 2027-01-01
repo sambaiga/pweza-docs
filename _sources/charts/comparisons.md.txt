@@ -250,4 +250,22 @@ pw.value_curves(
 
 The value is one for a perfect forecast. A ratio at or below zero on a logarithmic axis raises an error.
 
+## Rank lines
+
+`pw.rank_lines` draws the rank of each item in each condition as a line, so that a change of order can be followed from one condition to the next. Lines that cross are items that change places. The subject is the heavy line in the subject colour, the other items are grey, and each item is named at the right end of its line. `pweza.summaries.rank_by_condition` turns scores into ranks, 1 for the best.
+
+```python
+from pweza.summaries import rank_by_condition
+
+ranks = rank_by_condition(scores, "window", "model", "mae")
+pw.rank_lines(ranks, "window", "model", "rank", subject="CatBoost")
+```
+
+```{image} ../_static/gallery/rank-lines-letsplot.svg
+:alt: Lines of the rank of eight models under two test windows and two backtests, with CatBoost heavy and blue, second in both test windows and first in both backtests
+:class: pw-figure
+```
+
+The scores are simulated. A single split would have ranked the subject second; the two backtests rank it first, which is the reason to report more than one window. Every item needs a rank in every condition, and with more than eight items the axis names only the first rank and every fifth.
+
 See the [gallery](../gallery.rst) for each chart on each engine.

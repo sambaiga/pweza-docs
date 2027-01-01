@@ -742,6 +742,18 @@ logarithmic unless <code class="docutils literal notranslate"><span class="pre">
 </div>
 <img alt="Three curves of relative value against the cost-loss ratio on a logarithmic axis, the neural model highest, each with its best ratio marked in orange" class="pw-figure" src="../_images/value-curves-letsplot.svg" />
 <p>The value is one for a perfect forecast. A ratio at or below zero on a logarithmic axis raises an error.</p>
+</section>
+<section id="rank-lines">
+<h2>Rank lines<a class="headerlink" href="#rank-lines" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.rank_lines</span></code> draws the rank of each item in each condition as a line, so that a change of order can be followed from one condition to the next. Lines that cross are items that change places. The subject is the heavy line in the subject colour, the other items are grey, and each item is named at the right end of its line. <code class="docutils literal notranslate"><span class="pre">pweza.summaries.rank_by_condition</span></code> turns scores into ranks, 1 for the best.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.summaries</span><span class="w"> </span><span class="kn">import</span> <span class="n">rank_by_condition</span>
+
+<span class="n">ranks</span> <span class="o">=</span> <span class="n">rank_by_condition</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"mae"</span><span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">rank_lines</span><span class="p">(</span><span class="n">ranks</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"CatBoost"</span><span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Lines of the rank of eight models under two test windows and two backtests, with CatBoost heavy and blue, second in both test windows and first in both backtests" class="pw-figure" src="../_images/rank-lines-letsplot.svg" />
+<p>The scores are simulated. A single split would have ranked the subject second; the two backtests rank it first, which is the reason to report more than one window. Every item needs a rank in every condition, and with more than eight items the axis names only the first rank and every fifth.</p>
 <p>See the <a class="reference internal" href="../gallery.html"><span class="std std-doc">gallery</span></a> for each chart on each engine.</p>
 </section>
 </section>
@@ -801,6 +813,7 @@ logarithmic unless <code class="docutils literal notranslate"><span class="pre">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmaps-and-their-scales">Heatmaps and their scales</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-between-two-measures">Agreement between two measures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-against-the-cost-loss-ratio">Value against the cost-loss ratio</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rank-lines">Rank lines</a></li>
 </ul>
   </nav></div>
 
