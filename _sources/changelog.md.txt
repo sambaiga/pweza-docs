@@ -14,6 +14,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Added
 
 - `pw.shared_limits` and `limits=` on `pw.line` and `pw.fan`, so that figures read side by side share one vertical scale; `texture=True` on `pw.bar` gives each group its own hatch as well as its colour (matplotlib engine).
+- `pweza.preview.preview` writes a figure as it looks in greyscale and with protanopia, deuteranopia or tritanopia (`simulate_image` in `pweza.colour`), and `pw.save(..., provenance=...)` writes the pweza version, the engine and the author's entries into a PNG or SVG file (`pweza.provenance.read` gives them back).
 - `subtitle=` and `source=` on every chart: a grey line under the title and a left-aligned Source line under the plot, each with its own room so the plotting area keeps its aspect, on the three engines.
 - Every documentation figure is written with its text alternative, taken from the page that shows it, and the docs workflow runs `python -m pweza.lint` over the built figures so that a figure without one fails the build.
 - `change=False` on `pw.forest` for quantities that are not changes (a quoted life, a rate): one colour, no side names, unsigned estimates, and a reference that is a plain dotted level or `None`. `reference=None` with changes or a noise bar raises a `ValueError`.

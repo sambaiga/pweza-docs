@@ -1326,6 +1326,41 @@ returned unchanged. The background must be lighter than the colour will become.<
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="pweza.colour.vision.simulate_image">
+<span class="sig-prename descclassname"><span class="pre">pweza.colour.vision.</span></span><span class="sig-name descname"><span class="pre">simulate_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vision</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.vision.simulate_image" title="Link to this definition">#</a></dt>
+<dd><p>A picture as it looks in greyscale or to a viewer with one colour-vision deficiency.</p>
+<p>Greyscale keeps the luminance of each pixel, which is what a black and white print or a screen reader of contrast
+sees. A deficiency applies the Machado, Oliveira and Fernandes matrix to linear light. The alpha channel, when
+there is one, is kept.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pixels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.NDArray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.ubyte" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ubyte</span></code></a>]</span>) – An image of 8-bit channels, height by width by 3 (RGB) or 4 (RGBA).</p></li>
+<li><p><strong>vision</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;greyscale&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;protanopia&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;deuteranopia&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;tritanopia&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://numpy.org/doc/stable/reference/typing.html#numpy.typing.NDArray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NDArray</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.ubyte" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ubyte</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The simulated image of the same shape.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="support.html#pweza.errors.UnknownChoiceError" title="pweza.errors.UnknownChoiceError"><strong>UnknownChoiceError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">vision</span></code> is not one of the four.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">pixels</span></code> does not have three or four channels.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">white</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">255</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">simulate_image</span><span class="p">(</span><span class="n">white</span><span class="p">,</span> <span class="s2">"greyscale"</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[255, 255, 255]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="pweza.colour.vision.colour_distance">
 <span class="sig-prename descclassname"><span class="pre">pweza.colour.vision.</span></span><span class="sig-name descname"><span class="pre">colour_distance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">second</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deficiency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.vision.colour_distance" title="Link to this definition">#</a></dt>
 <dd><p>Distance between two colours in OKLab, times 100; with <code class="docutils literal notranslate"><span class="pre">deficiency</span></code>, as seen with that deficiency.</p>
@@ -1656,6 +1691,7 @@ the one a label on the tile must contrast with.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.contrast.darken_to_contrast"><code class="docutils literal notranslate"><span class="pre">darken_to_contrast()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.contrast.lighten_to_contrast"><code class="docutils literal notranslate"><span class="pre">lighten_to_contrast()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.vision.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.vision.simulate_image"><code class="docutils literal notranslate"><span class="pre">simulate_image()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.vision.colour_distance"><code class="docutils literal notranslate"><span class="pre">colour_distance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.vision.smallest_distance"><code class="docutils literal notranslate"><span class="pre">smallest_distance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.ramps.tint"><code class="docutils literal notranslate"><span class="pre">tint()</span></code></a></li>

@@ -693,6 +693,14 @@ screen readers announce; the caption stays in the page.</p>
 </div>
 <p>Colour alone does not separate grouped bars in greyscale or in print. <code class="docutils literal notranslate"><span class="pre">pw.bar(...,</span> <span class="pre">by=&quot;model&quot;,</span> <span class="pre">texture=True)</span></code> gives each group its own hatch as well, on the matplotlib engine; the other engines refuse it with an error that says so.</p>
 </section>
+<section id="preview-in-greyscale-and-in-colour-vision-deficiency">
+<h2>Preview in greyscale and in colour-vision deficiency<a class="headerlink" href="#preview-in-greyscale-and-in-colour-vision-deficiency" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pweza.preview.preview(figure,</span> <span class="pre">&quot;figures/load.png&quot;)</span></code> writes the figure as a reader in greyscale sees it and as a reader with protanopia, deuteranopia or tritanopia sees it, in files such as <code class="docutils literal notranslate"><span class="pre">load-greyscale.png</span></code>. Look at them before a figure is printed: groups that merge in the greyscale file need a texture (<code class="docutils literal notranslate"><span class="pre">texture=True</span></code> on <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code>), a direct label or another colour. It needs the <code class="docutils literal notranslate"><span class="pre">export</span></code> extra.</p>
+</section>
+<section id="provenance">
+<h2>Provenance<a class="headerlink" href="#provenance" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;load.svg&quot;,</span> <span class="pre">provenance={&quot;data&quot;:</span> <span class="pre">&quot;feeder.csv&quot;,</span> <span class="pre">&quot;commit&quot;:</span> <span class="pre">&quot;abc123&quot;})</span></code> writes the entries into the file, with the version of pweza and the engine, as a <code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code> element of an SVG file or a text chunk of a PNG file. <code class="docutils literal notranslate"><span class="pre">pweza.provenance.read(&quot;load.svg&quot;)</span></code> gives them back. No time is written, so the same figure saved twice gives the same file.</p>
+</section>
 <section id="figure-lint">
 <h2>Figure lint<a class="headerlink" href="#figure-lint" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.save</span></code> checks a figure against the rules of the standard before it writes the file and raises a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> that
@@ -763,6 +771,8 @@ on the background. Every preset passes. Pass <code class="docutils literal notra
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subtitle-and-source">Subtitle and source</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-limits-and-texture">Shared limits and texture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preview-in-greyscale-and-in-colour-vision-deficiency">Preview in greyscale and in colour-vision deficiency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provenance">Provenance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure-lint">Figure lint</a></li>
 </ul>
   </nav></div>

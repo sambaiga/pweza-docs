@@ -4,4 +4,6 @@
 .. automodule:: pweza.errors
 .. automodule:: pweza.export
 .. automodule:: pweza.lint
+.. automodule:: pweza.preview
+.. automodule:: pweza.provenance
 ```

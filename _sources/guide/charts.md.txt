@@ -131,6 +131,13 @@ pw.line(busy, "hour", "load", limits=limits)
 ```
 
 Colour alone does not separate grouped bars in greyscale or in print. `pw.bar(..., by="model", texture=True)` gives each group its own hatch as well, on the matplotlib engine; the other engines refuse it with an error that says so.
+## Preview in greyscale and in colour-vision deficiency
+
+`pweza.preview.preview(figure, "figures/load.png")` writes the figure as a reader in greyscale sees it and as a reader with protanopia, deuteranopia or tritanopia sees it, in files such as `load-greyscale.png`. Look at them before a figure is printed: groups that merge in the greyscale file need a texture (`texture=True` on `pw.bar`), a direct label or another colour. It needs the `export` extra.
+
+## Provenance
+
+`pw.save(figure, "load.svg", provenance={"data": "feeder.csv", "commit": "abc123"})` writes the entries into the file, with the version of pweza and the engine, as a `<metadata>` element of an SVG file or a text chunk of a PNG file. `pweza.provenance.read("load.svg")` gives them back. No time is written, so the same figure saved twice gives the same file.
 
 ## Figure lint
 
