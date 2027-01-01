@@ -1527,6 +1527,28 @@ narrow. With groups of different sizes the band is that of the smallest group, w
 </dl>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.charts.preparation.legend_rows">
+<span class="sig-prename descclassname"><span class="pre">pweza.charts.preparation.</span></span><span class="sig-name descname"><span class="pre">legend_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.charts.preparation.legend_rows" title="Link to this definition">#</a></dt>
+<dd><p>The number of rows a one-row legend needs to fit in a figure without being clipped.</p>
+<p>An entry takes the characters of its name and about six more for its key; a row holds about eleven characters for
+each inch of figure width.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>names</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span>) – The series names as they are printed in the legend.</p></li>
+<li><p><strong>width</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Figure width in inches.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1 when every entry fits in a row, otherwise the smallest number of rows that holds them.</p>
+</dd>
+</dl>
+</dd></dl>
+
 <p id="module-pweza.charts.endlabels">Direct labels at the ends of lines: which text, where, in what colour, and room for them on the right.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pweza.charts.endlabels.EndLabel">
@@ -2620,6 +2642,7 @@ point together.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.charts.preparation.first_seen"><code class="docutils literal notranslate"><span class="pre">first_seen()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.charts.preparation.capitalised"><code class="docutils literal notranslate"><span class="pre">capitalised()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.charts.preparation.group_colours"><code class="docutils literal notranslate"><span class="pre">group_colours()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.charts.preparation.legend_rows"><code class="docutils literal notranslate"><span class="pre">legend_rows()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.charts.endlabels.EndLabel"><code class="docutils literal notranslate"><span class="pre">EndLabel</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.charts.endlabels.separate"><code class="docutils literal notranslate"><span class="pre">separate()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.charts.endlabels.end_labels"><code class="docutils literal notranslate"><span class="pre">end_labels()</span></code></a></li>

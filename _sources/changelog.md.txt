@@ -5,6 +5,10 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## Unreleased
 
+### Fixed
+
+- The legend of `pw.line` wraps to a second row when the series names are too long for one row at the figure width, so a long name is no longer clipped at half width (`legend_rows` in `pweza.charts.preparation`; all three engines).
+
 ### Added
 
 - Three case pages in the examples: groups and anomalies, battery end of life and a planting date from the rains. They use `pw.histogram`, `pw.scatter`, `pw.value_curves`, `pw.line` with a band, `pw.bar` with intervals and `pw.strip`, on simulated data that each page says so.

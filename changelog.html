@@ -524,6 +524,12 @@
 <a class="reference external" href="https://semver.org">semantic versioning</a>.</p>
 <section id="unreleased">
 <h2>Unreleased<a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The legend of <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> wraps to a second row when the series names are too long for one row at the figure width, so a long name is no longer clipped at half width (<code class="docutils literal notranslate"><span class="pre">legend_rows</span></code> in <code class="docutils literal notranslate"><span class="pre">pweza.charts.preparation</span></code>; all three engines).</p></li>
+</ul>
+</section>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -571,8 +577,8 @@
 <li><p>New logo: a letter p whose bowl is the octopus head, drawn as flat geometry with one orange eye. The set gains a stacked lockup, one-colour marks and a dark icon, and <code class="docutils literal notranslate"><span class="pre">icon-light.svg</span></code> is removed.</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
+<section id="id1">
+<span id="fixed-1"></span><h3>Fixed<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>No figure of the documentation is embedded on two pages: the chart pages show the gallery figure of their chart and the Examples pages keep the worked figures. Five charts joined the gallery (<code class="docutils literal notranslate"><span class="pre">line-annotated</span></code>, <code class="docutils literal notranslate"><span class="pre">density</span></code>, <code class="docutils literal notranslate"><span class="pre">significance</span></code>, <code class="docutils literal notranslate"><span class="pre">coverage-width</span></code>, <code class="docutils literal notranslate"><span class="pre">bar-rescaled</span></code>) and a test fails when a figure repeats. Every figure is shown at its designed size, so type is the same size on every page, the gallery is drawn at the worked-figure size without titles that clip, and code blocks are set at 72 columns so none is cut off by the code box.</p></li>
 <li><p>Code blocks of the documentation are set at 88 characters, the width of the page, so none scrolls sideways; a test keeps them that way.</p></li>
@@ -587,8 +593,8 @@
 <li><p>A missing column in <code class="docutils literal notranslate"><span class="pre">heatmap</span></code> or <code class="docutils literal notranslate"><span class="pre">dumbbell</span></code> raised <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> and now raises <code class="docutils literal notranslate"><span class="pre">MissingColumnError</span></code>; a style that sets only some <code class="docutils literal notranslate"><span class="pre">aspects</span></code> keeps the family default for the others (<code class="docutils literal notranslate"><span class="pre">Style.aspect_of</span></code>).</p></li>
 </ul>
 </section>
-<section id="id1">
-<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="id2">
+<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">pweza.diagrams.builders</span></code> (531 lines) is split by family into <code class="docutils literal notranslate"><span class="pre">sequences</span></code>, <code class="docutils literal notranslate"><span class="pre">comparisons</span></code>, <code class="docutils literal notranslate"><span class="pre">measures</span></code> and <code class="docutils literal notranslate"><span class="pre">rendering</span></code>; <code class="docutils literal notranslate"><span class="pre">pw.flow</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.timeline</span></code> and the other builders are imported as before. The table test no longer fails when the random table id spells “nan”.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_dataviz_standards.py</span></code> holds both palettes to the data-visualisation checks (lightness band, chroma floor, mark contrast, distance between categories, danger kept apart, monotone scales, neutral diverging midpoint), and the colour guide lists the numbers and the three stated exceptions.</p></li>
@@ -655,10 +661,11 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changed</a></li>
 </ul>
 </li>
 </ul>
