@@ -618,6 +618,31 @@ names the lines on the figure. The dotted line at one is the reference.</p>
 </div>
 <img alt="Two lines with markers of the dispersion ratio at nine quantile slots, named at their ends" class="pw-figure" src="../_images/forecast-dispersion.svg" />
 </section>
+<section id="which-methods-differ">
+<h2>Which methods differ<a class="headerlink" href="#which-methods-differ" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.significance</span></code> turns a table of pairwise tests into a matrix that is read by colour first and by number second. A
+tile is blue where the row method is significantly better than the column method, orange where it is significantly
+worse, and light grey where the pair cannot be told apart; the adjusted p-value is printed on the tile and the diagonal
+is empty. <code class="docutils literal notranslate"><span class="pre">effect</span></code> is the row method’s score minus the column method’s, and <code class="docutils literal notranslate"><span class="pre">lower_is_better=False</span></code> reverses the
+reading for a skill or a coverage. Name the three colours in the caption.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">significance</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"effect"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A four by four matrix of methods with blue, orange and grey tiles and adjusted p-values printed on them" class="pw-figure" src="../_images/forecast-significance.svg" />
+</section>
+<section id="bars-with-an-interval">
+<h2>Bars with an interval<a class="headerlink" href="#bars-with-an-interval" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">lower</span></code> and <code class="docutils literal notranslate"><span class="pre">upper</span></code> add an error bar to every bar, drawn in ink so that it reads on any bar colour. Give the bar a
+reason to be read as a range: the interval over the folds of a backtest, not a standard error of a single run.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="n">heads</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"cwe"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"head"</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Coverage-width efficiency"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Grouped bars of coverage-width efficiency for four heads on two datasets, each with an error bar" class="pw-figure" src="../_images/forecast-bars.svg" />
+<p>One panel for each metric is not a chart option: a figure has one panel, so draw one figure for each metric and lay
+them side by side in the document.</p>
+</section>
 </section>
 
 
@@ -673,6 +698,8 @@ names the lines on the figure. The dotted line at one is the reference.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods-against-a-reference">Methods against a reference</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#many-levels-on-one-axis">Many levels on one axis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-value-for-each-slot">A value for each slot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-methods-differ">Which methods differ</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bars-with-an-interval">Bars with an interval</a></li>
 </ul>
   </nav></div>
 

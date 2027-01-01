@@ -7,6 +7,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `pw.significance`: a matrix of pairwise tests where a tile is blue when the row method is significantly better, orange when significantly worse and light grey when the pair cannot be told apart, with the adjusted p-value printed on it; the diagonal is empty.
+- `lower=` and `upper=` on `pw.bar` for error bars, drawn in ink on every bar of a group.
 - `pw.fan`: a forecast as a heavy median inside nested bands that deepen towards the median, with observed values as hollow markers and rulers that write the width of the spread at chosen positions.
 - `pw.density`: a filled density curve for each group with a dashed median line and the group named on its curve, and the numpy kernel density in `pweza.densities`.
 - `uniform=` and `markers=` on `pw.line`, for many lines that carry one meaning and for lines of a few points; `Grammar.end_label` takes `align` (left, centre or right).

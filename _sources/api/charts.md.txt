@@ -9,6 +9,7 @@
 .. autofunction:: pweza.charts.changebars.change_bars
 .. autofunction:: pweza.charts.fan.fan
 .. autofunction:: pweza.charts.density.density
+.. autofunction:: pweza.charts.significance.significance
 .. autofunction:: pweza.charts.diagnostics.coverage
 .. autofunction:: pweza.charts.diagnostics.pit_ecdf
 ```

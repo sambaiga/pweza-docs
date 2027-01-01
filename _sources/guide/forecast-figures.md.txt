@@ -143,3 +143,39 @@ pw.line(
 :alt: Two lines with markers of the dispersion ratio at nine quantile slots, named at their ends
 :class: pw-figure
 ```
+
+## Which methods differ
+
+`pw.significance` turns a table of pairwise tests into a matrix that is read by colour first and by number second. A
+tile is blue where the row method is significantly better than the column method, orange where it is significantly
+worse, and light grey where the pair cannot be told apart; the adjusted p-value is printed on the tile and the diagonal
+is empty. `effect` is the row method's score minus the column method's, and `lower_is_better=False` reverses the
+reading for a skill or a coverage. Name the three colours in the caption.
+
+```python
+pw.significance(pairs, "method", "other", "p", "effect", size="half")
+```
+
+```{image} ../_static/guide/forecast-significance.svg
+:alt: A four by four matrix of methods with blue, orange and grey tiles and adjusted p-values printed on them
+:class: pw-figure
+```
+
+## Bars with an interval
+
+`lower` and `upper` add an error bar to every bar, drawn in ink so that it reads on any bar colour. Give the bar a
+reason to be read as a range: the interval over the folds of a backtest, not a standard error of a single run.
+
+```python
+pw.bar(
+    heads, "dataset", "cwe", by="head", lower="lower", upper="upper", ylabel="Coverage-width efficiency", size="half"
+)
+```
+
+```{image} ../_static/guide/forecast-bars.svg
+:alt: Grouped bars of coverage-width efficiency for four heads on two datasets, each with an error bar
+:class: pw-figure
+```
+
+One panel for each metric is not a chart option: a figure has one panel, so draw one figure for each metric and lay
+them side by side in the document.
