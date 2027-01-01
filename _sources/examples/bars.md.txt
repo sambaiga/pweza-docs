@@ -83,7 +83,7 @@ pw.dumbbell(
 )
 ```
 
-```{image} ../_static/guide/study-dumbbell.svg
+```{image} ../_static/guide/dumbbell-extremes.svg
 :alt: Four methods as dumbbells from their worst to their best day, the most consistent method first
 :class: pw-figure
 ```
@@ -108,7 +108,7 @@ pw.bar(
 )
 ```
 
-```{image} ../_static/guide/study-rescaled.svg
+```{image} ../_static/guide/bar-rescaled.svg
 :alt: Grouped bars of the rescaled Winkler score of four methods on three feeders, the best method at one on each
 :class: pw-figure
 ```
@@ -131,7 +131,7 @@ pw.forest(
 )
 ```
 
-```{image} ../_static/guide/study-forest.svg
+```{image} ../_static/guide/forest-effects.svg
 :alt: Five methods as estimates with intervals against a dotted zero line, blue where better, orange where worse, grey where unclear
 :class: pw-figure
 ```
@@ -157,7 +157,7 @@ pw.forest(
 )
 ```
 
-```{image} ../_static/guide/case-battery-quotes.svg
+```{image} ../_static/guide/forest-quoted-life.svg
 :alt: Three quoted lives with intervals that narrow from a flat prior to a prior from the fleet history
 :class: pw-figure
 ```
@@ -180,7 +180,7 @@ pw.bar(
 )
 ```
 
-```{image} ../_static/guide/case-group-flags.svg
+```{image} ../_static/guide/flag-counts.svg
 :alt: Two bars of the households flagged, many under the uncorrected threshold and fewer under the Benjamini-Hochberg rule
 :class: pw-figure
 ```

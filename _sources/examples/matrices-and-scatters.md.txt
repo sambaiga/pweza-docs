@@ -11,7 +11,7 @@ forward.
 pw.folds(windows, "fold", "part", "start", "end", size="half")
 ```
 
-```{image} ../_static/guide/study-folds.svg
+```{image} ../_static/guide/folds-backtest.svg
 :alt: Eight folds of an expanding backtest, each a grey training bar followed by a light validation and a blue test segment
 :class: pw-figure
 ```
@@ -39,7 +39,7 @@ pw.heatmap(
 )
 ```
 
-```{image} ../_static/guide/study-matrix.svg
+```{image} ../_static/guide/heatmap-coverage.svg
 :alt: A heatmap of the coverage of four methods on eight test folds with a Mean column, orange below 0.9 and blue above
 :class: pw-figure
 ```
@@ -63,7 +63,7 @@ pw.scatter(
 )
 ```
 
-```{image} ../_static/guide/case-rains-dipole.svg
+```{image} ../_static/guide/dipole-scatter.svg
 :alt: Delay of the onset against the dipole index, falling, with the seasons of a late onset filled in orange
 :class: pw-figure
 ```

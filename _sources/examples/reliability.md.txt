@@ -54,13 +54,13 @@ pw.coverage_width(
 ::::{grid} 1 1 2 2
 :gutter: 2
 :::{grid-item}
-```{image} ../_static/guide/study-reliability.svg
+```{image} ../_static/guide/reliability-curves.svg
 :alt: Two reliability curves against the dotted diagonal, the raw forecast above it and the recalibrated one on it
 :class: pw-figure
 ```
 :::
 :::{grid-item}
-```{image} ../_static/guide/study-tradeoff.svg
+```{image} ../_static/guide/coverage-width-tradeoff.svg
 :alt: Three methods as lines of coverage against width through three nominal levels, each level a dotted horizontal line
 :class: pw-figure
 ```

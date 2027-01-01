@@ -63,7 +63,7 @@ pw.histogram(
 )
 ```
 
-```{image} ../_static/guide/case-group-pvalues.svg
+```{image} ../_static/guide/pvalue-histogram.svg
 :alt: A histogram of household p-values, flat at the expected level except for a tall first bin of small values
 :class: pw-figure
 ```
@@ -86,7 +86,7 @@ pw.strip(
 )
 ```
 
-```{image} ../_static/guide/case-rains-onset.svg
+```{image} ../_static/guide/onset-strip.svg
 :alt: Dots of the onset day of 30 seasons in three zones with a mean bar, later from the coast to the highlands
 :class: pw-figure
 ```

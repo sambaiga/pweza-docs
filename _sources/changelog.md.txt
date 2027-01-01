@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- The figures and helper modules of the documentation examples have neutral names (`bar-rescaled`, `survival-curve`, `onset-strip` instead of `study-*` and `case-*`).
 - The examples are organised by the kind of chart and the function that draws it: lines, bars, densities, matrices and scatters, reliability, block diagrams, diagrams of forecasting ideas, and sizes and presets. The pages named after a study, a case or a defence are merged into them, with every figure kept.
 
 ### Fixed

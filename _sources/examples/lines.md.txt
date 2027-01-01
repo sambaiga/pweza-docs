@@ -164,7 +164,7 @@ pw.line(
 )
 ```
 
-```{image} ../_static/guide/case-battery-survival.svg
+```{image} ../_static/guide/survival-curve.svg
 :alt: A falling survival curve with a pale band, and a dashed warranty curve that falls earlier
 :class: pw-figure
 ```
@@ -188,7 +188,7 @@ pw.value_curves(
 )
 ```
 
-```{image} ../_static/guide/case-battery-value.svg
+```{image} ../_static/guide/value-curves-ratio.svg
 :alt: Relative value against the cost-loss ratio for three replacement rules, each with its best ratio marked
 :class: pw-figure
 ```
@@ -214,7 +214,7 @@ pw.line(
 )
 ```
 
-```{image} ../_static/guide/case-rains-loss.svg
+```{image} ../_static/guide/loss-curve.svg
 :alt: The expected loss of planting by day, with its lowest point at day 318
 :class: pw-figure
 ```
@@ -242,7 +242,7 @@ pw.line(
 )
 ```
 
-```{image} ../_static/guide/case-rains-skill.svg
+```{image} ../_static/guide/skill-lines.svg
 :alt: Brier skill against days ahead for a posterior forecast and a seasonal outlook, both falling, the posterior higher
 :class: pw-figure
 ```
@@ -267,7 +267,7 @@ pw.line(
 )
 ```
 
-```{image} ../_static/guide/case-group-index.svg
+```{image} ../_static/guide/group-index.svg
 :alt: The silhouette index for two to ten groups, highest at four groups and falling after it
 :class: pw-figure
 ```
@@ -292,7 +292,7 @@ pw.line(
 )
 ```
 
-```{image} ../_static/guide/case-group-detection.svg
+```{image} ../_static/guide/detection-curves.svg
 :alt: Detection curves of three detectors rising with the size of the anomaly, the distance to the group earliest
 :class: pw-figure
 ```

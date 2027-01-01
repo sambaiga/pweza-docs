@@ -547,7 +547,7 @@ forward.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">folds</span><span class="p">(</span><span class="n">windows</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"part"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Eight folds of an expanding backtest, each a grey training bar followed by a light validation and a blue test segment" class="pw-figure" src="../_images/study-folds.svg" />
+<img alt="Eight folds of an expanding backtest, each a grey training bar followed by a light validation and a blue test segment" class="pw-figure" src="../_images/folds-backtest.svg" />
 <p>The test windows do not overlap and each lies after its training window, so no test day was seen in training.</p>
 </section>
 <section id="coverage-on-every-fold">
@@ -569,7 +569,7 @@ below.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A heatmap of the coverage of four methods on eight test folds with a Mean column, orange below 0.9 and blue above" class="pw-figure" src="../_images/study-matrix.svg" />
+<img alt="A heatmap of the coverage of four methods on eight test folds with a Mean column, orange below 0.9 and blue above" class="pw-figure" src="../_images/heatmap-coverage.svg" />
 <p>Quantile regression falls short of 0.9 on every fold, so its shortfall is systematic rather than a bad fold.</p>
 </section>
 <section id="a-signal-from-the-ocean">
@@ -587,7 +587,7 @@ are marked.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Delay of the onset against the dipole index, falling, with the seasons of a late onset filled in orange" class="pw-figure" src="../_images/case-rains-dipole.svg" />
+<img alt="Delay of the onset against the dipole index, falling, with the seasons of a late onset filled in orange" class="pw-figure" src="../_images/dipole-scatter.svg" />
 <p>A negative index goes with a late onset, and five of the six late seasons have a negative index, so the index warns of
 a late season before it starts.</p>
 </section>
