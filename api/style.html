@@ -640,6 +640,42 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="pweza.palette.Palette.dark">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dark</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#pweza.palette.Palette.dark" title="Link to this definition">#</a></dt>
+<dd><p>Whether the figure background is dark, so pale tints become dark ones and text is lightened, not darkened.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pweza.palette.Palette.wash">
+<span class="sig-name descname"><span class="pre">wash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colour</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.85</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.palette.Palette.wash" title="Link to this definition">#</a></dt>
+<dd><p>A colour mixed towards the figure background: 0 keeps it, 1 gives the background.</p>
+<p>On white this is a tint; on a dark surface it is the same pale wash of the colour, darkened, so a band or a
+fill recedes behind the marks in either mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>colour</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – A hex colour.</p></li>
+<li><p><strong>amount</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Share of the background, from 0 to 1.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The washed colour.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">amount</span></code> is outside 0..1.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">OCEAN</span><span class="o">.</span><span class="n">wash</span><span class="p">(</span><span class="s2">"#000000"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="go">'#808080'</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="pweza.palette.Palette.sequential">
 <span class="sig-name descname"><span class="pre">sequential</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.palette.Palette.sequential" title="Link to this definition">#</a></dt>
@@ -742,6 +778,19 @@ pairs that cannot be told apart stand out.</p>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pweza.palette.NIGHT">
+<span class="sig-prename descclassname"><span class="pre">pweza.palette.</span></span><span class="sig-name descname"><span class="pre">NIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Palette(ink='#E2E8F0',</span> <span class="pre">subject='#3AA0DC',</span> <span class="pre">highlight='#E56F33',</span> <span class="pre">support='#6FA3C4',</span> <span class="pre">band='#1C405F',</span> <span class="pre">highlight_light='#4F312D',</span> <span class="pre">highlight_dark='#F2955F',</span> <span class="pre">grey='#475569',</span> <span class="pre">grey_dark='#94A3B8',</span> <span class="pre">rule='#334155',</span> <span class="pre">panel='#1E293B',</span> <span class="pre">background='#0F172A',</span> <span class="pre">danger='#C22727')</span></span><a class="headerlink" href="#pweza.palette.NIGHT" title="Link to this definition">#</a></dt>
+<dd><p>the subject and the highlight are re-stepped into the lightness band of a dark
+surface (validated with the data-viz script: adjacent distance 28.9 in normal vision, 23.0 in protanopia, contrast
+above 3:1), ink is pale, and bands and fills are washes towards the surface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The ocean colours on a dark surface</p>
+</dd>
+</dl>
 </dd></dl>
 
 <p id="module-pweza.style">A style: the palette, fonts and sizes of every figure, and the presets that name them.</p>
@@ -862,6 +911,12 @@ height from their rows, so they are sized separately.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="pweza.style.NIGHT_STYLE">
+<span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">NIGHT_STYLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Style(name='night',</span> <span class="pre">palette=Palette(ink='#E2E8F0',</span> <span class="pre">subject='#3AA0DC',</span> <span class="pre">highlight='#E56F33',</span> <span class="pre">support='#6FA3C4',</span> <span class="pre">band='#1C405F',</span> <span class="pre">highlight_light='#4F312D',</span> <span class="pre">highlight_dark='#F2955F',</span> <span class="pre">grey='#475569',</span> <span class="pre">grey_dark='#94A3B8',</span> <span class="pre">rule='#334155',</span> <span class="pre">panel='#1E293B',</span> <span class="pre">background='#0F172A',</span> <span class="pre">danger='#C22727'),</span> <span class="pre">font='Libre</span> <span class="pre">Franklin',</span> <span class="pre">heading_font='Jost',</span> <span class="pre">fallback=('Helvetica</span> <span class="pre">Neue',</span> <span class="pre">'Arial',</span> <span class="pre">'sans-serif'),</span> <span class="pre">base_size=10.0,</span> <span class="pre">label_size=8.0,</span> <span class="pre">note_size=7.0,</span> <span class="pre">title_size=9.5,</span> <span class="pre">line_width=1.0,</span> <span class="pre">subject_width=1.7,</span> <span class="pre">second_width=0.85,</span> <span class="pre">context_width=0.5,</span> <span class="pre">point_size=3.0,</span> <span class="pre">grid=False,</span> <span class="pre">aspects={'line':</span> <span class="pre">2.0,</span> <span class="pre">'bar':</span> <span class="pre">1.6,</span> <span class="pre">'strip':</span> <span class="pre">1.8,</span> <span class="pre">'cloud':</span> <span class="pre">1.5})</span></span><a class="headerlink" href="#pweza.style.NIGHT_STYLE" title="Link to this definition">#</a></dt>
+<dd><p>The ocean figures on a dark surface, for a dark slide or a dark page.</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="pweza.style.JOURNAL_STYLE">
 <span class="sig-prename descclassname"><span class="pre">pweza.style.</span></span><span class="sig-name descname"><span class="pre">JOURNAL_STYLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Style(name='journal',</span> <span class="pre">palette=Palette(ink='#1E293B',</span> <span class="pre">subject='#0369A1',</span> <span class="pre">highlight='#E26029',</span> <span class="pre">support='#81B4D0',</span> <span class="pre">band='#C0DAE8',</span> <span class="pre">highlight_light='#F0B094',</span> <span class="pre">highlight_dark='#983D21',</span> <span class="pre">grey='#CED4DA',</span> <span class="pre">grey_dark='#6B7280',</span> <span class="pre">rule='#E2E8F0',</span> <span class="pre">panel='#F8FAFC',</span> <span class="pre">background='#FFFFFF',</span> <span class="pre">danger='#A31515'),</span> <span class="pre">font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">heading_font='Times</span> <span class="pre">New</span> <span class="pre">Roman',</span> <span class="pre">fallback=('DejaVu</span> <span class="pre">Serif',</span> <span class="pre">'serif'),</span> <span class="pre">base_size=10.0,</span> <span class="pre">label_size=10.0,</span> <span class="pre">note_size=8.0,</span> <span class="pre">title_size=10.0,</span> <span class="pre">line_width=1.0,</span> <span class="pre">subject_width=1.7,</span> <span class="pre">second_width=0.85,</span> <span class="pre">context_width=0.5,</span> <span class="pre">point_size=3.0,</span> <span class="pre">grid=False,</span> <span class="pre">aspects={'line':</span> <span class="pre">1.7,</span> <span class="pre">'bar':</span> <span class="pre">1.6,</span> <span class="pre">'strip':</span> <span class="pre">1.8,</span> <span class="pre">'cloud':</span> <span class="pre">1.5})</span></span><a class="headerlink" href="#pweza.style.JOURNAL_STYLE" title="Link to this definition">#</a></dt>
 <dd><p>serif type at the body size of the page, a smaller legend, and a plot area a little squarer.</p>
@@ -878,7 +933,7 @@ height from their rows, so they are sized separately.</p>
 <dd><p>The preset style of a name.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;journal&quot;</span></code>.</p>
+<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;night&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;journal&quot;</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#pweza.style.Style" title="pweza.style.Style"><code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code></a></span></p>
@@ -1201,6 +1256,8 @@ capital, directly or after a hyphen), are left unchanged.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.deep_subject"><code class="docutils literal notranslate"><span class="pre">Palette.deep_subject</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.colouring"><code class="docutils literal notranslate"><span class="pre">Palette.colouring()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.readable"><code class="docutils literal notranslate"><span class="pre">Palette.readable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.dark"><code class="docutils literal notranslate"><span class="pre">Palette.dark</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.wash"><code class="docutils literal notranslate"><span class="pre">Palette.wash()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.sequential"><code class="docutils literal notranslate"><span class="pre">Palette.sequential()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.diverging"><code class="docutils literal notranslate"><span class="pre">Palette.diverging()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.scale"><code class="docutils literal notranslate"><span class="pre">Palette.scale()</span></code></a></li>
@@ -1208,6 +1265,7 @@ capital, directly or after a hyphen), are left unchanged.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.role_tint"><code class="docutils literal notranslate"><span class="pre">Palette.role_tint()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.NIGHT"><code class="docutils literal notranslate"><span class="pre">NIGHT</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.DEFAULT_ASPECTS"><code class="docutils literal notranslate"><span class="pre">DEFAULT_ASPECTS</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.Style"><code class="docutils literal notranslate"><span class="pre">Style</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.Style.modified"><code class="docutils literal notranslate"><span class="pre">Style.modified()</span></code></a></li>
@@ -1215,6 +1273,7 @@ capital, directly or after a hyphen), are left unchanged.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.Style.scaled"><code class="docutils literal notranslate"><span class="pre">Style.scaled()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.NIGHT_STYLE"><code class="docutils literal notranslate"><span class="pre">NIGHT_STYLE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.JOURNAL_STYLE"><code class="docutils literal notranslate"><span class="pre">JOURNAL_STYLE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.style.preset"><code class="docutils literal notranslate"><span class="pre">preset()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.sizes.TYPE_SCALE"><code class="docutils literal notranslate"><span class="pre">TYPE_SCALE</span></code></a></li>

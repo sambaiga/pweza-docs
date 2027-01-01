@@ -695,6 +695,36 @@ returned unchanged. The background must be lighter than the colour will become.<
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="pweza.colour.lighten_to_contrast">
+<span class="sig-prename descclassname"><span class="pre">pweza.colour.</span></span><span class="sig-name descname"><span class="pre">lighten_to_contrast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colour</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.lighten_to_contrast" title="Link to this definition">#</a></dt>
+<dd><p>Lighten a colour, keeping its hue, until it reaches a contrast ratio on a dark background.</p>
+<p>The counterpart of <code class="docutils literal notranslate"><span class="pre">darken_to_contrast</span></code> for a dark surface. A colour that already passes is returned unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>colour</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – A hex colour.</p></li>
+<li><p><strong>background</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The hex colour it will be drawn on; it must be darker than the colour will become.</p></li>
+<li><p><strong>minimum</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – The contrast ratio to reach, at most 21.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The lightened colour, or <code class="docutils literal notranslate"><span class="pre">colour</span></code> itself when it already passes.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If no lighter colour reaches the minimum.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">contrast_ratio</span><span class="p">(</span><span class="n">lighten_to_contrast</span><span class="p">(</span><span class="s2">"#1D5E82"</span><span class="p">,</span> <span class="s2">"#0F172A"</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">),</span> <span class="s2">"#0F172A"</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">4.5</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="pweza.colour.lightness">
 <span class="sig-prename descclassname"><span class="pre">pweza.colour.</span></span><span class="sig-name descname"><span class="pre">lightness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colour</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.lightness" title="Link to this definition">#</a></dt>
 <dd><p>CIE L* of a colour (0 black, 100 white): the grey a greyscale print would show.</p>
@@ -1202,6 +1232,36 @@ returned unchanged. The background must be lighter than the colour will become.<
 </div>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.colour.contrast.lighten_to_contrast">
+<span class="sig-prename descclassname"><span class="pre">pweza.colour.contrast.</span></span><span class="sig-name descname"><span class="pre">lighten_to_contrast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colour</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.contrast.lighten_to_contrast" title="Link to this definition">#</a></dt>
+<dd><p>Lighten a colour, keeping its hue, until it reaches a contrast ratio on a dark background.</p>
+<p>The counterpart of <code class="docutils literal notranslate"><span class="pre">darken_to_contrast</span></code> for a dark surface. A colour that already passes is returned unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>colour</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – A hex colour.</p></li>
+<li><p><strong>background</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The hex colour it will be drawn on; it must be darker than the colour will become.</p></li>
+<li><p><strong>minimum</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – The contrast ratio to reach, at most 21.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The lightened colour, or <code class="docutils literal notranslate"><span class="pre">colour</span></code> itself when it already passes.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If no lighter colour reaches the minimum.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">contrast_ratio</span><span class="p">(</span><span class="n">lighten_to_contrast</span><span class="p">(</span><span class="s2">"#1D5E82"</span><span class="p">,</span> <span class="s2">"#0F172A"</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">),</span> <span class="s2">"#0F172A"</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">4.5</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <p id="module-pweza.colour.vision">Colour-vision deficiency: how a colour looks to a viewer who lacks one cone, and how far apart two colours stay.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.colour.vision.simulate">
@@ -1538,6 +1598,7 @@ the one a label on the tile must contrast with.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.darken_to_contrast"><code class="docutils literal notranslate"><span class="pre">darken_to_contrast()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.diverging"><code class="docutils literal notranslate"><span class="pre">diverging()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.from_oklab"><code class="docutils literal notranslate"><span class="pre">from_oklab()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.lighten_to_contrast"><code class="docutils literal notranslate"><span class="pre">lighten_to_contrast()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.lightness"><code class="docutils literal notranslate"><span class="pre">lightness()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.luminance"><code class="docutils literal notranslate"><span class="pre">luminance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.ramp"><code class="docutils literal notranslate"><span class="pre">ramp()</span></code></a></li>
@@ -1559,6 +1620,7 @@ the one a label on the tile must contrast with.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.contrast.contrast_ratio"><code class="docutils literal notranslate"><span class="pre">contrast_ratio()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.contrast.lightness"><code class="docutils literal notranslate"><span class="pre">lightness()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.contrast.darken_to_contrast"><code class="docutils literal notranslate"><span class="pre">darken_to_contrast()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.contrast.lighten_to_contrast"><code class="docutils literal notranslate"><span class="pre">lighten_to_contrast()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.vision.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.vision.colour_distance"><code class="docutils literal notranslate"><span class="pre">colour_distance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.vision.smallest_distance"><code class="docutils literal notranslate"><span class="pre">smallest_distance()</span></code></a></li>

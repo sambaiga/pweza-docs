@@ -20,7 +20,7 @@ palette names colours by the **role** they play, so a figure says what it means.
 :class: pw-figure
 ```
 
-Three presets ship: `"ocean"`, the default, with the colours of the figures read from the kinyonga brand file; `"pweza"`, with the colours of this library's logo; and `"journal"`, the ocean colours with serif type sized for a printed journal page.
+Four presets ship: `"ocean"`, the default, with the colours of the figures read from the kinyonga brand file; `"night"`, the same figures on a dark surface; `"pweza"`, with the colours of this library's logo; and `"journal"`, the ocean colours with serif type sized for a printed journal page.
 
 ```python
 pw.preset("ocean").palette.subject  # '#0369A1'
@@ -80,6 +80,12 @@ The same chart in each preset:
 :::{grid-item}
 ```{image} ../_static/guide/preset-ocean.svg
 :alt: A line chart in the ocean preset
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/preset-night.svg
+:alt: A line chart in the night preset on a dark surface
 :class: pw-figure
 ```
 :::

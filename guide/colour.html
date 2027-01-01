@@ -642,8 +642,51 @@ matrix.</p>
 and support a pale secondary fill (contrast 2.2:1 and 1.8:1 on white), so wherever either carries identity the
 chart names it directly or prints its values. The <code class="docutils literal notranslate"><span class="pre">pweza</span></code> brand teal has chroma 0.094, just under the floor, and is
 kept because it is the logo colour. The danger colour is <code class="docutils literal notranslate"><span class="pre">#A31515</span></code>, not the brand red <code class="docutils literal notranslate"><span class="pre">#DC2626</span></code>, because the brand
-red sat 9 units from the highlight orange and collapsed onto it under deuteranopia. Dark surfaces are not covered
-yet: the palettes are defined for a light background.</p>
+red sat 9 units from the highlight orange and collapsed onto it under deuteranopia.</p>
+<section id="the-night-palette">
+<h3>The night palette<a class="headerlink" href="#the-night-palette" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pw.preset(&quot;night&quot;)</span></code> draws on a dark surface (<code class="docutils literal notranslate"><span class="pre">#0F172A</span></code>). It is not the light palette turned upside down: the subject
+and the highlight are re-stepped into the lightness band of a dark surface, ink is pale, and bands and fills are
+washes towards the surface (<code class="docutils literal notranslate"><span class="pre">palette.wash</span></code>), so a band recedes behind the marks in either mode. The checks, run with
+the data-viz validator in dark mode:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head"><p>Limit</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">night</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lightness of subject and highlight (OKLCH L)</p></td>
+<td><p>0.48 to 0.70</p></td>
+<td><p>0.67, 0.67</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chroma of subject and highlight</p></td>
+<td><p>at least 0.10</p></td>
+<td><p>0.13, 0.16</p></td>
+</tr>
+<tr class="row-even"><td><p>Contrast of a mark on the surface</p></td>
+<td><p>at least 3:1</p></td>
+<td><p>6.2, 5.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Distance between subject and highlight</p></td>
+<td><p>at least 15, and 8 under deficiency</p></td>
+<td><p>28.9 and 23.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Danger against each category</p></td>
+<td><p>at least 15, and 8 under deficiency</p></td>
+<td><p>15.5 and 12.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>Text roles on the surface</p></td>
+<td><p>at least 4.5:1</p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Text in a series colour is lightened, not darkened, to reach its contrast (<code class="docutils literal notranslate"><span class="pre">palette.readable</span></code> follows the
+surface), and <code class="docutils literal notranslate"><span class="pre">palette.dark</span></code> tells a chart which way to go.</p>
+</section>
 </section>
 </section>
 
@@ -697,7 +740,10 @@ yet: the palettes are defined for a light background.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rules-the-palette-keeps">The rules the palette keeps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colour-scales">Colour scales</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standards-the-palette-is-held-to">Standards the palette is held to</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standards-the-palette-is-held-to">Standards the palette is held to</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-night-palette">The night palette</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
