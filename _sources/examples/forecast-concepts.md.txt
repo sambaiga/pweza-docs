@@ -5,7 +5,7 @@ agree with its parts, that a forecast may use only what is known at the moment i
 several steps ahead can be produced in two different ways. Each idea below is one diagram drawn with pweza, in the
 same colours by role as the charts. The subject is blue, the known supporting information is light blue and the
 quantity that is forecast is orange. Two further diagrams draw the two settings that the forecasts of these pages
-come from: a low-voltage feeder and a retail supply chain.
+come from, a low-voltage feeder and a retail supply chain, as chains of sites with their demands.
 
 ## A hierarchy that adds up
 
@@ -90,60 +90,71 @@ pw.strategy("recursive", horizons=3, width=5.0)
 
 ## A low-voltage feeder
 
-The load of a low-voltage feeder is the sum of the houses behind one transformer, reduced by their solar panels and
-raised by their charging points. `pw.flow` draws the chain with an icon for each part.
+`pw.chain` draws a chain of sites on a ground line. Power moves forward along the chain, and the demand moves back
+against it: each dot marks a load that is to be forecast, at the substation, at the feeder and at the houses, and each
+is the sum of the load downstream of it. The unit of each load is written under its name.
 
 ```python
-pw.flow(
+from pweza.diagrams import Site
+
+pw.chain(
     [
-        "Supply",
-        "Feeder",
-        "Houses",
-        "Solar panels",
-        "Chargers",
+        Site(
+            "Substation",
+            "lightning-charge",
+            "Load of the substation",
+            "kW",
+        ),
+        Site("Feeder", "plug", "Load of the feeder", "kW"),
+        Site("Houses", "house", "Load of the houses", "kW"),
     ],
-    icons=[
-        "lightning-charge",
-        "plug",
-        "house",
-        "sun-fill",
-        "plug-fill",
-    ],
-    highlight=2,
-    links=["supplies", "serves", "carry", "offset"],
+    goods="power",
+    orders="demand",
     title="A low-voltage feeder",
-    width=6.6,
+    width=5.5,
 )
 ```
 
 ```{image} ../_static/guide/diagram-feeder.svg
-:alt: Five blocks with icons from a transformer through a feeder, houses in orange, solar panels and charging points, joined by labelled arrows
+:alt: Three icons on a ground line, a substation, a feeder and houses, with a forward arrow labelled power below and a backward arrow labelled demand above, joining a dot and a heading for the load at each
 :class: pw-figure
 ```
 
 ## A retail supply chain
 
-The demand of a retail chain is the sales of a shop, which sets the orders that the depot, the factory and the
-supplier receive upstream. The same function draws it, with the shop as the block to notice.
+The same function draws a supply chain. Goods move from the supplier to the shoppers with a lead time between the
+sites, and orders move back. Each order is a demand that a forecast has to anticipate, in its own unit: units of
+material at the factory and units of product beyond it. The demand at each site is what the site upstream of it has
+to plan for.
 
 ```python
-pw.flow(
-    ["Supplier", "Factory", "Depot", "Shop", "Shoppers"],
-    icons=[
-        "truck",
-        "building-gear",
-        "boxes",
-        "shop",
-        "people",
+pw.chain(
+    [
+        Site("Supplier", "box-seam"),
+        Site(
+            "Factory",
+            "building-gear",
+            "Orders of the factory",
+            "units of material",
+        ),
+        Site(
+            "Depot", "boxes", "Orders of the depot", "units of product"
+        ),
+        Site("Shop", "shop", "Orders of the shops", "units of product"),
+        Site(
+            "Shoppers",
+            "people",
+            "Purchases of shoppers",
+            "units of product",
+        ),
     ],
-    highlight=3,
-    links=["ships", "delivers", "restocks", "sells"],
+    lead="lead time",
     title="A retail supply chain",
-    width=6.6,
+    width=6.8,
 )
 ```
 
 ```{image} ../_static/guide/diagram-supply-chain.svg
-:alt: Five blocks with icons from a supplier through a factory, a depot, a shop in orange and shoppers, joined by arrows labelled ships, delivers, restocks and sells
+:alt: Five icons on a ground line from a supplier to shoppers with goods arrows labelled lead time below and order arrows above, each order with a dot, a heading and a unit
 :class: pw-figure
 ```

@@ -13,6 +13,7 @@
 .. autofunction:: pweza.diagrams.concepts.tree
 .. autofunction:: pweza.diagrams.concepts.information
 .. autofunction:: pweza.diagrams.concepts.strategy
+.. autofunction:: pweza.diagrams.concepts.chain
 .. autofunction:: pweza.diagrams.sheet.canvas
 .. autoclass:: pweza.diagrams.sheet.Canvas
    :members:
@@ -41,6 +42,8 @@
 .. automodule:: pweza.diagrams.origins
    :members:
 .. automodule:: pweza.diagrams.strategies
+   :members:
+.. automodule:: pweza.diagrams.chains
    :members:
 .. automodule:: pweza.diagrams.dials
    :members:

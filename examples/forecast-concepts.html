@@ -545,7 +545,7 @@ agree with its parts, that a forecast may use only what is known at the moment i
 several steps ahead can be produced in two different ways. Each idea below is one diagram drawn with pweza, in the
 same colours by role as the charts. The subject is blue, the known supporting information is light blue and the
 quantity that is forecast is orange. Two further diagrams draw the two settings that the forecasts of these pages
-come from: a low-voltage feeder and a retail supply chain.</p>
+come from, a low-voltage feeder and a retail supply chain, as chains of sites with their demands.</p>
 <section id="a-hierarchy-that-adds-up">
 <h2>A hierarchy that adds up<a class="headerlink" href="#a-hierarchy-that-adds-up" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.tree</span></code> draws a hierarchy from the top, with each parent centred over its children. It shows that the load of a
@@ -607,53 +607,64 @@ step, so an error at the first step is carried into every later one, which the a
 </section>
 <section id="a-low-voltage-feeder">
 <h2>A low-voltage feeder<a class="headerlink" href="#a-low-voltage-feeder" title="Link to this heading">#</a></h2>
-<p>The load of a low-voltage feeder is the sum of the houses behind one transformer, reduced by their solar panels and
-raised by their charging points. <code class="docutils literal notranslate"><span class="pre">pw.flow</span></code> draws the chain with an icon for each part.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">flow</span><span class="p">(</span>
+<p><code class="docutils literal notranslate"><span class="pre">pw.chain</span></code> draws a chain of sites on a ground line. Power moves forward along the chain, and the demand moves back
+against it: each dot marks a load that is to be forecast, at the substation, at the feeder and at the houses, and each
+is the sum of the load downstream of it. The unit of each load is written under its name.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Site</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="s2">"Supply"</span><span class="p">,</span>
-        <span class="s2">"Feeder"</span><span class="p">,</span>
-        <span class="s2">"Houses"</span><span class="p">,</span>
-        <span class="s2">"Solar panels"</span><span class="p">,</span>
-        <span class="s2">"Chargers"</span><span class="p">,</span>
+        <span class="n">Site</span><span class="p">(</span>
+            <span class="s2">"Substation"</span><span class="p">,</span>
+            <span class="s2">"lightning-charge"</span><span class="p">,</span>
+            <span class="s2">"Load of the substation"</span><span class="p">,</span>
+            <span class="s2">"kW"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Site</span><span class="p">(</span><span class="s2">"Feeder"</span><span class="p">,</span> <span class="s2">"plug"</span><span class="p">,</span> <span class="s2">"Load of the feeder"</span><span class="p">,</span> <span class="s2">"kW"</span><span class="p">),</span>
+        <span class="n">Site</span><span class="p">(</span><span class="s2">"Houses"</span><span class="p">,</span> <span class="s2">"house"</span><span class="p">,</span> <span class="s2">"Load of the houses"</span><span class="p">,</span> <span class="s2">"kW"</span><span class="p">),</span>
     <span class="p">],</span>
-    <span class="n">icons</span><span class="o">=</span><span class="p">[</span>
-        <span class="s2">"lightning-charge"</span><span class="p">,</span>
-        <span class="s2">"plug"</span><span class="p">,</span>
-        <span class="s2">"house"</span><span class="p">,</span>
-        <span class="s2">"sun-fill"</span><span class="p">,</span>
-        <span class="s2">"plug-fill"</span><span class="p">,</span>
-    <span class="p">],</span>
-    <span class="n">highlight</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-    <span class="n">links</span><span class="o">=</span><span class="p">[</span><span class="s2">"supplies"</span><span class="p">,</span> <span class="s2">"serves"</span><span class="p">,</span> <span class="s2">"carry"</span><span class="p">,</span> <span class="s2">"offset"</span><span class="p">],</span>
+    <span class="n">goods</span><span class="o">=</span><span class="s2">"power"</span><span class="p">,</span>
+    <span class="n">orders</span><span class="o">=</span><span class="s2">"demand"</span><span class="p">,</span>
     <span class="n">title</span><span class="o">=</span><span class="s2">"A low-voltage feeder"</span><span class="p">,</span>
-    <span class="n">width</span><span class="o">=</span><span class="mf">6.6</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">5.5</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Five blocks with icons from a transformer through a feeder, houses in orange, solar panels and charging points, joined by labelled arrows" class="pw-figure" src="../_images/diagram-feeder.svg" />
+<img alt="Three icons on a ground line, a substation, a feeder and houses, with a forward arrow labelled power below and a backward arrow labelled demand above, joining a dot and a heading for the load at each" class="pw-figure" src="../_images/diagram-feeder.svg" />
 </section>
 <section id="a-retail-supply-chain">
 <h2>A retail supply chain<a class="headerlink" href="#a-retail-supply-chain" title="Link to this heading">#</a></h2>
-<p>The demand of a retail chain is the sales of a shop, which sets the orders that the depot, the factory and the
-supplier receive upstream. The same function draws it, with the shop as the block to notice.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">flow</span><span class="p">(</span>
-    <span class="p">[</span><span class="s2">"Supplier"</span><span class="p">,</span> <span class="s2">"Factory"</span><span class="p">,</span> <span class="s2">"Depot"</span><span class="p">,</span> <span class="s2">"Shop"</span><span class="p">,</span> <span class="s2">"Shoppers"</span><span class="p">],</span>
-    <span class="n">icons</span><span class="o">=</span><span class="p">[</span>
-        <span class="s2">"truck"</span><span class="p">,</span>
-        <span class="s2">"building-gear"</span><span class="p">,</span>
-        <span class="s2">"boxes"</span><span class="p">,</span>
-        <span class="s2">"shop"</span><span class="p">,</span>
-        <span class="s2">"people"</span><span class="p">,</span>
+<p>The same function draws a supply chain. Goods move from the supplier to the shoppers with a lead time between the
+sites, and orders move back. Each order is a demand that a forecast has to anticipate, in its own unit: units of
+material at the factory and units of product beyond it. The demand at each site is what the site upstream of it has
+to plan for.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Site</span><span class="p">(</span><span class="s2">"Supplier"</span><span class="p">,</span> <span class="s2">"box-seam"</span><span class="p">),</span>
+        <span class="n">Site</span><span class="p">(</span>
+            <span class="s2">"Factory"</span><span class="p">,</span>
+            <span class="s2">"building-gear"</span><span class="p">,</span>
+            <span class="s2">"Orders of the factory"</span><span class="p">,</span>
+            <span class="s2">"units of material"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Site</span><span class="p">(</span>
+            <span class="s2">"Depot"</span><span class="p">,</span> <span class="s2">"boxes"</span><span class="p">,</span> <span class="s2">"Orders of the depot"</span><span class="p">,</span> <span class="s2">"units of product"</span>
+        <span class="p">),</span>
+        <span class="n">Site</span><span class="p">(</span><span class="s2">"Shop"</span><span class="p">,</span> <span class="s2">"shop"</span><span class="p">,</span> <span class="s2">"Orders of the shops"</span><span class="p">,</span> <span class="s2">"units of product"</span><span class="p">),</span>
+        <span class="n">Site</span><span class="p">(</span>
+            <span class="s2">"Shoppers"</span><span class="p">,</span>
+            <span class="s2">"people"</span><span class="p">,</span>
+            <span class="s2">"Purchases of shoppers"</span><span class="p">,</span>
+            <span class="s2">"units of product"</span><span class="p">,</span>
+        <span class="p">),</span>
     <span class="p">],</span>
-    <span class="n">highlight</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-    <span class="n">links</span><span class="o">=</span><span class="p">[</span><span class="s2">"ships"</span><span class="p">,</span> <span class="s2">"delivers"</span><span class="p">,</span> <span class="s2">"restocks"</span><span class="p">,</span> <span class="s2">"sells"</span><span class="p">],</span>
+    <span class="n">lead</span><span class="o">=</span><span class="s2">"lead time"</span><span class="p">,</span>
     <span class="n">title</span><span class="o">=</span><span class="s2">"A retail supply chain"</span><span class="p">,</span>
-    <span class="n">width</span><span class="o">=</span><span class="mf">6.6</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">6.8</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Five blocks with icons from a supplier through a factory, a depot, a shop in orange and shoppers, joined by arrows labelled ships, delivers, restocks and sells" class="pw-figure" src="../_images/diagram-supply-chain.svg" />
+<img alt="Five icons on a ground line from a supplier to shoppers with goods arrows labelled lead time below and order arrows above, each order with a dot, a heading and a unit" class="pw-figure" src="../_images/diagram-supply-chain.svg" />
 </section>
 </section>
 
