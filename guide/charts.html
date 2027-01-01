@@ -746,6 +746,22 @@ the reader sees there rather than from the position in the value range. The numb
 </pre></div>
 </div>
 </section>
+<section id="calibration-charts">
+<h2>Calibration charts<a class="headerlink" href="#calibration-charts" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.coverage</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.pit_ecdf</span></code> show whether a probabilistic forecast is calibrated, each against the range that
+chance alone allows.</p>
+<img alt="Observed coverage by hour for two models against a band around the nominal level" class="pw-figure" src="../_images/coverage-by-hour.svg" />
+<p><code class="docutils literal notranslate"><span class="pre">pw.coverage(frame,</span> <span class="pre">&quot;hour&quot;,</span> <span class="pre">&quot;coverage&quot;,</span> <span class="pre">&quot;count&quot;,</span> <span class="pre">0.9,</span> <span class="pre">by=&quot;model&quot;)</span></code> draws the observed coverage of an interval
+with nominal level 0.9 for each hour, a dotted line at the nominal level and a band of plus and minus 1.96
+standard deviations, <code class="docutils literal notranslate"><span class="pre">sqrt(0.9</span> <span class="pre">*</span> <span class="pre">0.1</span> <span class="pre">/</span> <span class="pre">n)</span></code>, computed from the number of outcomes behind each hour. A point that rests
+on few outcomes has a wide band, so an hour with few outcomes is not read as miscalibrated on noise.</p>
+<img alt="The ECDF of PIT values minus the uniform distribution for three forecasts, inside a simultaneous band" class="pw-figure" src="../_images/pit-ecdf.svg" />
+<p><code class="docutils literal notranslate"><span class="pre">pw.pit_ecdf(values,</span> <span class="pre">&quot;pit&quot;,</span> <span class="pre">by=&quot;forecast&quot;)</span></code> draws the empirical distribution of the probability integral transform
+minus the uniform one. The band holds a uniform sample of the same size inside it at every point at once with
+probability <code class="docutils literal notranslate"><span class="pre">level</span></code> (0.95), found by simulation with a fixed seed, so a curve that leaves it is not uniform. A curve
+below zero on the left and above it on the right, as for the too wide forecast, means values bunch in the middle, so
+the forecast distribution is too wide; the opposite shape means it is too narrow.</p>
+</section>
 <section id="other-charts">
 <h2>Other charts<a class="headerlink" href="#other-charts" title="Link to this heading">#</a></h2>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
@@ -820,6 +836,7 @@ the reader sees there rather than from the position in the value range. The numb
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sizes-aspect-and-type">Sizes, aspect and type</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-scales-and-numbers">Heatmap scales and numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calibration-charts">Calibration charts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-charts">Other charts</a></li>
 </ul>
   </nav></div>

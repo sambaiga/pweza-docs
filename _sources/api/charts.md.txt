@@ -6,6 +6,8 @@
 .. autofunction:: pweza.charts.heatmap.heatmap
 .. autofunction:: pweza.charts.dumbbell.dumbbell
 .. autofunction:: pweza.charts.strip.strip
+.. autofunction:: pweza.charts.diagnostics.coverage
+.. autofunction:: pweza.charts.diagnostics.pit_ecdf
 ```
 
 ## Shared preparation
@@ -19,4 +21,10 @@
 .. automodule:: pweza.charts.strip
    :members: jittered_positions
    :no-index:
+```
+
+## Calibration computation
+
+```{eval-rst}
+.. automodule:: pweza.calibration
 ```

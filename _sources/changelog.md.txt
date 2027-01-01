@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `pw.coverage` (observed coverage against a binomial band computed from each point's count) and `pw.pit_ecdf` (the ECDF of PIT values minus the uniform one, inside a simultaneous band), with their computation in `pweza.calibration`. In the matplotlib line chart a series without a band no longer draws an empty band.
 - `label_ends=True` on `pw.line`: direct labels at the ends of the lines in readable ink with a halo, moved apart so none overlap, with room on the right; `legend=False` drops the legend row. On lets-plot the halo is a borderless background box, because lets-plot 4.11 fails to export its own halo option to PNG.
 - Colour scales of the palette (`palette.scale`: `sequential`, `diverging`, `worst_best`, `coverage`), `palette.significance` for a significance matrix, `colour.sample`, and `scale=` and `centre=` on `pw.heatmap`. A scale with a centre is symmetric about it.
 - Import layers enforced by import-linter (`make layers`, CI and the pre-push hook), and a contributing guide that states the layers, where new code goes and how tests mirror the package.
