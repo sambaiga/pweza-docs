@@ -196,6 +196,34 @@ pw.heatmap(
 :class: pw-figure
 ```
 
+## Correlation of errors
+
+The errors of forecasts made together are rarely independent, and the correlation between them decides how wide the forecast of their sum must be. `correlations` turns a table of errors into one row for each pair, and `pw.heatmap` with `scale="diverging"` colours the tiles on a scale centred on zero, so a correlation of +0.6 and one of -0.6 are equally strong. Two matrices drawn on the same scale, one for each regime, are compared tile by tile.
+
+```python
+from pweza.summaries import correlations
+
+pw.heatmap(
+    correlations(errors, ["north", "market", "school", "farm"]),
+    "column",
+    "row",
+    "correlation",
+    scale="diverging",
+)
+```
+
+```{image} ../_static/gallery/heatmap-correlation-winter-letsplot.svg
+:alt: A matrix of the correlation between the errors of four feeders in winter, strongly positive off the diagonal and slightly negative for the farm
+:class: pw-figure
+```
+
+```{image} ../_static/gallery/heatmap-correlation-summer-letsplot.svg
+:alt: The same matrix in summer, with the correlations near zero
+:class: pw-figure
+```
+
+The errors are simulated for 300 days with a shared correlation of 0.7 in winter and 0.15 in summer. The winter errors of the feeders rise and fall together, so the error of their sum is much wider than the errors taken one by one suggest.
+
 ## Agreement between two measures
 
 `pw.scatter` draws one hollow marker for each row. With `identity=True` it draws the dotted diagonal on which the two

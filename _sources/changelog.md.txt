@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- The diverging scale of a heatmap has a deeper shade of the subject at its low end and the coverage scale a lighter wash at its high end on a light background, so the sign of a tile survives a greyscale print; a number on a tile of middle lightness is drawn in black or white when neither brand colour reaches a contrast of 4.5.
 - The figures and helper modules of the documentation examples have neutral names (`bar-rescaled`, `survival-curve`, `onset-strip` instead of `study-*` and `case-*`).
 - The examples are organised by the kind of chart and the function that draws it: lines, bars, densities, matrices and scatters, reliability, block diagrams, diagrams of forecasting ideas, and sizes and presets. The pages named after a study, a case or a defence are merged into them, with every figure kept.
 
@@ -23,6 +24,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Added
 
 - `ellipse=` on `pw.scatter` draws the covariance ellipse of each group that holds the chosen share (`pweza.charts.ellipses.covariance_ellipse`), widening the axes to hold it.
+- `pweza.summaries.correlations` reduces a table of errors to the correlation of every pair of columns for `pw.heatmap` with a diverging scale.
 - Snapshot tests of the specification of four charts and the layout of the tree, chain, lanes of inputs, strategies and horizons diagrams, updated with `PWEZA_UPDATE_SNAPSHOTS=1`.
 - `pweza.repel.repel` moves the text labels of a matplotlib figure apart with adjustText, behind the `labels` extra.
 - The `pweza` command: `presets`, `gallery` (one specimen chart for each preset) and `check` (the figure lint for a folder).

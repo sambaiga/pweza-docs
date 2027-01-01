@@ -701,6 +701,24 @@ by <a class="reference internal" href="backtests.html#reducing-scores-to-a-figur
 </div>
 <img alt="A heatmap of the skill over persistence of three models at four forecast horizons" class="pw-figure" src="../_images/heatmap-letsplot.svg" />
 </section>
+<section id="correlation-of-errors">
+<h2>Correlation of errors<a class="headerlink" href="#correlation-of-errors" title="Link to this heading">#</a></h2>
+<p>The errors of forecasts made together are rarely independent, and the correlation between them decides how wide the forecast of their sum must be. <code class="docutils literal notranslate"><span class="pre">correlations</span></code> turns a table of errors into one row for each pair, and <code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code> with <code class="docutils literal notranslate"><span class="pre">scale=&quot;diverging&quot;</span></code> colours the tiles on a scale centred on zero, so a correlation of +0.6 and one of -0.6 are equally strong. Two matrices drawn on the same scale, one for each regime, are compared tile by tile.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.summaries</span><span class="w"> </span><span class="kn">import</span> <span class="n">correlations</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+    <span class="n">correlations</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="p">[</span><span class="s2">"north"</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">,</span> <span class="s2">"school"</span><span class="p">,</span> <span class="s2">"farm"</span><span class="p">]),</span>
+    <span class="s2">"column"</span><span class="p">,</span>
+    <span class="s2">"row"</span><span class="p">,</span>
+    <span class="s2">"correlation"</span><span class="p">,</span>
+    <span class="n">scale</span><span class="o">=</span><span class="s2">"diverging"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A matrix of the correlation between the errors of four feeders in winter, strongly positive off the diagonal and slightly negative for the farm" class="pw-figure" src="../_images/heatmap-correlation-winter-letsplot.svg" />
+<img alt="The same matrix in summer, with the correlations near zero" class="pw-figure" src="../_images/heatmap-correlation-summer-letsplot.svg" />
+<p>The errors are simulated for 300 days with a shared correlation of 0.7 in winter and 0.15 in summer. The winter errors of the feeders rise and fall together, so the error of their sum is much wider than the errors taken one by one suggest.</p>
+</section>
 <section id="agreement-between-two-measures">
 <h2>Agreement between two measures<a class="headerlink" href="#agreement-between-two-measures" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.scatter</span></code> draws one hollow marker for each row. With <code class="docutils literal notranslate"><span class="pre">identity=True</span></code> it draws the dotted diagonal on which the two
@@ -861,6 +879,7 @@ logarithmic unless <code class="docutils literal notranslate"><span class="pre">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effects-with-their-intervals">Effects with their intervals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-methods-differ">Which methods differ</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmaps-and-their-scales">Heatmaps and their scales</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correlation-of-errors">Correlation of errors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-between-two-measures">Agreement between two measures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-against-the-cost-loss-ratio">Value against the cost-loss ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-limit-on-a-scatter">A limit on a scatter</a></li>

@@ -2266,6 +2266,8 @@ above and below read as equally strong; any other scale runs from the smallest t
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">pweza.charts.heatmap.</span></span><span class="sig-name descname"><span class="pre">text_colours</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tiles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ink</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>The colour of the number on each tile: whichever of <code class="docutils literal notranslate"><span class="pre">ink</span></code> and <code class="docutils literal notranslate"><span class="pre">light</span></code> contrasts more with the tile.</p>
+<p>A tile of middle lightness may reach a contrast of 4.5 with neither, so the number is then drawn in black or white,
+whichever contrasts more, rather than in a brand colour that is hard to read.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2284,6 +2286,32 @@ above and below read as equally strong; any other scale runs from the smallest t
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">text_colours</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"#FFFFFF"</span><span class="p">,</span> <span class="s2">"#000000"</span><span class="p">]),</span> <span class="s2">"#111111"</span><span class="p">,</span> <span class="s2">"#FFFFFF"</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">['#111111', '#FFFFFF']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">pweza.charts.heatmap.</span></span><span class="sig-name descname"><span class="pre">readable_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ink</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>The colour of the number on one tile, falling back to black or white when neither brand colour is readable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tile</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The colour of the tile.</p></li>
+<li><p><strong>ink</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Colour for pale tiles.</p></li>
+<li><p><strong>light</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Colour for dark tiles.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">ink</span></code> or <code class="docutils literal notranslate"><span class="pre">light</span></code> when it reaches a contrast of 4.5 with the tile, otherwise black or white.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">readable_on</span><span class="p">(</span><span class="s2">"#808080"</span><span class="p">,</span> <span class="s2">"#222222"</span><span class="p">,</span> <span class="s2">"#FFFFFF"</span><span class="p">)</span>
+<span class="go">'#000000'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2462,7 +2490,7 @@ a fraction of the text width.</p></li>
 </section>
 <section id="module-pweza.summaries">
 <span id="summaries"></span><h2>Summaries<a class="headerlink" href="#module-pweza.summaries" title="Link to this heading">#</a></h2>
-<p>Reductions of a table of results to the frame a chart draws: extremes, rescaling within a group, a fold matrix.</p>
+<p>Reductions of a table of results to the frame a chart draws: extremes, rescaling, a fold matrix, correlations.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.summaries.extremes">
 <span class="sig-prename descclassname"><span class="pre">pweza.summaries.</span></span><span class="sig-name descname"><span class="pre">extremes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.summaries.extremes" title="Link to this definition">#</a></dt>
@@ -2628,6 +2656,41 @@ condition.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"c"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">],</span> <span class="s2">"m"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">],</span> <span class="s2">"s"</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rank_by_condition</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"m"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">)[</span><span class="s2">"rank"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[2, 1]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.summaries.correlations">
+<span class="sig-prename descclassname"><span class="pre">pweza.summaries.</span></span><span class="sig-name descname"><span class="pre">correlations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pearson'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.summaries.correlations" title="Link to this definition">#</a></dt>
+<dd><p>The correlation of every pair of columns, one row for each tile of a matrix.</p>
+<p>The frame is ready for <code class="xref py py-func docutils literal notranslate"><span class="pre">pweza.heatmap()</span></code> with <code class="docutils literal notranslate"><span class="pre">scale=&quot;diverging&quot;</span></code>, which centres the colours on zero, so a
+positive and a negative correlation of the same size are equally strong.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span>) – One row for each observation, such as a day.</p></li>
+<li><p><strong>columns</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span>) – The columns to correlate, in the order of the matrix.</p></li>
+<li><p><strong>method</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">&quot;pearson&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;spearman&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;kendall&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One row for each ordered pair with <code class="docutils literal notranslate"><span class="pre">row</span></code>, <code class="docutils literal notranslate"><span class="pre">column</span></code> and <code class="docutils literal notranslate"><span class="pre">correlation</span></code>, the diagonal equal to one.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><strong>KeyError</strong></a> – If a column is not in the frame.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If fewer than two columns are given or <code class="docutils literal notranslate"><span class="pre">method</span></code> is not one of the three.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">values</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">]})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">correlations</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="s2">"correlation"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[1.0, 1.0, 1.0, 1.0]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2928,6 +2991,7 @@ point together.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.with_mean"><code class="docutils literal notranslate"><span class="pre">with_mean()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.autocorrelation"><code class="docutils literal notranslate"><span class="pre">autocorrelation()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.rank_by_condition"><code class="docutils literal notranslate"><span class="pre">rank_by_condition()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.correlations"><code class="docutils literal notranslate"><span class="pre">correlations()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-pweza.densities">Density computation</a><ul class="nav section-nav flex-column">

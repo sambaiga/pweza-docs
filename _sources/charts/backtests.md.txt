@@ -23,7 +23,7 @@ longer one and every year beyond that. A window that ends before it starts raise
 
 ## Reducing scores to a figure
 
-`pweza.summaries` holds three reductions of a table of results. They are pure functions of a frame, so the result can be
+`pweza.summaries` holds four reductions of a table of results. They are pure functions of a frame, so the result can be
 checked on its own before it is drawn.
 
 | Function | Returns | Feeds |
@@ -31,6 +31,7 @@ checked on its own before it is drawn.
 | `extremes(frame, group, value)` | the best and worst value of each group, the most consistent first | `pw.dumbbell` |
 | `rescale(frame, within, value, lower_is_better=True)` | each value rescaled inside its group, 1 the best and 0 the worst | `pw.bar` |
 | `with_mean(frame, row, column, value, target=None)` | a long matrix with a closing Mean column, rows ordered by distance from a target | `pw.heatmap` |
+| `correlations(frame, columns, method="pearson")` | the correlation of every pair of columns, one row for each tile | `pw.heatmap` with `scale="diverging"` |
 
 Scores of different datasets differ in scale, so `rescale` maps each dataset to 0 to 1 before methods are compared
 across them. A dataset on which every method ties, and a missing score, give `NaN` rather than a made-up value.

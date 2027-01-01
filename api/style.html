@@ -750,10 +750,13 @@ fill recedes behind the marks in either mode.</p>
 <dd><p>The anchor colours of a named colour scale, spread evenly from the lowest value to the highest.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;sequential&quot;</span></code>: a pale tint of the subject to the subject, for a magnitude (an error, a count).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;diverging&quot;</span></code>: subject, background, highlight, for a signed quantity around a centre.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;diverging&quot;</span></code>: subject, background, highlight, for a signed quantity around a centre. On a light
+background the subject end is a deep shade of the subject, so the two ends also differ in lightness and
+the sign survives a greyscale print.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;worst_best&quot;</span></code>: pale highlight, background, pale subject, subject, for a score where one end is better;
 print the values, since the two ends are not told apart by lightness alone.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;coverage&quot;</span></code>: danger, background, subject, for a coverage below, at and above its nominal level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;coverage&quot;</span></code>: danger, background, subject, for a coverage below, at and above its nominal level; on a
+light background the subject end is a lighter wash, so under and over coverage differ in lightness too.</p></li>
 </ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

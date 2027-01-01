@@ -552,7 +552,7 @@ longer one and every year beyond that. A window that ends before it starts raise
 </section>
 <section id="reducing-scores-to-a-figure">
 <h2>Reducing scores to a figure<a class="headerlink" href="#reducing-scores-to-a-figure" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pweza.summaries</span></code> holds three reductions of a table of results. They are pure functions of a frame, so the result can be
+<p><code class="docutils literal notranslate"><span class="pre">pweza.summaries</span></code> holds four reductions of a table of results. They are pure functions of a frame, so the result can be
 checked on its own before it is drawn.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -573,6 +573,10 @@ checked on its own before it is drawn.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with_mean(frame,</span> <span class="pre">row,</span> <span class="pre">column,</span> <span class="pre">value,</span> <span class="pre">target=None)</span></code></p></td>
 <td><p>a long matrix with a closing Mean column, rows ordered by distance from a target</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correlations(frame,</span> <span class="pre">columns,</span> <span class="pre">method=&quot;pearson&quot;)</span></code></p></td>
+<td><p>the correlation of every pair of columns, one row for each tile</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code> with <code class="docutils literal notranslate"><span class="pre">scale=&quot;diverging&quot;</span></code></p></td>
 </tr>
 </tbody>
 </table>
