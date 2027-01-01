@@ -95,7 +95,7 @@ pw.line(frame, "hour", "load", size="half", style=tall)
 
 The `thesis` preset sets type at 10 pt with an 8 pt legend and a 1.7:1 line plot, for a figure placed at its final
 width in a thesis. On matplotlib the plotting area has exactly the requested aspect; lets-plot and plotnine place
-their own margins, so there it holds to within a few per cent.
+their own margins, so there it holds to within about 6 % on lets-plot and 15 % on plotnine (measured from rendered files by the tests).
 
 ## Titles and alt text
 

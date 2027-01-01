@@ -16,7 +16,7 @@ against the shared grammar, and the adapter in `pweza.engines.grammar` absorbs t
 
 - **Figure size.** lets-plot sizes a figure in pixels at 100 pixels per inch, plotnine in inches. Only matplotlib
   places the axes exactly, so only there is the aspect of the plotting area exact; the grammar engines hold it to
-  within a few per cent.
+  within about 6 % on lets-plot and 15 % on plotnine, measured from rendered files.
 - **Text size.** lets-plot sizes text in pixels, so font sizes are multiplied by 100/72. Text and point layers
   also need a scale factor to look the same on both engines.
 - **Bold and alignment.** lets-plot says `face="bold"` and `hjust=0`; plotnine says `weight="bold"` and `ha="left"`.

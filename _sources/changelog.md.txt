@@ -34,6 +34,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Changed
 
 - `tests/unit/test_mirror.py` fails when a new module has no test module at its mirrored path; the modules that predate the rule are listed and the list may only shrink.
+- The plot-area aspect is now tested on every engine by measuring rendered files: matplotlib within 2 %, lets-plot within 6 %, plotnine within 15 % (it reached 13 % with a legend and a title). The guides state these figures instead of "a few per cent".
 
 - The gallery shows direct end labels and a diverging heatmap on every engine.
 
