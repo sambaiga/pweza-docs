@@ -36,6 +36,7 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/acf-letsplot.svg
       .. image:: _static/gallery/rank-lines-letsplot.svg
       .. image:: _static/gallery/scatter-limit-letsplot.svg
+      .. image:: _static/gallery/contour-letsplot.svg
 
    .. tab-item:: plotnine
 
@@ -62,6 +63,7 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/acf-plotnine.svg
       .. image:: _static/gallery/rank-lines-plotnine.svg
       .. image:: _static/gallery/scatter-limit-plotnine.svg
+      .. image:: _static/gallery/contour-plotnine.svg
 
    .. tab-item:: matplotlib
 
@@ -88,6 +90,7 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/acf-matplotlib.svg
       .. image:: _static/gallery/rank-lines-matplotlib.svg
       .. image:: _static/gallery/scatter-limit-matplotlib.svg
+      .. image:: _static/gallery/contour-matplotlib.svg
 
 Diagrams
 --------

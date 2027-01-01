@@ -8,6 +8,7 @@
 .. autofunction:: pweza.charts.strip.strip
 .. autofunction:: pweza.charts.histogram.histogram
 .. autofunction:: pweza.charts.scatter.scatter
+.. autofunction:: pweza.charts.contour.contour
 .. autofunction:: pweza.charts.value.value_curves
 .. autofunction:: pweza.charts.changebars.change_bars
 .. autofunction:: pweza.charts.fan.fan

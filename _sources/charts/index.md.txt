@@ -13,6 +13,7 @@ style.
 | Is a difference real or only noise? | `pw.forest`, `pw.significance` | [Comparisons](comparisons.md) |
 | How does a score vary over two categories? | `pw.heatmap` | [Comparisons](comparisons.md) |
 | How does a series depend on its own past? | `pw.acf` | [Time series](time-series.md) |
+| Where is the best setting of two? | `pw.contour` | [Comparisons](comparisons.md) |
 | Does the order of the models change with the window or the backtest? | `pw.rank_lines` | [Comparisons](comparisons.md) |
 | How are the errors of each group distributed? | `pw.density`, `pw.ridgeline`, `pw.strip`, `pw.histogram` | [Distributions](distributions.md) |
 | Do two measures agree, and which points disagree? | `pw.scatter` | [Comparisons](comparisons.md) |

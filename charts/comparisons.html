@@ -759,6 +759,23 @@ logarithmic unless <code class="docutils literal notranslate"><span class="pre">
 <img alt="Active against reactive power of a simulated transformer, with a dashed circle of radius 130 and the points beyond it in orange" class="pw-figure" src="../_images/scatter-limit-letsplot.svg" />
 <p>The half-hours are simulated, and about 5 % of them lie beyond the limit.</p>
 </section>
+<section id="a-surface-over-two-settings">
+<h2>A surface over two settings<a class="headerlink" href="#a-surface-over-two-settings" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.contour</span></code> draws a score over a complete grid of two settings as bands of one hue, the palest for the lowest values, and <code class="docutils literal notranslate"><span class="pre">mark=&quot;min&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">mark=&quot;max&quot;</span></code> rings the best point in the highlight colour. It answers where the valley is and how flat it is: a wide pale region means the score is forgiving, a narrow one means the settings must be tuned. The frame holds one row for each grid point, and a frame with a missing or a repeated grid point is refused.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span>
+    <span class="n">surface</span><span class="p">,</span>
+    <span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="s2">"reference"</span><span class="p">,</span>
+    <span class="s2">"score"</span><span class="p">,</span>
+    <span class="n">levels</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">mark</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+    <span class="n">mark_label</span><span class="o">=</span><span class="s2">"Lowest score"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Bands of a simulated score over two dispersions, palest at the lowest score, which is marked with a ring near one on both axes" class="pw-figure" src="../_images/contour-letsplot.svg" />
+<p>The surface is simulated, and its lowest point lies where the two dispersions are about 1 and 1.1. lets-plot and matplotlib fill the bands; plotnine has no contour layer, so it draws the bands as tiles of the grid.</p>
+</section>
 <section id="rank-lines">
 <h2>Rank lines<a class="headerlink" href="#rank-lines" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.rank_lines</span></code> draws the rank of each item in each condition as a line, so that a change of order can be followed from one condition to the next. Lines that cross are items that change places. The subject is the heavy line in the subject colour, the other items are grey, and each item is named at the right end of its line. <code class="docutils literal notranslate"><span class="pre">pweza.summaries.rank_by_condition</span></code> turns scores into ranks, 1 for the best.</p>
@@ -830,6 +847,7 @@ logarithmic unless <code class="docutils literal notranslate"><span class="pre">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-between-two-measures">Agreement between two measures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-against-the-cost-loss-ratio">Value against the cost-loss ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-limit-on-a-scatter">A limit on a scatter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-surface-over-two-settings">A surface over two settings</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rank-lines">Rank lines</a></li>
 </ul>
   </nav></div>

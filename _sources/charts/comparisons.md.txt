@@ -272,6 +272,29 @@ pw.scatter(
 
 The half-hours are simulated, and about 5 % of them lie beyond the limit.
 
+## A surface over two settings
+
+`pw.contour` draws a score over a complete grid of two settings as bands of one hue, the palest for the lowest values, and `mark="min"` or `mark="max"` rings the best point in the highlight colour. It answers where the valley is and how flat it is: a wide pale region means the score is forgiving, a narrow one means the settings must be tuned. The frame holds one row for each grid point, and a frame with a missing or a repeated grid point is refused.
+
+```python
+pw.contour(
+    surface,
+    "forecast",
+    "reference",
+    "score",
+    levels=6,
+    mark="min",
+    mark_label="Lowest score",
+)
+```
+
+```{image} ../_static/gallery/contour-letsplot.svg
+:alt: Bands of a simulated score over two dispersions, palest at the lowest score, which is marked with a ring near one on both axes
+:class: pw-figure
+```
+
+The surface is simulated, and its lowest point lies where the two dispersions are about 1 and 1.1. lets-plot and matplotlib fill the bands; plotnine has no contour layer, so it draws the bands as tiles of the grid.
+
 ## Rank lines
 
 `pw.rank_lines` draws the rank of each item in each condition as a line, so that a change of order can be followed from one condition to the next. Lines that cross are items that change places. The subject is the heavy line in the subject colour, the other items are grey, and each item is named at the right end of its line. `pweza.summaries.rank_by_condition` turns scores into ranks, 1 for the best.
