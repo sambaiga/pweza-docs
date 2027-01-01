@@ -229,6 +229,20 @@ pw.heatmap(change, "horizon", "model", "change", scale="diverging")
 pw.heatmap(coverage, "hour", "model", "coverage", scale="coverage", centre=0.9)
 ```
 
+## Change against a reference
+
+`pw.change_bars(frame, "model", "change", subject="Proposed", reference="persistence")` compares many models with
+one reference on one measure. Each row is a horizontal bar from zero, which is the reference, for its change as a
+fraction (`-0.25` is a quarter lower); rows run best first, the subject is blue and a little thicker, a bar on the
+worse side of zero is orange, and the rest are grey. The value is printed at the bar end with a true minus sign, so
+the axis needs no reading, and the honest finding, a model that is no better than the reference, stands out in
+orange. Pass `lower_is_better=False` for a score where a rise is the good side.
+
+```{image} ../_static/guide/change-bars.svg
+:alt: Horizontal bars of the change in error against a reference for six models, the proposed one in blue
+:class: pw-figure
+```
+
 ## Calibration charts
 
 `pw.coverage` and `pw.pit_ecdf` show whether a probabilistic forecast is calibrated, each against the range that

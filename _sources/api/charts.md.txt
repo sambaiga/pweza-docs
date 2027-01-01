@@ -6,6 +6,7 @@
 .. autofunction:: pweza.charts.heatmap.heatmap
 .. autofunction:: pweza.charts.dumbbell.dumbbell
 .. autofunction:: pweza.charts.strip.strip
+.. autofunction:: pweza.charts.changebars.change_bars
 .. autofunction:: pweza.charts.diagnostics.coverage
 .. autofunction:: pweza.charts.diagnostics.pit_ecdf
 ```

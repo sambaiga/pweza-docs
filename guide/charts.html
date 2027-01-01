@@ -746,6 +746,16 @@ the reader sees there rather than from the position in the value range. The numb
 </pre></div>
 </div>
 </section>
+<section id="change-against-a-reference">
+<h2>Change against a reference<a class="headerlink" href="#change-against-a-reference" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.change_bars(frame,</span> <span class="pre">&quot;model&quot;,</span> <span class="pre">&quot;change&quot;,</span> <span class="pre">subject=&quot;Proposed&quot;,</span> <span class="pre">reference=&quot;persistence&quot;)</span></code> compares many models with
+one reference on one measure. Each row is a horizontal bar from zero, which is the reference, for its change as a
+fraction (<code class="docutils literal notranslate"><span class="pre">-0.25</span></code> is a quarter lower); rows run best first, the subject is blue and a little thicker, a bar on the
+worse side of zero is orange, and the rest are grey. The value is printed at the bar end with a true minus sign, so
+the axis needs no reading, and the honest finding, a model that is no better than the reference, stands out in
+orange. Pass <code class="docutils literal notranslate"><span class="pre">lower_is_better=False</span></code> for a score where a rise is the good side.</p>
+<img alt="Horizontal bars of the change in error against a reference for six models, the proposed one in blue" class="pw-figure" src="../_images/change-bars.svg" />
+</section>
 <section id="calibration-charts">
 <h2>Calibration charts<a class="headerlink" href="#calibration-charts" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.coverage</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.pit_ecdf</span></code> show whether a probabilistic forecast is calibrated, each against the range that
@@ -836,6 +846,7 @@ the forecast distribution is too wide; the opposite shape means it is too narrow
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sizes-aspect-and-type">Sizes, aspect and type</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-scales-and-numbers">Heatmap scales and numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#change-against-a-reference">Change against a reference</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calibration-charts">Calibration charts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-charts">Other charts</a></li>
 </ul>
