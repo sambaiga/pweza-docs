@@ -27,6 +27,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 
+- The danger colour now comes from the brand file again, which holds `#A31515` since the kinyonga change; pweza no longer overrides it.
+
 - The danger colour is `#A31515` instead of `#DC2626`: the red sat 9 units from the highlight orange in OKLab and 6 under deuteranopia, so a violated limit could be read as the highlight. It is now 19 and 17 apart.
 - lets-plot figures now use the bundled typefaces: an SVG carries the glyphs it draws as `@font-face` rules and a PNG or PDF is drawn with a fontconfig file that lists the bundled folder. Before, a machine without the fonts installed drew the title and axis titles in a generic sans-serif while matplotlib and plotnine used Jost and Libre Franklin. matplotlib also no longer draws tick marks, as in the other two engines.
 
