@@ -22,6 +22,20 @@ A chart asked to use an engine that is not installed raises `EngineNotInstalledE
 the exact `pip install` command.
 ```
 
+## The command line
+
+Installing the package adds a `pweza` command with three subcommands.
+
+```bash
+pweza presets                   # the style presets
+pweza gallery figures           # one specimen chart for each preset
+pweza gallery figures --style night --backend matplotlib
+pweza check figures             # SVG files without alternative text
+```
+
+`gallery` draws a simulated load in every preset so that the presets can be compared side by side, and `check` is the
+figure lint for a folder: it exits with status 1 when a file has no alternative text, so it can gate a build.
+
 ## From source
 
 ```bash

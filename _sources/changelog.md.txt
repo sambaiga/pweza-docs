@@ -18,6 +18,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Added
 
 - `pweza.repel.repel` moves the text labels of a matplotlib figure apart with adjustText, behind the `labels` extra.
+- The `pweza` command: `presets`, `gallery` (one specimen chart for each preset) and `check` (the figure lint for a folder).
 - `pw.horizons` draws forecast horizons along a line of time, each with an icon, a name and the decision it serves.
 - A size gate, `scripts/check_size.py`: no module over 1000 lines and no function over 150, run by `make check`, the pre-push hook and CI; `make check` now also runs the docstring gate.
 - `pw.information` now draws one lane for each kind of input, with the look-back window, the horizon and the origin; an input is seen, forecast, unseen or absent on each side of the origin.

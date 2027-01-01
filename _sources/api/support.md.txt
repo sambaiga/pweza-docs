@@ -8,4 +8,6 @@
 .. automodule:: pweza.repel
    :members:
 .. automodule:: pweza.provenance
+.. automodule:: pweza.cli
+   :members:
 ```

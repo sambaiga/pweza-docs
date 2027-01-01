@@ -574,6 +574,18 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pwez
 <p>A chart asked to use an engine that is not installed raises <code class="docutils literal notranslate"><span class="pre">EngineNotInstalledError</span></code>, whose message gives
 the exact <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> command.</p>
 </div>
+<section id="the-command-line">
+<h2>The command line<a class="headerlink" href="#the-command-line" title="Link to this heading">#</a></h2>
+<p>Installing the package adds a <code class="docutils literal notranslate"><span class="pre">pweza</span></code> command with three subcommands.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pweza<span class="w"> </span>presets<span class="w">                   </span><span class="c1"># the style presets</span>
+pweza<span class="w"> </span>gallery<span class="w"> </span>figures<span class="w">           </span><span class="c1"># one specimen chart for each preset</span>
+pweza<span class="w"> </span>gallery<span class="w"> </span>figures<span class="w"> </span>--style<span class="w"> </span>night<span class="w"> </span>--backend<span class="w"> </span>matplotlib
+pweza<span class="w"> </span>check<span class="w"> </span>figures<span class="w">             </span><span class="c1"># SVG files without alternative text</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">gallery</span></code> draws a simulated load in every preset so that the presets can be compared side by side, and <code class="docutils literal notranslate"><span class="pre">check</span></code> is the
+figure lint for a folder: it exits with status 1 when a file has no alternative text, so it can gate a build.</p>
+</section>
 <section id="from-source">
 <h2>From source<a class="headerlink" href="#from-source" title="Link to this heading">#</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/sambaiga/pweza
@@ -632,6 +644,7 @@ make<span class="w"> </span>check
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-command-line">The command line</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-source">From source</a></li>
 </ul>
   </nav></div>
