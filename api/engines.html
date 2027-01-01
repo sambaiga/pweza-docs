@@ -624,8 +624,9 @@ plotnine at the same numeric size; these factors make the two agree.</p>
 <dt class="sig sig-object py" id="pweza.engines.grammar.Grammar.end_label">
 <span class="sig-name descname"><span class="pre">end_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colour</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">align</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'left'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.engines.grammar.Grammar.end_label" title="Link to this definition">#</a></dt>
 <dd><p>A text layer for direct labels, left-aligned and kept legible over lines by a halo of the background.</p>
-<p>lets-plot draws its halo option in SVG but fails to export it to PNG, so there the halo is a borderless,
-nearly opaque label box in the background colour; plotnine outlines the text with a matplotlib path effect.</p>
+<p>lets-plot draws its halo option in SVG but fails to export it to PNG, so by default the halo is a borderless,
+nearly opaque label box in the background colour; <code class="docutils literal notranslate"><span class="pre">pweza.use(halo=&quot;native&quot;)</span></code> draws the outline instead, for
+SVG files and notebooks. plotnine outlines the text with a matplotlib path effect.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

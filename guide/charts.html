@@ -701,6 +701,10 @@ screen readers announce; the caption stays in the page.</p>
 <h2>Provenance<a class="headerlink" href="#provenance" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;load.svg&quot;,</span> <span class="pre">provenance={&quot;data&quot;:</span> <span class="pre">&quot;feeder.csv&quot;,</span> <span class="pre">&quot;commit&quot;:</span> <span class="pre">&quot;abc123&quot;})</span></code> writes the entries into the file, with the version of pweza and the engine, as a <code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code> element of an SVG file or a text chunk of a PNG file. <code class="docutils literal notranslate"><span class="pre">pweza.provenance.read(&quot;load.svg&quot;)</span></code> gives them back. No time is written, so the same figure saved twice gives the same file.</p>
 </section>
+<section id="the-halo-of-a-direct-label">
+<h2>The halo of a direct label<a class="headerlink" href="#the-halo-of-a-direct-label" title="Link to this heading">#</a></h2>
+<p>A label written at the end of a line is kept legible over the lines by a halo. By default lets-plot draws it as a nearly opaque box in the background colour, which exports to every file type. <code class="docutils literal notranslate"><span class="pre">pw.use(halo=&quot;native&quot;)</span></code> draws an outline round the letters instead, which is cleaner on a curve but which lets-plot draws only in SVG files and in a notebook; saving such a figure as PNG raises an error that says so. <code class="docutils literal notranslate"><span class="pre">pw.using(halo=&quot;native&quot;)</span></code> sets it for one block, and <code class="docutils literal notranslate"><span class="pre">pw.reset()</span></code> returns to the box. plotnine and matplotlib always outline the text.</p>
+</section>
 <section id="figure-lint">
 <h2>Figure lint<a class="headerlink" href="#figure-lint" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.save</span></code> checks a figure against the rules of the standard before it writes the file and raises a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> that
@@ -773,6 +777,7 @@ on the background. Every preset passes. Pass <code class="docutils literal notra
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-limits-and-texture">Shared limits and texture</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preview-in-greyscale-and-in-colour-vision-deficiency">Preview in greyscale and in colour-vision deficiency</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provenance">Provenance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-halo-of-a-direct-label">The halo of a direct label</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure-lint">Figure lint</a></li>
 </ul>
   </nav></div>

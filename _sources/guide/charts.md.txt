@@ -139,6 +139,10 @@ Colour alone does not separate grouped bars in greyscale or in print. `pw.bar(..
 
 `pw.save(figure, "load.svg", provenance={"data": "feeder.csv", "commit": "abc123"})` writes the entries into the file, with the version of pweza and the engine, as a `<metadata>` element of an SVG file or a text chunk of a PNG file. `pweza.provenance.read("load.svg")` gives them back. No time is written, so the same figure saved twice gives the same file.
 
+## The halo of a direct label
+
+A label written at the end of a line is kept legible over the lines by a halo. By default lets-plot draws it as a nearly opaque box in the background colour, which exports to every file type. `pw.use(halo="native")` draws an outline round the letters instead, which is cleaner on a curve but which lets-plot draws only in SVG files and in a notebook; saving such a figure as PNG raises an error that says so. `pw.using(halo="native")` sets it for one block, and `pw.reset()` returns to the box. plotnine and matplotlib always outline the text.
+
 ## Figure lint
 
 `pw.save` checks a figure against the rules of the standard before it writes the file and raises a `UserWarning` that
