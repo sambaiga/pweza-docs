@@ -13,7 +13,7 @@ pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", as
 
 | Chart | Draws | Extra options |
 |---|---|---|
-| `pw.line` | a series, one line per `by`, with a band | `by`, `subject`, `dashed`, `points`, `reference`, `lower`, `upper`, `from_zero`, `unit_interval` |
+| `pw.line` | a series, one line per `by`, with a band | `by`, `subject`, `dashed`, `points`, `reference`, `lower`, `upper`, `from_zero`, `unit_interval`, `label_ends`, `legend` |
 | `pw.bar` | one bar per category, grouped by `by` | `by`, `colours` |
 | `pw.heatmap` | a value for each pair of categories | `decimals`, `scale`, `centre` |
 | `pw.dumbbell` | two values per row joined by a line | `left`, `right` |
@@ -43,6 +43,11 @@ pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", as
   `pweza.axes.nice_limits`.
 - **A plot area of 2:1** at every size.
 - **One legend row below the axis** whose keys show the colour, dash and weight of each series.
+- **Direct labels** (`label_ends=True`, with `by`): each line is named at its last point, in ink that reads on the
+  white background (a light or orange colour is darkened to 4.5:1) with a halo of the background, so a label stays
+  legible where it meets a line. Labels that would touch are moved apart about their mean, the axis widens on the
+  right to hold the longest name, and the vertical limits widen if a label had to move outside them. The book
+  keeps the legend row as well; pass `legend=False` when the labels name the lines and the row would repeat them.
 
 ```python
 pw.line(

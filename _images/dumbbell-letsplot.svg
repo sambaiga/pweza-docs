@@ -10,7 +10,7 @@
 text {
    text-rendering: optimizeLegibility;
 }
-#puKxCHC .plot-title {
+#pwAFHlC .plot-title {
 fill:#1e293b;
 font-weight: bold;
 font-style: normal;
@@ -18,7 +18,7 @@ font-family: Jost;
 font-size: 13.194444444444445px;
 
 }
-#puKxCHC .plot-subtitle {
+#pwAFHlC .plot-subtitle {
 fill:#474747;
 font-weight: normal;
 font-style: normal;
@@ -26,7 +26,7 @@ font-family: sans-serif;
 font-size: 15.0px;
 
 }
-#puKxCHC .plot-caption {
+#pwAFHlC .plot-caption {
 fill:#474747;
 font-weight: normal;
 font-style: normal;
@@ -34,7 +34,7 @@ font-family: sans-serif;
 font-size: 13.0px;
 
 }
-#puKxCHC .plot-tag {
+#pwAFHlC .plot-tag {
 fill:#474747;
 font-weight: normal;
 font-style: normal;
@@ -42,13 +42,13 @@ font-family: sans-serif;
 font-size: 16.0px;
 
 }
-#puKxCHC .hyperlink-element {
+#pwAFHlC .hyperlink-element {
 fill:#118ed8;
 font-weight: normal;
 font-style: normal;
 
 }
-#puKxCHC .legend-title {
+#pwAFHlC .legend-title {
 fill:#474747;
 font-weight: normal;
 font-style: normal;
@@ -56,7 +56,7 @@ font-family: sans-serif;
 font-size: 15.0px;
 
 }
-#puKxCHC .legend-item {
+#pwAFHlC .legend-item {
 fill:#1e293b;
 font-weight: normal;
 font-style: normal;
@@ -64,7 +64,7 @@ font-family: Libre Franklin;
 font-size: 9.722222222222221px;
 
 }
-#puKxCHC .axis-title-x {
+#pwAFHlC .axis-title-x {
 fill:#1e293b;
 font-weight: normal;
 font-style: normal;
@@ -72,7 +72,7 @@ font-family: Libre Franklin;
 font-size: 11.11111111111111px;
 
 }
-#puKxCHC .axis-text-x {
+#pwAFHlC .axis-text-x {
 fill:#6b7280;
 font-weight: normal;
 font-style: normal;
@@ -80,7 +80,7 @@ font-family: Libre Franklin;
 font-size: 11.11111111111111px;
 
 }
-#dgZ42gE .axis-tooltip-text-x {
+#dsy7Xl6 .axis-tooltip-text-x {
 fill:#ffffff;
 font-weight: normal;
 font-style: normal;
@@ -88,7 +88,7 @@ font-family: sans-serif;
 font-size: 13.0px;
 
 }
-#puKxCHC .axis-title-y {
+#pwAFHlC .axis-title-y {
 fill:#1e293b;
 font-weight: normal;
 font-style: normal;
@@ -96,7 +96,7 @@ font-family: Libre Franklin;
 font-size: 11.11111111111111px;
 
 }
-#puKxCHC .axis-text-y {
+#pwAFHlC .axis-text-y {
 fill:#6b7280;
 font-weight: normal;
 font-style: normal;
@@ -104,7 +104,7 @@ font-family: Libre Franklin;
 font-size: 11.11111111111111px;
 
 }
-#dgZ42gE .axis-tooltip-text-y {
+#dsy7Xl6 .axis-tooltip-text-y {
 fill:#ffffff;
 font-weight: normal;
 font-style: normal;
@@ -112,7 +112,7 @@ font-family: sans-serif;
 font-size: 13.0px;
 
 }
-#puKxCHC .facet-strip-text-x {
+#pwAFHlC .facet-strip-text-x {
 fill:#474747;
 font-weight: normal;
 font-style: normal;
@@ -120,7 +120,7 @@ font-family: sans-serif;
 font-size: 13.0px;
 
 }
-#puKxCHC .facet-strip-text-y {
+#pwAFHlC .facet-strip-text-y {
 fill:#474747;
 font-weight: normal;
 font-style: normal;
@@ -128,7 +128,7 @@ font-family: sans-serif;
 font-size: 13.0px;
 
 }
-#dgZ42gE .tooltip-text {
+#dsy7Xl6 .tooltip-text {
 fill:#474747;
 font-weight: normal;
 font-style: normal;
@@ -136,7 +136,7 @@ font-family: sans-serif;
 font-size: 13.0px;
 
 }
-#dgZ42gE .tooltip-title {
+#dsy7Xl6 .tooltip-title {
 fill:#474747;
 font-weight: bold;
 font-style: normal;
@@ -144,7 +144,7 @@ font-family: sans-serif;
 font-size: 13.0px;
 
 }
-#dgZ42gE .tooltip-label {
+#dsy7Xl6 .tooltip-label {
 fill:#474747;
 font-weight: bold;
 font-style: normal;
@@ -154,7 +154,7 @@ font-size: 13.0px;
 }
 
   </style>
-  <g id="puKxCHC">
+  <g id="pwAFHlC">
     <path fill-rule="evenodd" fill="rgb(255,255,255)" fill-opacity="1.0" d="M0.0 0.0 L0.0 182.0 L630.0 182.0 L630.0 0.0 Z">
     </path>
     <g transform="translate(6.0 19.0 ) ">
@@ -168,7 +168,7 @@ font-size: 13.0px;
           </g>
         </g>
       </g>
-      <g clip-path="url(#cLhlQ2X)" clip-bounds-jfx="[rect (51.10282668203781, 0.0), (566.8971733179621, 100.0)]">
+      <g clip-path="url(#cH6xM3Y)" clip-bounds-jfx="[rect (51.10282668203781, 0.0), (566.8971733179621, 100.0)]">
         <g transform="translate(51.10282668203781 0.0 ) ">
           <g>
             <g buffered-rendering="static">
@@ -198,13 +198,13 @@ font-size: 13.0px;
           </g>
         </g>
         <defs>
-          <clipPath id="cJIDe7n">
+          <clipPath id="ceSZKph">
             <rect x="51.10282668203781" y="0.0" width="566.8971733179621" height="100.0">
             </rect>
           </clipPath>
         </defs>
         <defs>
-          <clipPath id="cLhlQ2X">
+          <clipPath id="cH6xM3Y">
             <rect x="51.10282668203781" y="0.0" width="566.8971733179621" height="100.0">
             </rect>
           </clipPath>
@@ -372,6 +372,6 @@ font-size: 13.0px;
     <path fill="rgb(0,0,0)" fill-opacity="0.0" stroke="rgb(255,255,255)" stroke-opacity="1.0" stroke-width="0.0" d="M0.0 0.0 L0.0 182.0 L630.0 182.0 L630.0 0.0 Z" pointer-events="none">
     </path>
   </g>
-  <g id="dgZ42gE">
+  <g id="dsy7Xl6">
   </g>
 </svg>

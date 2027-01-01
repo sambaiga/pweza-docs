@@ -43,7 +43,10 @@ orange, and a label beside a blue line stays blue.
 ## Type and line weights
 
 The `book` preset sets body text and labels in Libre Franklin and titles in Jost; the `pweza` preset uses Inter and
-Poppins. All four ship with pweza (SIL Open Font License), so a figure looks the same on a machine without them.
+Poppins. All four ship with pweza in their regular and semibold weights (SIL Open Font License; Inter 4.1 from its
+official release), so a figure looks the same on a machine without them and bold labels use a real semibold face.
+The four categories of each preset keep a 12-point step in greyscale lightness and a colour-vision distance above 10
+(a test pins it), so a chart survives a black-and-white print.
 Type follows the book at the printed size: axis titles and ticks at `label_size` (8 pt), legends and notes at
 `note_size` (7 pt), titles at `title_size` (9.5 pt). `base_size` sets the text of diagrams and tables. The `thesis`
 preset sets 10 pt, an 8 pt legend, serif type and a 1.7:1 line plot. A figure for a slide or a phone gets larger type

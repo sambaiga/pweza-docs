@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/css/pweza.css?v=b9a96f07" />
+    <link rel="stylesheet" type="text/css" href="_static/css/pweza.css?v=12df2496" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -488,6 +488,7 @@
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">label_ends=True</span></code> on <code class="docutils literal notranslate"><span class="pre">pw.line</span></code>: direct labels at the ends of the lines in readable ink with a halo, moved apart so none overlap, with room on the right; <code class="docutils literal notranslate"><span class="pre">legend=False</span></code> drops the legend row. On lets-plot the halo is a borderless background box, because lets-plot 4.11 fails to export its own halo option to PNG.</p></li>
 <li><p>Colour scales of the palette (<code class="docutils literal notranslate"><span class="pre">palette.scale</span></code>: <code class="docutils literal notranslate"><span class="pre">sequential</span></code>, <code class="docutils literal notranslate"><span class="pre">diverging</span></code>, <code class="docutils literal notranslate"><span class="pre">worst_best</span></code>, <code class="docutils literal notranslate"><span class="pre">coverage</span></code>), <code class="docutils literal notranslate"><span class="pre">palette.significance</span></code> for a significance matrix, <code class="docutils literal notranslate"><span class="pre">colour.sample</span></code>, and <code class="docutils literal notranslate"><span class="pre">scale=</span></code> and <code class="docutils literal notranslate"><span class="pre">centre=</span></code> on <code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code>. A scale with a centre is symmetric about it.</p></li>
 <li><p>Import layers enforced by import-linter (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">layers</span></code>, CI and the pre-push hook), and a contributing guide that states the layers, where new code goes and how tests mirror the package.</p></li>
 <li><p>Colour maths in pure numpy: OKLab conversion, WCAG contrast, colour-vision simulation, tints, blends and ramps.</p></li>
@@ -509,6 +510,7 @@
 <section id="fixed">
 <h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">pweza</span></code> preset passes the greyscale rule: its support colour moved from <code class="docutils literal notranslate"><span class="pre">#2BA4A4</span></code> to <code class="docutils literal notranslate"><span class="pre">#78D0D0</span></code> because it had the same lightness as the highlight (61) and the two could not be told apart in black and white. Inter ships its SemiBold weight, so semibold labels in that preset are no longer synthesised from the regular face.</p></li>
 <li><p>A missing column in <code class="docutils literal notranslate"><span class="pre">heatmap</span></code> or <code class="docutils literal notranslate"><span class="pre">dumbbell</span></code> raised <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> and now raises <code class="docutils literal notranslate"><span class="pre">MissingColumnError</span></code>; a style that sets only some <code class="docutils literal notranslate"><span class="pre">aspects</span></code> keeps the family default for the others (<code class="docutils literal notranslate"><span class="pre">Style.aspect_of</span></code>).</p></li>
 </ul>
 </section>
