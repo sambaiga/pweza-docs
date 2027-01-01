@@ -120,6 +120,18 @@ pw.line(
 )
 ```
 
+## Shared limits and texture
+
+Figures that are read side by side need one vertical scale. `pw.shared_limits` gives the limits and ticks that hold the values of every figure, and `line` and `fan` take them as `limits=`.
+
+```python
+limits = pw.shared_limits(quiet["load"], busy["load"])
+pw.line(quiet, "hour", "load", limits=limits)
+pw.line(busy, "hour", "load", limits=limits)
+```
+
+Colour alone does not separate grouped bars in greyscale or in print. `pw.bar(..., by="model", texture=True)` gives each group its own hatch as well, on the matplotlib engine; the other engines refuse it with an error that says so.
+
 ## Figure lint
 
 `pw.save` checks a figure against the rules of the standard before it writes the file and raises a `UserWarning` that
