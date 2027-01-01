@@ -28,6 +28,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Fixed
 
 - The danger colour is `#A31515` instead of `#DC2626`: the red sat 9 units from the highlight orange in OKLab and 6 under deuteranopia, so a violated limit could be read as the highlight. It is now 19 and 17 apart.
+- lets-plot figures now use the bundled typefaces: an SVG carries the glyphs it draws as `@font-face` rules and a PNG or PDF is drawn with a fontconfig file that lists the bundled folder. Before, a machine without the fonts installed drew the title and axis titles in a generic sans-serif while matplotlib and plotnine used Jost and Libre Franklin. matplotlib also no longer draws tick marks, as in the other two engines.
 
 - The `pweza` preset passes the greyscale rule: its support colour moved from `#2BA4A4` to `#78D0D0` because it had the same lightness as the highlight (61) and the two could not be told apart in black and white. Inter ships its SemiBold weight, so semibold labels in that preset are no longer synthesised from the regular face.
 - On lets-plot and plotnine the legend key of every series showed a circle, because the marker layer is mapped to the same column. A line series now shows a line only; a marker series shows the marker (alone on plotnine, with a short line stub on lets-plot).

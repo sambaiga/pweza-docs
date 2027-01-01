@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="470.44pt" height="242.721706pt" viewBox="0 0 470.44 242.721706" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="467.44pt" height="239.721706pt" viewBox="0 0 467.44 239.721706" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2027-01-01T01:51:04.527643</dc:date>
+    <dc:date>2027-01-01T01:57:07.981474</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,41 +21,32 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 242.721706 
-L 470.44 242.721706 
-L 470.44 -0 
-L 0 -0 
+   <path d="M 0 239.721706 
+L 467.44 239.721706 
+L 467.44 0 
+L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 51.24 205.129706 
-L 463.24 205.129706 
-L 463.24 23.365 
-L 51.24 23.365 
+    <path d="M 48.24 205.129706 
+L 460.24 205.129706 
+L 460.24 23.365 
+L 48.24 23.365 
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#pec279d4759)">
+   <g clip-path="url(#p0eab50bd8c)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAABHkAAAH5CAYAAAAV5OKnAAANyUlEQVR4nO3aMUoDUBRFQSMSSKOt+9+BVdZgGbGwEzGKQTAqYsq4CCEfzp9Zwa1ecXiL9f32eAZwQjeb59ETgAndPr6PngBM5u5lP3oCMJnz0QMAAAAA+D+RBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAkQeAAAAgACRBwAAACBA5AEAAAAIEHkAAAAAAi6uVsvRG4DJXF+uRk8AJuT2AKe2+z6MngBMxicPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAEiDwAAAAAASIPAAAAQIDIAwAAABAg8gAAAAAELF4/f4+jRwBzeXj7Gj0BmNDTx8/oCcBkNtv96AnAZHzyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAgMgDAAAAECDyAAAAAASIPAAAAAABIg8AAABAwB+xWx4w1usYhAAAAABJRU5ErkJggg==" id="imaged74a442427" transform="scale(1 -1) translate(0 -181.8)" x="51.12" y="-23.481706" width="412.2" height="181.8"/>
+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AnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABAnMADAAAAECfwAAAAAMQJPAAAAABxAg8AAABA3B/DMx4w//KipgAAAABJRU5ErkJggg==" id="image1a2bec00c0" transform="scale(1 -1) translate(0 -181.8)" x="48.24" y="-23.361706" width="411.84" height="181.8"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="m840f8cde66" d="M 0 0 
-L 0 3.5 
-" style="stroke: #6b7280; stroke-width: 0.5"/>
-      </defs>
-      <g>
-       <use xlink:href="#m840f8cde66" x="102.74" y="205.129706" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.5"/>
-      </g>
-     </g>
+     <g id="line2d_1"/>
      <g id="text_1">
       <!-- 1 h -->
-      <g style="fill: #6b7280" transform="translate(97.6875 219.857706) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(94.6875 216.857706) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2dc" d="M 2637 486 
 Q 2707 486 2707 422 
@@ -126,14 +117,10 @@ z
      </g>
     </g>
     <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#m840f8cde66" x="205.74" y="205.129706" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.5"/>
-      </g>
-     </g>
+     <g id="line2d_2"/>
      <g id="text_2">
       <!-- 6 h -->
-      <g style="fill: #6b7280" transform="translate(199.90375 219.857706) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(196.90375 216.857706) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2e1" d="M 2362 4806 
 Q 2605 4806 2797 4755 
@@ -195,14 +182,10 @@ z
      </g>
     </g>
     <g id="xtick_3">
-     <g id="line2d_3">
-      <g>
-       <use xlink:href="#m840f8cde66" x="308.74" y="205.129706" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.5"/>
-      </g>
-     </g>
+     <g id="line2d_3"/>
      <g id="text_3">
       <!-- 12 h -->
-      <g style="fill: #6b7280" transform="translate(301.29125 219.857706) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(298.29125 216.857706) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2dd" d="M 1850 1990 
 Q 2118 2246 2304 2448 
@@ -255,14 +238,10 @@ z
      </g>
     </g>
     <g id="xtick_4">
-     <g id="line2d_4">
-      <g>
-       <use xlink:href="#m840f8cde66" x="411.74" y="205.129706" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.5"/>
-      </g>
-     </g>
+     <g id="line2d_4"/>
      <g id="text_4">
       <!-- 24 h -->
-      <g style="fill: #6b7280" transform="translate(403.555 219.857706) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(400.555 216.857706) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2df" d="M 2470 4678 
 Q 2502 4717 2534 4733 
@@ -311,47 +290,47 @@ z
     </g>
     <g id="xtick_5">
      <g id="line2d_5">
-      <path d="M 51.24 205.129706 
-L 51.24 23.365 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 48.24 205.129706 
+L 48.24 23.365 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_6"/>
     </g>
     <g id="xtick_6">
      <g id="line2d_7">
-      <path d="M 154.24 205.129706 
-L 154.24 23.365 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 151.24 205.129706 
+L 151.24 23.365 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_8"/>
     </g>
     <g id="xtick_7">
      <g id="line2d_9">
-      <path d="M 257.24 205.129706 
-L 257.24 23.365 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 254.24 205.129706 
+L 254.24 23.365 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
     </g>
     <g id="xtick_8">
      <g id="line2d_11">
-      <path d="M 360.24 205.129706 
-L 360.24 23.365 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 357.24 205.129706 
+L 357.24 23.365 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_12"/>
     </g>
     <g id="xtick_9">
      <g id="line2d_13">
-      <path d="M 463.24 205.129706 
-L 463.24 23.365 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 460.24 205.129706 
+L 460.24 23.365 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
     </g>
     <g id="text_5">
      <!-- Forecast horizon -->
-     <g style="fill: #1e293b" transform="translate(226.37 233.553706) scale(0.08 -0.08)">
+     <g style="fill: #1e293b" transform="translate(223.37 230.553706) scale(0.08 -0.08)">
       <defs>
        <path id="LibreFranklin-Regular-46" d="M 621 4659 
 Q 621 4749 698 4749 
@@ -752,16 +731,7 @@ z
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_15">
-      <defs>
-       <path id="m0258a33e0a" d="M 0 0 
-L -3.5 0 
-" style="stroke: #6b7280; stroke-width: 0.5"/>
-      </defs>
-      <g>
-       <use xlink:href="#m0258a33e0a" x="51.24" y="53.659118" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.5"/>
-      </g>
-     </g>
+     <g id="line2d_15"/>
      <g id="text_6">
       <!-- Linear -->
       <g style="fill: #6b7280" transform="translate(20.74375 57.523118) scale(0.08 -0.08)">
@@ -795,11 +765,7 @@ z
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_16">
-      <g>
-       <use xlink:href="#m0258a33e0a" x="51.24" y="114.247353" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.5"/>
-      </g>
-     </g>
+     <g id="line2d_16"/>
      <g id="text_7">
       <!-- Neural -->
       <g style="fill: #6b7280" transform="translate(19.59125 118.111353) scale(0.08 -0.08)">
@@ -884,11 +850,7 @@ z
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#m0258a33e0a" x="51.24" y="174.835588" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.5"/>
-      </g>
-     </g>
+     <g id="line2d_17"/>
      <g id="text_8">
       <!-- Ensemble -->
       <g style="fill: #6b7280" transform="translate(7.2 178.699588) scale(0.08 -0.08)">
@@ -1028,40 +990,40 @@ z
     </g>
     <g id="ytick_4">
      <g id="line2d_18">
-      <path d="M 51.24 23.365 
-L 463.24 23.365 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 48.24 23.365 
+L 460.24 23.365 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_19"/>
     </g>
     <g id="ytick_5">
      <g id="line2d_20">
-      <path d="M 51.24 83.953235 
-L 463.24 83.953235 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 48.24 83.953235 
+L 460.24 83.953235 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_21"/>
     </g>
     <g id="ytick_6">
      <g id="line2d_22">
-      <path d="M 51.24 144.541471 
-L 463.24 144.541471 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 48.24 144.541471 
+L 460.24 144.541471 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_23"/>
     </g>
     <g id="ytick_7">
      <g id="line2d_24">
-      <path d="M 51.24 205.129706 
-L 463.24 205.129706 
-" clip-path="url(#pec279d4759)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+      <path d="M 48.24 205.129706 
+L 460.24 205.129706 
+" clip-path="url(#p0eab50bd8c)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_25"/>
     </g>
    </g>
    <g id="text_9">
     <!-- 0.05 -->
-    <g style="fill: #1e293b" transform="translate(93.78375 56.539118) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(90.78375 56.539118) scale(0.08 -0.08)">
      <defs>
       <path id="LibreFranklin-Regular-2db" d="M 2208 4813 
 Q 2586 4813 2909 4656 
@@ -1163,7 +1125,7 @@ z
    </g>
    <g id="text_10">
     <!-- 0.10 -->
-    <g style="fill: #1e293b" transform="translate(197.54 56.539118) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(194.54 56.539118) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2dc" transform="translate(89.703125 0)"/>
@@ -1172,7 +1134,7 @@ z
    </g>
    <g id="text_11">
     <!-- 0.14 -->
-    <g style="fill: #1e293b" transform="translate(300.695625 56.539118) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(297.695625 56.539118) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2dc" transform="translate(89.703125 0)"/>
@@ -1181,7 +1143,7 @@ z
    </g>
    <g id="text_12">
     <!-- 0.20 -->
-    <g style="fill: #1e293b" transform="translate(403.00375 56.539118) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(400.00375 56.539118) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2dd" transform="translate(89.703125 0)"/>
@@ -1190,7 +1152,7 @@ z
    </g>
    <g id="text_13">
     <!-- 0.09 -->
-    <g style="fill: #1e293b" transform="translate(93.768125 117.127353) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(90.768125 117.127353) scale(0.08 -0.08)">
      <defs>
       <path id="LibreFranklin-Regular-2e4" d="M 1869 -58 
 Q 1626 -58 1424 -6 
@@ -1253,7 +1215,7 @@ z
    </g>
    <g id="text_14">
     <!-- 0.18 -->
-    <g style="fill: #1e293b" transform="translate(197.62 117.127353) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(194.62 117.127353) scale(0.08 -0.08)">
      <defs>
       <path id="LibreFranklin-Regular-2e3" d="M 2131 4813 
 Q 2598 4813 2950 4649 
@@ -1321,7 +1283,7 @@ z
    </g>
    <g id="text_15">
     <!-- 0.25 -->
-    <g style="fill: #1e293b" transform="translate(300.139375 117.127353) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(297.139375 117.127353) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2dd" transform="translate(89.703125 0)"/>
@@ -1330,7 +1292,7 @@ z
    </g>
    <g id="text_16">
     <!-- 0.31 -->
-    <g style="fill: #ffffff" transform="translate(403.728125 117.127353) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(400.728125 117.127353) scale(0.08 -0.08)">
      <defs>
       <path id="LibreFranklin-Regular-2de" d="M 493 4083 
 Q 448 4128 493 4179 
@@ -1394,7 +1356,7 @@ z
    </g>
    <g id="text_17">
     <!-- 0.11 -->
-    <g style="fill: #1e293b" transform="translate(95.431875 177.715588) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(92.431875 177.715588) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2dc" transform="translate(89.703125 0)"/>
@@ -1403,7 +1365,7 @@ z
    </g>
    <g id="text_18">
     <!-- 0.21 -->
-    <g style="fill: #1e293b" transform="translate(197.895625 177.715588) scale(0.08 -0.08)">
+    <g style="fill: #1e293b" transform="translate(194.895625 177.715588) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2dd" transform="translate(89.703125 0)"/>
@@ -1412,7 +1374,7 @@ z
    </g>
    <g id="text_19">
     <!-- 0.28 -->
-    <g style="fill: #ffffff" transform="translate(300.08375 177.715588) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(297.08375 177.715588) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2dd" transform="translate(89.703125 0)"/>
@@ -1421,7 +1383,7 @@ z
    </g>
    <g id="text_20">
     <!-- 0.34 -->
-    <g style="fill: #ffffff" transform="translate(402.991875 177.715588) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(399.991875 177.715588) scale(0.08 -0.08)">
      <use xlink:href="#LibreFranklin-Regular-2db"/>
      <use xlink:href="#LibreFranklin-Regular-316" transform="translate(68.796875 0)"/>
      <use xlink:href="#LibreFranklin-Regular-2de" transform="translate(89.703125 0)"/>
@@ -1430,7 +1392,7 @@ z
    </g>
    <g id="text_21">
     <!-- Skill over persistence grows with the horizon -->
-    <g style="fill: #1e293b" transform="translate(51.24 17.365) scale(0.095 -0.095)">
+    <g style="fill: #1e293b" transform="translate(48.24 17.365) scale(0.095 -0.095)">
      <defs>
       <path id="Jost-SemiBold-50" d="M 877 1504 
 L 224 1043 
@@ -1886,8 +1848,8 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pec279d4759">
-   <rect x="51.24" y="23.365" width="412" height="181.764706"/>
+  <clipPath id="p0eab50bd8c">
+   <rect x="48.24" y="23.365" width="412" height="181.764706"/>
   </clipPath>
  </defs>
 </svg>
