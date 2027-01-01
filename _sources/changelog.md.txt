@@ -28,6 +28,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Fixed
 
 - The `pweza` preset passes the greyscale rule: its support colour moved from `#2BA4A4` to `#78D0D0` because it had the same lightness as the highlight (61) and the two could not be told apart in black and white. Inter ships its SemiBold weight, so semibold labels in that preset are no longer synthesised from the regular face.
+- On lets-plot and plotnine the legend key of every series showed a circle, because the marker layer is mapped to the same column. A line series now shows a line only; a marker series shows the marker (alone on plotnine, with a short line stub on lets-plot).
 - A missing column in `heatmap` or `dumbbell` raised `KeyError` and now raises `MissingColumnError`; a style that sets only some `aspects` keeps the family default for the others (`Style.aspect_of`).
 
 ### Changed

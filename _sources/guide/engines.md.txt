@@ -45,3 +45,9 @@ saved as PNG needs the `export` extra.
 `filterwarnings=error` is a good default for tests, but lets-plot 4 emits a `SyntaxWarning` when its own source
 is first compiled. Ignore that one message instead of loosening the setting.
 ```
+
+## Legend keys of a series drawn as markers
+
+A chart with `points=[...]` has lines and markers in one legend. plotnine shows a line alone for a line series and a
+hollow marker alone for a marker series, as matplotlib does. lets-plot keeps a blank line type out of its legend, so
+there the marker series keeps a short line stub beside its hollow marker; the line series are clean.
