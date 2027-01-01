@@ -17,6 +17,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Snapshot tests of the specification of four charts and the layout of the tree, chain, lanes of inputs, strategies and horizons diagrams, updated with `PWEZA_UPDATE_SNAPSHOTS=1`.
 - `pweza.repel.repel` moves the text labels of a matplotlib figure apart with adjustText, behind the `labels` extra.
 - The `pweza` command: `presets`, `gallery` (one specimen chart for each preset) and `check` (the figure lint for a folder).
 - `pw.horizons` draws forecast horizons along a line of time, each with an icon, a name and the decision it serves.

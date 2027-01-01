@@ -605,6 +605,10 @@ fails on the old code.</p></li>
 <code class="docutils literal notranslate"><span class="pre">tests/unit/test_mirror.py</span></code> fails when a new module has no <code class="docutils literal notranslate"><span class="pre">test_&lt;name&gt;.py</span></code> at its mirrored path. Modules that
 predate the rule are listed in <code class="docutils literal notranslate"><span class="pre">WITHOUT_MIRROR</span></code>; the list may only shrink, so a test that is moved to its mirror
 path must also be removed from it.</p></li>
+<li><p>A module has at most 1000 lines and a function at most 150 (<code class="docutils literal notranslate"><span class="pre">scripts/check_size.py</span></code>).</p></li>
+<li><p>Snapshots (<code class="docutils literal notranslate"><span class="pre">tests/snapshots/</span></code>) hold the specification of a chart and the layout of a diagram. When a change to one
+is intended, run <code class="docutils literal notranslate"><span class="pre">PWEZA_UPDATE_SNAPSHOTS=1</span> <span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/unit/test_snapshots.py</span></code> and review the JSON
+difference in the pull request.</p></li>
 <li><p>A chart enters pweza when two projects need it and it names no domain object.</p></li>
 <li><p>No domain words in the library: feeders and forecasts belong to the gallery’s data, not to a chart.</p></li>
 </ul>

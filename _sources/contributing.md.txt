@@ -49,6 +49,10 @@ Where new code goes:
   `tests/unit/test_mirror.py` fails when a new module has no `test_<name>.py` at its mirrored path. Modules that
   predate the rule are listed in `WITHOUT_MIRROR`; the list may only shrink, so a test that is moved to its mirror
   path must also be removed from it.
+- A module has at most 1000 lines and a function at most 150 (`scripts/check_size.py`).
+- Snapshots (`tests/snapshots/`) hold the specification of a chart and the layout of a diagram. When a change to one
+  is intended, run `PWEZA_UPDATE_SNAPSHOTS=1 uv run pytest tests/unit/test_snapshots.py` and review the JSON
+  difference in the pull request.
 - A chart enters pweza when two projects need it and it names no domain object.
 - No domain words in the library: feeders and forecasts belong to the gallery's data, not to a chart.
 
