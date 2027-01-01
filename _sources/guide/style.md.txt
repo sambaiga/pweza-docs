@@ -15,7 +15,12 @@ palette names colours by the **role** they play, so a figure says what it means.
 | `grey`, `grey_dark` | context and muted text | unused categories, source notes |
 | `danger` | a violated limit | nothing else |
 
-Two presets ship: `"standard"` (the colours of the standard figures, read from the kinyonga brand file) and `"pweza"` (the
+```{image} ../_static/guide/palette-roles.svg
+:alt: The role colours of the standard preset as labelled swatches
+:class: pw-figure
+```
+
+Two presets ship, and the `thesis` preset is the standard colours with the type of a printed thesis: `"standard"` (the colours of the standard figures, read from the kinyonga brand file) and `"pweza"` (the
 colours of this library's logo).
 
 ```python
@@ -56,6 +61,11 @@ dashed) for a second series, and `context_width` (0.5 pt) for references and axe
 
 ## Ramps
 
+```{image} ../_static/guide/palette-ramps.svg
+:alt: A sequential and a diverging ramp built in OKLab
+:class: pw-figure
+```
+
 ```python
 palette.sequential(7)  # pale to the subject colour, for ordered values
 palette.diverging(7)  # subject, background, highlight, for values around a centre
@@ -63,6 +73,30 @@ palette.role_tint("subject", 0.85)  # a fill under a mark
 ```
 
 ## Setting and changing the style
+
+The same chart in each preset:
+
+::::{grid} 1 1 2 2
+:gutter: 2
+:::{grid-item}
+```{image} ../_static/guide/preset-standard.svg
+:alt: A line chart in the standard preset
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/preset-pweza.svg
+:alt: A line chart in the pweza preset
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/preset-thesis.svg
+:alt: A line chart in the thesis preset
+:class: pw-figure
+```
+:::
+::::
 
 ```python
 pw.use("pweza")  # a preset

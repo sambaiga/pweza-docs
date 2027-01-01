@@ -11,6 +11,16 @@ pw.table(frame, title="Skill by horizon", stub="horizon")
 pw.metrics(runs, lower_is_better=["mae", "crps"], higher_is_better=["skill"], stub="model")
 ```
 
+```{eval-rst}
+.. raw:: html
+   :file: ../_static/guide/table.html
+
+.. raw:: html
+   :file: ../_static/guide/metrics.html
+```
+
+The first table is `pw.table` with a footnote; the second is `pw.metrics`, which marks the best value of each column.
+
 | Function | Shows |
 |---|---|
 | `pw.table` | any frame, with floats to three decimals, thousands separators on integers, capitalised labels |

@@ -1,0 +1,376 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" display="block" class="plt-container" width="309.0" height="173.0">
+  <style type="text/css">
+  .plt-container {
+   font-family: sans-serif;
+   user-select: none;
+   -webkit-user-select: none;
+   -moz-user-select: none;
+   -ms-user-select: none;
+}
+text {
+   text-rendering: optimizeLegibility;
+}
+#pRpKyAS .plot-title {
+fill:#1e293b;
+font-weight: bold;
+font-style: normal;
+font-family: Jost;
+font-size: 13.194444444444445px;
+
+}
+#pRpKyAS .plot-subtitle {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 15.0px;
+
+}
+#pRpKyAS .plot-caption {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pRpKyAS .plot-tag {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 16.0px;
+
+}
+#pRpKyAS .hyperlink-element {
+fill:#118ed8;
+font-weight: normal;
+font-style: normal;
+
+}
+#pRpKyAS .legend-title {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 15.0px;
+
+}
+#pRpKyAS .legend-item {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 9.722222222222221px;
+
+}
+#pRpKyAS .axis-title-x {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#pRpKyAS .axis-text-x {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#dZxSvjs .axis-tooltip-text-x {
+fill:#ffffff;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pRpKyAS .axis-title-y {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#pRpKyAS .axis-text-y {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#dZxSvjs .axis-tooltip-text-y {
+fill:#ffffff;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pRpKyAS .facet-strip-text-x {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pRpKyAS .facet-strip-text-y {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dZxSvjs .tooltip-text {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dZxSvjs .tooltip-title {
+fill:#474747;
+font-weight: bold;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dZxSvjs .tooltip-label {
+fill:#474747;
+font-weight: bold;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+
+  </style>
+  <g id="pRpKyAS">
+    <path fill-rule="evenodd" fill="rgb(255,255,255)" fill-opacity="1.0" d="M0.0 0.0 L0.0 173.0 L309.0 173.0 L309.0 0.0 Z">
+    </path>
+    <g transform="translate(6.0 19.0 ) ">
+      <g>
+        <g transform="translate(58.00654984435313 0.0 ) ">
+          <g>
+          </g>
+        </g>
+        <g transform="translate(58.00654984435313 0.0 ) ">
+          <g>
+          </g>
+        </g>
+      </g>
+      <g clip-path="url(#cweKJn8)" clip-bounds-jfx="[rect (58.00654984435313, 0.0), (238.99345015564688, 124.0)]">
+        <g transform="translate(58.00654984435313 0.0 ) ">
+          <g>
+            <g buffered-rendering="static">
+              <g>
+                <g >
+                  <rect fill="#e6f0f6" stroke="#ffffff" stroke-width="2.2" x="10.863338643438489" y="7.294117647058826" height="36.470588235294116" width="54.31669321719246" />
+                  <rect fill="#c6d7e7" stroke="#ffffff" stroke-width="2.2" x="65.18003186063095" y="7.294117647058826" height="36.470588235294116" width="54.316693217192466" />
+                  <rect fill="#adc4db" stroke="#ffffff" stroke-width="2.2" x="119.49672507782341" y="7.294117647058826" height="36.470588235294116" width="54.316693217192466" />
+                  <rect fill="#86a7ca" stroke="#ffffff" stroke-width="2.2" x="173.81341829501588" y="7.294117647058826" height="36.470588235294116" width="54.316693217192494" />
+                  <rect fill="#cddcea" stroke="#ffffff" stroke-width="2.2" x="10.863338643438489" y="43.76470588235294" height="36.470588235294116" width="54.31669321719246" />
+                  <rect fill="#93b1d0" stroke="#ffffff" stroke-width="2.2" x="65.18003186063095" y="43.76470588235294" height="36.470588235294116" width="54.316693217192466" />
+                  <rect fill="#6490bb" stroke="#ffffff" stroke-width="2.2" x="119.49672507782341" y="43.76470588235294" height="36.470588235294116" width="54.316693217192466" />
+                  <rect fill="#3476aa" stroke="#ffffff" stroke-width="2.2" x="173.81341829501588" y="43.76470588235294" height="36.470588235294116" width="54.316693217192494" />
+                  <rect fill="#c0d2e4" stroke="#ffffff" stroke-width="2.2" x="10.863338643438489" y="80.23529411764706" height="36.470588235294116" width="54.31669321719246" />
+                  <rect fill="#80a3c7" stroke="#ffffff" stroke-width="2.2" x="65.18003186063095" y="80.23529411764706" height="36.470588235294116" width="54.316693217192466" />
+                  <rect fill="#4e83b2" stroke="#ffffff" stroke-width="2.2" x="119.49672507782341" y="80.23529411764706" height="36.470588235294116" width="54.316693217192466" />
+                  <rect fill="#0369a1" stroke="#ffffff" stroke-width="2.2" x="173.81341829501588" y="80.23529411764706" height="36.470588235294116" width="54.316693217192494" />
+                </g>
+              </g>
+            </g>
+            <g buffered-rendering="static">
+              <g transform="rotate(0.0 38.02168525203472 25.529411764705884 ) ">
+                <g transform="translate(38.02168525203472 29.729411764705883 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.05</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 92.3383784692272 25.529411764705884 ) ">
+                <g transform="translate(92.3383784692272 29.729411764705883 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.10</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 146.65507168641966 25.529411764705884 ) ">
+                <g transform="translate(146.65507168641966 29.729411764705883 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.14</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 200.97176490361213 25.529411764705884 ) ">
+                <g transform="translate(200.97176490361213 29.729411764705883 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.20</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 38.02168525203472 62.0 ) ">
+                <g transform="translate(38.02168525203472 66.2 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.09</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 92.3383784692272 62.0 ) ">
+                <g transform="translate(92.3383784692272 66.2 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.18</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 146.65507168641966 62.0 ) ">
+                <g transform="translate(146.65507168641966 66.2 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.25</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 38.02168525203472 98.47058823529412 ) ">
+                <g transform="translate(38.02168525203472 102.67058823529412 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.11</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 92.3383784692272 98.47058823529412 ) ">
+                <g transform="translate(92.3383784692272 102.67058823529412 ) ">
+                  <text style="fill:#1e293b;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(30,41,59)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.21</tspan>
+                  </text>
+                </g>
+              </g>
+            </g>
+            <g buffered-rendering="static">
+              <g transform="rotate(0.0 200.97176490361213 62.0 ) ">
+                <g transform="translate(200.97176490361213 66.2 ) ">
+                  <text style="fill:#ffffff;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(255,255,255)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.31</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 146.65507168641966 98.47058823529412 ) ">
+                <g transform="translate(146.65507168641966 102.67058823529412 ) ">
+                  <text style="fill:#ffffff;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(255,255,255)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.28</tspan>
+                  </text>
+                </g>
+              </g>
+              <g transform="rotate(0.0 200.97176490361213 98.47058823529412 ) ">
+                <g transform="translate(200.97176490361213 102.67058823529412 ) ">
+                  <text style="fill:#ffffff;font-size:12.0px;font-family:sans-serif;" y="0.0" fill="rgb(255,255,255)" fill-opacity="1.0" text-anchor="middle">
+                    <tspan>0.34</tspan>
+                  </text>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <defs>
+          <clipPath id="cokl9AS">
+            <rect x="58.00654984435313" y="0.0" width="238.99345015564688" height="124.0">
+            </rect>
+          </clipPath>
+        </defs>
+        <defs>
+          <clipPath id="cQuKpMg">
+            <rect x="58.00654984435313" y="0.0" width="238.99345015564688" height="124.0">
+            </rect>
+          </clipPath>
+        </defs>
+        <defs>
+          <clipPath id="cweKJn8">
+            <rect x="58.00654984435313" y="0.0" width="238.99345015564688" height="124.0">
+            </rect>
+          </clipPath>
+        </defs>
+      </g>
+      <g>
+        <g transform="translate(58.00654984435313 124.0 ) ">
+          <g transform="translate(38.02168525203472 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>1 h</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(92.3383784692272 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>6 h</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(146.65507168641966 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>12 h</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(200.97176490361213 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>24 h</tspan>
+              </text>
+            </g>
+          </g>
+          <line x1="0.0" y1="0.0" x2="238.99345015564688" y2="0.0" stroke-width="0.5" stroke="rgb(206,212,218)" stroke-opacity="1.0">
+          </line>
+        </g>
+        <g transform="translate(58.00654984435313 0.0 ) ">
+          <g transform="translate(0.0 98.47058823529412 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>Ensemble</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 62.0 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>Neural</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 25.529411764705884 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>Linear</tspan>
+              </text>
+            </g>
+          </g>
+          <line x1="0.0" y1="0.0" x2="0.0" y2="124.0" stroke-width="0.5" stroke="rgb(206,212,218)" stroke-opacity="1.0">
+          </line>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64.00654984435313 13.4 ) ">
+      <text style="font-size:13.0px;" y="0.0" class="plot-title">
+        <tspan>Sequential: a magnitude</tspan>
+      </text>
+    </g>
+    <g transform="translate(183.50327492217656 167.8 ) ">
+      <text style="font-size:11.0px;" y="0.0" class="axis-title-x" text-anchor="middle">
+        <tspan>Forecast horizon</tspan>
+      </text>
+    </g>
+    <path fill="rgb(0,0,0)" fill-opacity="0.0" stroke="rgb(255,255,255)" stroke-opacity="1.0" stroke-width="0.0" d="M0.0 0.0 L0.0 173.0 L309.0 173.0 L309.0 0.0 Z" pointer-events="none">
+    </path>
+  </g>
+  <g id="dZxSvjs">
+  </g>
+</svg>

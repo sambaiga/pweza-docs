@@ -36,6 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=12df2496" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e1145555" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -546,7 +547,8 @@ palette names colours by the <strong>role</strong> they play, so a figure says w
 </tbody>
 </table>
 </div>
-<p>Two presets ship: <code class="docutils literal notranslate"><span class="pre">&quot;standard&quot;</span></code> (the colours of the standard figures, read from the kinyonga brand file) and <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> (the
+<img alt="The role colours of the standard preset as labelled swatches" class="pw-figure" src="../_images/palette-roles.svg" />
+<p>Two presets ship, and the <code class="docutils literal notranslate"><span class="pre">thesis</span></code> preset is the standard colours with the type of a printed thesis: <code class="docutils literal notranslate"><span class="pre">&quot;standard&quot;</span></code> (the colours of the standard figures, read from the kinyonga brand file) and <code class="docutils literal notranslate"><span class="pre">&quot;pweza&quot;</span></code> (the
 colours of this library’s logo).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"standard"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">subject</span>  <span class="c1"># '#0369A1'</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">PWEZA</span><span class="o">.</span><span class="n">highlight</span>  <span class="c1"># '#DC7B31'</span>
@@ -585,6 +587,7 @@ dashed) for a second series, and <code class="docutils literal notranslate"><spa
 </section>
 <section id="ramps">
 <h2>Ramps<a class="headerlink" href="#ramps" title="Link to this heading">#</a></h2>
+<img alt="A sequential and a diverging ramp built in OKLab" class="pw-figure" src="../_images/palette-ramps.svg" />
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span><span class="o">.</span><span class="n">sequential</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>  <span class="c1"># pale to the subject colour, for ordered values</span>
 <span class="n">palette</span><span class="o">.</span><span class="n">diverging</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>  <span class="c1"># subject, background, highlight, for values around a centre</span>
 <span class="n">palette</span><span class="o">.</span><span class="n">role_tint</span><span class="p">(</span><span class="s2">"subject"</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">)</span>  <span class="c1"># a fill under a mark</span>
@@ -593,6 +596,20 @@ dashed) for a second series, and <code class="docutils literal notranslate"><spa
 </section>
 <section id="setting-and-changing-the-style">
 <h2>Setting and changing the style<a class="headerlink" href="#setting-and-changing-the-style" title="Link to this heading">#</a></h2>
+<p>The same chart in each preset:</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<img alt="A line chart in the standard preset" class="pw-figure" src="../_images/preset-standard.svg" />
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<img alt="A line chart in the pweza preset" class="pw-figure" src="../_images/preset-pweza.svg" />
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<img alt="A line chart in the thesis preset" class="pw-figure" src="../_images/preset-thesis.svg" />
+</div>
+</div>
+</div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">)</span>  <span class="c1"># a preset</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">pw</span><span class="o">.</span><span class="n">preset</span><span class="p">(</span><span class="s2">"standard"</span><span class="p">)</span><span class="o">.</span><span class="n">modified</span><span class="p">(</span><span class="n">label_size</span><span class="o">=</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># a copy with one field changed</span>
 <span class="k">with</span> <span class="n">pw</span><span class="o">.</span><span class="n">using</span><span class="p">(</span><span class="s2">"pweza"</span><span class="p">):</span>  <span class="c1"># a block</span>

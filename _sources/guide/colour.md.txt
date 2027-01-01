@@ -20,6 +20,13 @@ simulate("#D62728", "deuteranopia")  # how a deuteranope sees red
 
 A test checks each rule for both presets, so a changed colour that breaks one fails the build.
 
+The four categories of the standard preset as a viewer with each deficiency sees them; the steps in lightness keep them apart even where the hue is lost:
+
+```{image} ../_static/guide/palette-vision.svg
+:alt: The four categorical colours under normal vision, protanopia, deuteranopia and tritanopia
+:class: pw-figure
+```
+
 ## Functions
 
 | Function | Answers |
@@ -45,3 +52,25 @@ A scale is symmetric about its `centre` (0 for `diverging`), so equal distances 
 strength. `colour.sample` mixes the anchors in OKLab, and the number on each tile takes the ink with the higher
 contrast ratio against that tile. `palette.significance` gives the pale tint and the grey used for a significance
 matrix.
+
+## Standards the palette is held to
+
+The palettes are tested against the checks of the data-visualisation method, with the numbers measured in OKLab
+(distances are OKLab x 100) on a white surface:
+
+| Check | Limit | `standard` | `pweza` |
+|---|---|---|---|
+| Lightness of subject and highlight (OKLCH L) | 0.43 to 0.78 | 0.50, 0.65 | 0.50, 0.68 |
+| Chroma of subject and highlight | at least 0.10 | 0.12, 0.18 | 0.09 (brand teal), 0.15 |
+| Contrast of a mark on white | at least 3:1 | 5.9, 3.5 | 5.9, 3.0 |
+| Distance between neighbouring categories | at least 15 | 19.9 or more | 18.9 or more |
+| Colour-vision deficiency, every pair | at least 10 | 19.9 | 18.9 |
+| Danger against each category | at least 15, and 8 under deficiency | 19 and 17 | 23 and 20 |
+| Text roles on white | at least 4.5:1 | yes | yes |
+
+Three things are stated rather than hidden. `ink` and `support` are roles, not hues: ink is the neutral reference
+and support a pale secondary fill (contrast 2.2:1 and 1.8:1 on white), so wherever either carries identity the
+chart names it directly or prints its values. The `pweza` brand teal has chroma 0.094, just under the floor, and is
+kept because it is the logo colour. The danger colour is `#A31515`, not the brand red `#DC2626`, because the brand
+red sat 9 units from the highlight orange and collapsed onto it under deuteranopia. Dark surfaces are not covered
+yet: the palettes are defined for a light background.

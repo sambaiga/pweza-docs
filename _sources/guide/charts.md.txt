@@ -31,7 +31,41 @@ pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", as
 
 ## The line chart
 
-`pw.line` keeps the standard rules for a line plot, so a figure needs no per-chart styling:
+`pw.line` keeps the standard rules for a line plot, so a figure needs no per-chart styling. Each option below is shown on the same feeder day.
+
+::::{grid} 1 1 2 2
+:gutter: 2
+:::{grid-item}
+```{image} ../_static/guide/line-subject.svg
+:alt: A forecast drawn as one heavy blue line with two lighter lines
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/line-dashed-points.svg
+:alt: The forecast as a heavy line, persistence dashed and observations as hollow markers
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/line-interval.svg
+:alt: The forecast with a shaded interval around it
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/line-reference.svg
+:alt: The forecast with a dotted reference level
+:class: pw-figure
+```
+:::
+::::
+
+- **One subject.** The series named by `subject` (the first when omitted) is the heavy line in the subject colour; the others are lighter. Above: `subject="forecast"`.
+- **Dashes and markers.** A second series of the same role is `dashed=["persistence"]`; observations are small hollow markers, `points=["observed"]`.
+- **A band** from `lower=` and `upper=`, and a dotted `reference=` level.
+
+The rules the line chart keeps:
 
 - **One subject.** The series named by `subject` (the first when omitted) is the heavy line in the subject colour;
   the others are lighter. A second series of the same role is drawn dashed (`dashed=["persistence"]`), never as a
@@ -48,6 +82,15 @@ pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", as
   legible where it meets a line. Labels that would touch are moved apart about their mean, the axis widens on the
   right to hold the longest name, and the vertical limits widen if a label had to move outside them. The standard preset
   keeps the legend row as well; pass `legend=False` when the labels name the lines and the row would repeat them.
+
+Direct labels name each line at its end, so the legend row can be dropped:
+
+```{image} ../_static/gallery/line-labelled-letsplot.svg
+:alt: Two lines named at their right ends
+:class: pw-figure
+```
+
+All the options combine:
 
 ```python
 pw.line(
@@ -69,6 +112,36 @@ pw.line(
 A size fixes the width of the figure and the scale of its type. The shape of the plot is chosen separately, as the
 width over the height of the plotting area, so that a chart keeps the same shape of plot at every size and the
 figure grows around it by the room that ticks, axis titles, a legend row and a title need.
+
+Three sizes and two aspects of the same chart, drawn with matplotlib:
+
+::::{grid} 1 1 2 2
+:gutter: 2
+:::{grid-item}
+```{image} ../_static/guide/size-half.svg
+:alt: A line chart at half the text width
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/size-phone.svg
+:alt: A line chart at phone width
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/aspect-tall.svg
+:alt: A line chart with a taller plotting area
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/aspect-wide.svg
+:alt: A line chart with a wider plotting area
+:class: pw-figure
+```
+:::
+::::
 
 | Size | Width | Type |
 |---|---|---|
@@ -114,6 +187,36 @@ screen readers announce; the caption stays in the page.
 | `"worst_best"` | a score where one end is better | pale highlight, white, pale subject, subject |
 | `"coverage"` | coverage below, at and above its nominal level | danger, white, subject |
 
+The four scales on small synthetic scores:
+
+::::{grid} 1 1 2 2
+:gutter: 2
+:::{grid-item}
+```{image} ../_static/guide/scale-sequential.svg
+:alt: A sequential heatmap of skill
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/scale-diverging.svg
+:alt: A diverging heatmap of a change in skill
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/scale-coverage.svg
+:alt: A coverage heatmap centred on the nominal level
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/scale-worst-best.svg
+:alt: A worst-to-best heatmap of skill
+:class: pw-figure
+```
+:::
+::::
+
 A scale with a centre is symmetric about it, so equal distances above and below read as equally strong: a diverging
 scale is centred on 0, and `centre=0.9` centres a coverage scale on the nominal level. `worst_best` is not told
 apart by lightness alone, so print the values (`decimals` is on by default).
@@ -125,5 +228,35 @@ the reader sees there rather than from the position in the value range. The numb
 pw.heatmap(change, "horizon", "model", "change", scale="diverging")
 pw.heatmap(coverage, "hour", "model", "coverage", scale="coverage", centre=0.9)
 ```
+
+## Other charts
+
+::::{grid} 1 1 2 2
+:gutter: 2
+:::{grid-item}
+```{image} ../_static/gallery/bar-letsplot.svg
+:alt: A grouped bar chart of error by model
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/gallery/dumbbell-letsplot.svg
+:alt: A dumbbell chart of CRPS before and after a method
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/gallery/strip-letsplot.svg
+:alt: A strip chart of fold errors by model
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/gallery/heatmap-letsplot.svg
+:alt: A heatmap of skill over persistence by model and horizon
+:class: pw-figure
+```
+:::
+::::
 
 See the [gallery](../gallery.rst) for each chart on each engine.

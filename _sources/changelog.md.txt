@@ -27,6 +27,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 
+- The danger colour is `#A31515` instead of `#DC2626`: the red sat 9 units from the highlight orange in OKLab and 6 under deuteranopia, so a violated limit could be read as the highlight. It is now 19 and 17 apart.
+
 - The `pweza` preset passes the greyscale rule: its support colour moved from `#2BA4A4` to `#78D0D0` because it had the same lightness as the highlight (61) and the two could not be told apart in black and white. Inter ships its SemiBold weight, so semibold labels in that preset are no longer synthesised from the regular face.
 - On lets-plot and plotnine the legend key of every series showed a circle, because the marker layer is mapped to the same column. A line series now shows a line only; a marker series shows the marker (alone on plotnine, with a short line stub on lets-plot).
 - A missing column in `heatmap` or `dumbbell` raised `KeyError` and now raises `MissingColumnError`; a style that sets only some `aspects` keeps the family default for the others (`Style.aspect_of`).
@@ -34,6 +36,10 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Changed
 
 - `pweza.diagrams.builders` (531 lines) is split by family into `sequences`, `comparisons`, `measures` and `rendering`; `pw.flow`, `pw.timeline` and the other builders are imported as before. The table test no longer fails when the random table id spells "nan".
+- `tests/unit/test_dataviz_standards.py` holds both palettes to the data-visualisation checks (lightness band, chroma floor, mark contrast, distance between categories, danger kept apart, monotone scales, neutral diverging midpoint), and the colour guide lists the numbers and the three stated exceptions.
+
+- Every guide page shows its features: line options, sizes and aspects, the four heatmap scales, the palette roles and ramps, the palette under colour-vision deficiency, the presets side by side and the tables, drawn when the documentation is built (`docs/_guide_figures.py`). The legend key of a marker series is a small marker on a hairline on lets-plot and a small marker on plotnine.
+
 - The default preset is named `standard` (`pw.STANDARD`, `STANDARD_STYLE`, `pw.preset("standard")`) instead of `book`, and the documentation no longer refers to books.
 
 - `tests/unit/test_mirror.py` fails when a new module has no test module at its mirrored path; the modules that predate the rule are listed and the list may only shrink.

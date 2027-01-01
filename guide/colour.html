@@ -36,6 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=12df2496" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e1145555" />
     <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   
   
@@ -521,6 +522,8 @@ deuteranopia and tritanopia, simulated with the Machado, Oliveira and Fernandes 
 <li><p>Ramps run in OKLab, so equal steps look equal.</p></li>
 </ul>
 <p>A test checks each rule for both presets, so a changed colour that breaks one fails the build.</p>
+<p>The four categories of the standard preset as a viewer with each deficiency sees them; the steps in lightness keep them apart even where the hue is lost:</p>
+<img alt="The four categorical colours under normal vision, protanopia, deuteranopia and tritanopia" class="pw-figure" src="../_images/palette-vision.svg" />
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
@@ -583,6 +586,64 @@ strength. <code class="docutils literal notranslate"><span class="pre">colour.sa
 contrast ratio against that tile. <code class="docutils literal notranslate"><span class="pre">palette.significance</span></code> gives the pale tint and the grey used for a significance
 matrix.</p>
 </section>
+<section id="standards-the-palette-is-held-to">
+<h2>Standards the palette is held to<a class="headerlink" href="#standards-the-palette-is-held-to" title="Link to this heading">#</a></h2>
+<p>The palettes are tested against the checks of the data-visualisation method, with the numbers measured in OKLab
+(distances are OKLab x 100) on a white surface:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head"><p>Limit</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">standard</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">pweza</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lightness of subject and highlight (OKLCH L)</p></td>
+<td><p>0.43 to 0.78</p></td>
+<td><p>0.50, 0.65</p></td>
+<td><p>0.50, 0.68</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chroma of subject and highlight</p></td>
+<td><p>at least 0.10</p></td>
+<td><p>0.12, 0.18</p></td>
+<td><p>0.09 (brand teal), 0.15</p></td>
+</tr>
+<tr class="row-even"><td><p>Contrast of a mark on white</p></td>
+<td><p>at least 3:1</p></td>
+<td><p>5.9, 3.5</p></td>
+<td><p>5.9, 3.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Distance between neighbouring categories</p></td>
+<td><p>at least 15</p></td>
+<td><p>19.9 or more</p></td>
+<td><p>18.9 or more</p></td>
+</tr>
+<tr class="row-even"><td><p>Colour-vision deficiency, every pair</p></td>
+<td><p>at least 10</p></td>
+<td><p>19.9</p></td>
+<td><p>18.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Danger against each category</p></td>
+<td><p>at least 15, and 8 under deficiency</p></td>
+<td><p>19 and 17</p></td>
+<td><p>23 and 20</p></td>
+</tr>
+<tr class="row-even"><td><p>Text roles on white</p></td>
+<td><p>at least 4.5:1</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three things are stated rather than hidden. <code class="docutils literal notranslate"><span class="pre">ink</span></code> and <code class="docutils literal notranslate"><span class="pre">support</span></code> are roles, not hues: ink is the neutral reference
+and support a pale secondary fill (contrast 2.2:1 and 1.8:1 on white), so wherever either carries identity the
+chart names it directly or prints its values. The <code class="docutils literal notranslate"><span class="pre">pweza</span></code> brand teal has chroma 0.094, just under the floor, and is
+kept because it is the logo colour. The danger colour is <code class="docutils literal notranslate"><span class="pre">#A31515</span></code>, not the brand red <code class="docutils literal notranslate"><span class="pre">#DC2626</span></code>, because the brand
+red sat 9 units from the highlight orange and collapsed onto it under deuteranopia. Dark surfaces are not covered
+yet: the palettes are defined for a light background.</p>
+</section>
 </section>
 
 
@@ -635,6 +696,7 @@ matrix.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rules-the-palette-keeps">The rules the palette keeps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colour-scales">Colour scales</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standards-the-palette-is-held-to">Standards the palette is held to</a></li>
 </ul>
   </nav></div>
 
