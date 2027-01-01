@@ -1,7 +1,7 @@
 # Examples
 
 The examples reproduce the figures of real forecasting work with pweza: the figures of a study of probabilistic
-forecasts, the diagnostics of its backtest, the block diagrams that explain its procedure and the slides that present it. Each page states the question a figure
+forecasts, the diagnostics of its backtest, the block diagrams that explain its procedure, three case studies and the slides that present it. Each page states the question a figure
 answers, gives the call that draws it and says how to read it. The data are synthetic and have the shape of the real
 case, so every example runs as written.
 
@@ -10,6 +10,9 @@ case, so every example runs as written.
 | [A forecast study in figures](forecast-figures.md) | a fan of one day, its spread, a distribution on two kinds of day, methods against a reference, learned quantile levels |
 | [Backtest diagnostics](backtest-diagnostics.md) | the folds, a matrix of scores, best and worst days, scores rescaled across datasets, effects with intervals, reliability, coverage against width |
 | [Diagrams](diagrams.md) | a workflow, a split of time series data, a gate with a way back, a contract, the records of a review, a funnel of checks, a recommendation from past cases |
+| [Groups and anomalies](groups-and-anomalies.md) | how many groups, the p-values of a test for anomalies against their expected level, flags with and without correction, detection by anomaly size |
+| [Battery end of life](battery-end-of-life.md) | a survival curve with a band, the value of a forecast against the cost-loss ratio, a quoted life under three priors |
+| [Planting date from the rains](planting-date.md) | onsets by zone, an expected loss with its best day, skill by days ahead, a seasonal signal |
 | [Defence slides](defence-slides.md) | the same charts at the size of a slide, on the light and the dark preset |
 
 ```{toctree}
@@ -19,5 +22,8 @@ case, so every example runs as written.
 forecast-figures
 backtest-diagnostics
 diagrams
+groups-and-anomalies
+battery-end-of-life
+planting-date
 defence-slides
 ```

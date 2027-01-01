@@ -7,6 +7,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Three case pages in the examples: groups and anomalies, battery end of life and a planting date from the rains. They use `pw.histogram`, `pw.scatter`, `pw.value_curves`, `pw.line` with a band, `pw.bar` with intervals and `pw.strip`, on simulated data that each page says so.
+
 - Three charts: `pw.histogram` (counts in equal bins with a dashed expected level, such as the uniform level for a p-value or a probability integral transform), `pw.scatter` (hollow markers by group, a highlighted subset and a diagonal of agreement) and `pw.value_curves` (relative value against the cost-loss ratio, with the best ratio of each curve marked). All draw on the three engines and are in the gallery.
 
 - Examples page "Diagrams from courses, reviews and studies": seven block diagrams (a project workflow, a time split, a gate with a way back, a data contract, the records of a review, a funnel of checks and a recommendation from past cases) rebuilt with `pw.flow`, `pw.contrast`, `pw.flowchart`, `pw.stack` and `pw.procedure`.
