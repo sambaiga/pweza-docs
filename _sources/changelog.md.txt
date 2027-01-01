@@ -8,6 +8,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Changed
 
 - The diverging scale of a heatmap has a deeper shade of the subject at its low end and the coverage scale a lighter wash at its high end on a light background, so the sign of a tile survives a greyscale print; a number on a tile of middle lightness is drawn in black or white when neither brand colour reaches a contrast of 4.5.
+- The five concept diagrams have general names: `pw.horizons` is `pw.progression` (waypoints along a line, `Waypoint`), `pw.information` is `pw.cutoff` (tracks known before and after a cut, `Track`), `pw.strategy` is `pw.rollout` (`steps=`), and the stations of `pw.chain` are `Station` with a `quantity`. The states of a track are `known`, `predicted`, `unknown` and `none`. The modules are `progressions`, `cutoffs`, `tracks`, `rollouts` and `illustrations`.
 - The figures and helper modules of the documentation examples have neutral names (`bar-rescaled`, `survival-curve`, `onset-strip` instead of `study-*` and `case-*`).
 - The examples are organised by the kind of chart and the function that draws it: lines, bars, densities, matrices and scatters, reliability, block diagrams, diagrams of forecasting ideas, and sizes and presets. The pages named after a study, a case or a defence are merged into them, with every figure kept.
 

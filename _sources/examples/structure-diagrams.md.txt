@@ -1,11 +1,11 @@
-# Diagrams of forecasting ideas
+# Structure and process diagrams
 
-Some ideas in forecasting are easier to see than to state: that a forecast at every level of a hierarchy should
-agree with its parts, that a forecast may use only what is known at the moment it is made, and that a forecast
-several steps ahead can be produced in two different ways. Each idea below is one diagram drawn with pweza, in the
-same colours by role as the charts. The subject is blue, the known supporting information is light blue and the
-quantity that is forecast is orange. Two further diagrams draw the two settings that the forecasts of these pages
-come from, a low-voltage feeder and a retail supply chain, as chains of sites with their demands.
+Five functions draw the structures that a chart cannot: `pw.tree` a hierarchy that adds up, `pw.cutoff` what is known
+before and after a cut in time, `pw.rollout` a series with predictions made from a cut, `pw.chain` stations with a
+flow forward and a flow back, and `pw.progression` waypoints along a line of time. They draw in the same colours by
+role as the charts: the subject is blue, the known supporting information is light blue and the quantity to notice is
+orange. The examples below use forecasting and energy settings, and each function takes its own names and icons, so the
+same call draws a different subject.
 
 ## A hierarchy that adds up
 
@@ -40,46 +40,49 @@ pw.tree(
 A tree holds at most eight leaves and four levels, so that the names stay legible at the width of a page; group the
 rest into one node. A node without an icon is a block that carries its own name.
 
-## What is known at the origin
+## What is known before and after a cut
 
-`pw.information` cuts time at the forecast origin and gives one lane to each kind of input of a model. The history of
+`pw.cutoff` cuts time at the forecast origin and gives one lane to each kind of input of a model. The history of
 the target is seen up to the origin and not after it. A covariate that is observed, such as a temperature, is also
 unavailable after the origin. A calendar or a plan is known in advance, so it is available on both sides, and a weather
 forecast exists only from the origin, where it is issued. An input that belongs to a dashed panel leaks the future if
 a model uses it, so the diagram states which inputs a model may use.
 
 ```python
-from pweza.diagrams import Input
+from pweza.diagrams import Track
 
-pw.information(
+pw.cutoff(
     [
-        Input(
+        Track(
             "$y_{t-W+1:t}$",
             "History: load or sales",
             "graph-up",
             after_note="Unknown at the origin",
         ),
-        Input(
+        Track(
             "$u_{t-W+1:t}$",
             "Observed: temperature or price",
             "sliders",
             after_note="Measured after $t$: unavailable",
         ),
-        Input(
+        Track(
             "$c_{t-W+1:t+H}$",
             "Known: calendar or plan",
             "calendar3",
-            after="seen",
+            after="known",
         ),
-        Input(
+        Track(
             r"$\hat{w}_{t+1:t+H|t}$",
             "Forecast: weather or price",
             "cloud-sun",
             before="none",
-            after="forecast",
+            after="predicted",
             after_note="Issued at $t$",
         ),
     ],
+    before="Look-back window $W$",
+    after="Horizon $H$",
+    cut="Origin $t$",
     width=7.0,
 )
 ```
@@ -89,13 +92,13 @@ pw.information(
 :class: pw-figure
 ```
 
-## Direct and recursive forecasting
+## A series and its predictions from a cut
 
-`pw.strategy` draws how a forecast several steps ahead is produced. The direct strategy fits one model for each
+`pw.rollout` draws a series followed by predictions of several steps made from a cut, in two ways. The direct strategy fits one model for each
 horizon: every span starts at the forecast origin, so the error of one horizon does not enter another.
 
 ```python
-pw.strategy("direct", horizons=3, width=5.0)
+pw.rollout("direct", steps=3, width=5.0)
 ```
 
 ```{image} ../_static/guide/diagram-direct.svg
@@ -107,7 +110,7 @@ The recursive strategy fits one model and uses it repeatedly: each forecast is f
 step, so an error at the first step is carried into every later one and the forecast drifts from the outcome, as the shaded gap shows.
 
 ```python
-pw.strategy("recursive", horizons=3, width=5.0)
+pw.rollout("recursive", steps=3, width=5.0)
 ```
 
 ```{image} ../_static/guide/diagram-recursive.svg
@@ -122,18 +125,18 @@ against it: each dot marks a load that is to be forecast, at the substation, at 
 is the sum of the load downstream of it. The unit of each load is written under its name.
 
 ```python
-from pweza.diagrams import Site
+from pweza.diagrams import Station
 
 pw.chain(
     [
-        Site(
+        Station(
             "Substation",
             "lightning-charge",
             "Load of the substation",
             "kW",
         ),
-        Site("Feeder", "plug", "Load of the feeder", "kW"),
-        Site("Houses", "house", "Load of the houses", "kW"),
+        Station("Feeder", "plug", "Load of the feeder", "kW"),
+        Station("Houses", "house", "Load of the houses", "kW"),
     ],
     goods="power",
     orders="demand",
@@ -157,18 +160,20 @@ to plan for.
 ```python
 pw.chain(
     [
-        Site("Supplier", "box-seam"),
-        Site(
+        Station("Supplier", "box-seam"),
+        Station(
             "Factory",
             "building-gear",
             "Orders of the factory",
             "units of material",
         ),
-        Site(
+        Station(
             "Depot", "boxes", "Orders of the depot", "units of product"
         ),
-        Site("Shop", "shop", "Orders of the shops", "units of product"),
-        Site(
+        Station(
+            "Shop", "shop", "Orders of the shops", "units of product"
+        ),
+        Station(
             "Shoppers",
             "people",
             "Purchases of shoppers",
@@ -186,28 +191,32 @@ pw.chain(
 :class: pw-figure
 ```
 
-## The horizon of a forecast
+## Waypoints along a line of time
 
-The horizon sets the decision a forecast serves. `pw.horizons` draws the horizons along a line of time that ends in an
+The horizon sets the decision a forecast serves. `pw.progression` draws the horizons along a line of time that ends in an
 arrow, each a ringed icon with its name and its use: replenishment over weeks, materials and production over months,
 and the assortment and the capacity over years. The longer the horizon, the less the forecast can be checked against
 the outcome before the decision is taken.
 
 ```python
-from pweza.diagrams import Term
+from pweza.diagrams import Waypoint
 
-pw.horizons(
+pw.progression(
     [
-        Term("Short term", "Weeks: replenishment", "truck"),
-        Term("Medium term", "Months: materials and production", "gear"),
-        Term("Long term", "Years: assortment and capacity", "building"),
+        Waypoint("Short term", "Weeks: replenishment", "truck"),
+        Waypoint(
+            "Medium term", "Months: materials and production", "gear"
+        ),
+        Waypoint(
+            "Long term", "Years: assortment and capacity", "building"
+        ),
     ],
     title="Horizon of the forecast",
     width=6.5,
 )
 ```
 
-```{image} ../_static/guide/diagram-horizons.svg
+```{image} ../_static/guide/diagram-progression.svg
 :alt: A line of time ending in an arrow with three ringed icons, a truck for the short term in weeks, a gear for the medium term in months and a building for the long term in years, each with its use written under it
 :class: pw-figure
 ```

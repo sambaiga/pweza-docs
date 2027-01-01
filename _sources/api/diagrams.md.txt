@@ -10,11 +10,11 @@
 .. autofunction:: pweza.diagrams.measures.timeline
 .. autofunction:: pweza.diagrams.comparisons.nested
 .. autofunction:: pweza.diagrams.measures.gauge
-.. autofunction:: pweza.diagrams.concepts.tree
-.. autofunction:: pweza.diagrams.concepts.information
-.. autofunction:: pweza.diagrams.concepts.strategy
-.. autofunction:: pweza.diagrams.concepts.chain
-.. autofunction:: pweza.diagrams.concepts.horizons
+.. autofunction:: pweza.diagrams.illustrations.tree
+.. autofunction:: pweza.diagrams.illustrations.cutoff
+.. autofunction:: pweza.diagrams.illustrations.rollout
+.. autofunction:: pweza.diagrams.illustrations.chain
+.. autofunction:: pweza.diagrams.illustrations.progression
 .. autofunction:: pweza.diagrams.sheet.canvas
 .. autoclass:: pweza.diagrams.sheet.Canvas
    :members:
@@ -40,17 +40,17 @@
    :members:
 .. automodule:: pweza.diagrams.hierarchies
    :members:
-.. automodule:: pweza.diagrams.origins
+.. automodule:: pweza.diagrams.cutoffs
    :members:
-.. automodule:: pweza.diagrams.inputs
+.. automodule:: pweza.diagrams.tracks
    :members:
-.. automodule:: pweza.diagrams.strategies
+.. automodule:: pweza.diagrams.rollouts
    :members:
 .. automodule:: pweza.diagrams.trajectories
    :members:
 .. automodule:: pweza.diagrams.chains
    :members:
-.. automodule:: pweza.diagrams.terms
+.. automodule:: pweza.diagrams.progressions
    :members:
 .. automodule:: pweza.diagrams.dials
    :members:

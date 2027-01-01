@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Diagrams of forecasting ideas &#8212; pweza</title>
+    <title>Structure and process diagrams &#8212; pweza</title>
   
   
   
@@ -56,7 +56,7 @@
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/forecast-concepts';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/structure-diagrams';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -475,7 +475,7 @@
 <li class="toctree-l1"><a class="reference internal" href="matrices-and-scatters.html">Matrices, scatters and folds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reliability.html">Reliability and width</a></li>
 <li class="toctree-l1"><a class="reference internal" href="diagrams.html">Block diagrams</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Diagrams of forecasting ideas</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Structure and process diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sizes-and-presets.html">Sizes and presets</a></li>
 </ul>
 </div>
@@ -520,7 +520,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Diagrams of forecasting ideas</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Structure and process diagrams</span></li>
   </ul>
 </nav>
 </div>
@@ -537,14 +537,14 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="diagrams-of-forecasting-ideas">
-<h1>Diagrams of forecasting ideas<a class="headerlink" href="#diagrams-of-forecasting-ideas" title="Link to this heading">#</a></h1>
-<p>Some ideas in forecasting are easier to see than to state: that a forecast at every level of a hierarchy should
-agree with its parts, that a forecast may use only what is known at the moment it is made, and that a forecast
-several steps ahead can be produced in two different ways. Each idea below is one diagram drawn with pweza, in the
-same colours by role as the charts. The subject is blue, the known supporting information is light blue and the
-quantity that is forecast is orange. Two further diagrams draw the two settings that the forecasts of these pages
-come from, a low-voltage feeder and a retail supply chain, as chains of sites with their demands.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="structure-and-process-diagrams">
+<h1>Structure and process diagrams<a class="headerlink" href="#structure-and-process-diagrams" title="Link to this heading">#</a></h1>
+<p>Five functions draw the structures that a chart cannot: <code class="docutils literal notranslate"><span class="pre">pw.tree</span></code> a hierarchy that adds up, <code class="docutils literal notranslate"><span class="pre">pw.cutoff</span></code> what is known
+before and after a cut in time, <code class="docutils literal notranslate"><span class="pre">pw.rollout</span></code> a series with predictions made from a cut, <code class="docutils literal notranslate"><span class="pre">pw.chain</span></code> stations with a
+flow forward and a flow back, and <code class="docutils literal notranslate"><span class="pre">pw.progression</span></code> waypoints along a line of time. They draw in the same colours by
+role as the charts: the subject is blue, the known supporting information is light blue and the quantity to notice is
+orange. The examples below use forecasting and energy settings, and each function takes its own names and icons, so the
+same call draws a different subject.</p>
 <section id="a-hierarchy-that-adds-up">
 <h2>A hierarchy that adds up<a class="headerlink" href="#a-hierarchy-that-adds-up" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.tree</span></code> draws a hierarchy from the top, with each parent centred over its children. It shows that the load of a
@@ -572,61 +572,64 @@ with an <code class="docutils literal notranslate"><span class="pre">icon</span>
 <p>A tree holds at most eight leaves and four levels, so that the names stay legible at the width of a page; group the
 rest into one node. A node without an icon is a block that carries its own name.</p>
 </section>
-<section id="what-is-known-at-the-origin">
-<h2>What is known at the origin<a class="headerlink" href="#what-is-known-at-the-origin" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.information</span></code> cuts time at the forecast origin and gives one lane to each kind of input of a model. The history of
+<section id="what-is-known-before-and-after-a-cut">
+<h2>What is known before and after a cut<a class="headerlink" href="#what-is-known-before-and-after-a-cut" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.cutoff</span></code> cuts time at the forecast origin and gives one lane to each kind of input of a model. The history of
 the target is seen up to the origin and not after it. A covariate that is observed, such as a temperature, is also
 unavailable after the origin. A calendar or a plan is known in advance, so it is available on both sides, and a weather
 forecast exists only from the origin, where it is issued. An input that belongs to a dashed panel leaks the future if
 a model uses it, so the diagram states which inputs a model may use.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Track</span>
 
-<span class="n">pw</span><span class="o">.</span><span class="n">information</span><span class="p">(</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">cutoff</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="n">Input</span><span class="p">(</span>
+        <span class="n">Track</span><span class="p">(</span>
             <span class="s2">"$y_{t-W+1:t}$"</span><span class="p">,</span>
             <span class="s2">"History: load or sales"</span><span class="p">,</span>
             <span class="s2">"graph-up"</span><span class="p">,</span>
             <span class="n">after_note</span><span class="o">=</span><span class="s2">"Unknown at the origin"</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">Input</span><span class="p">(</span>
+        <span class="n">Track</span><span class="p">(</span>
             <span class="s2">"$u_{t-W+1:t}$"</span><span class="p">,</span>
             <span class="s2">"Observed: temperature or price"</span><span class="p">,</span>
             <span class="s2">"sliders"</span><span class="p">,</span>
             <span class="n">after_note</span><span class="o">=</span><span class="s2">"Measured after $t$: unavailable"</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">Input</span><span class="p">(</span>
+        <span class="n">Track</span><span class="p">(</span>
             <span class="s2">"$c_{t-W+1:t+H}$"</span><span class="p">,</span>
             <span class="s2">"Known: calendar or plan"</span><span class="p">,</span>
             <span class="s2">"calendar3"</span><span class="p">,</span>
-            <span class="n">after</span><span class="o">=</span><span class="s2">"seen"</span><span class="p">,</span>
+            <span class="n">after</span><span class="o">=</span><span class="s2">"known"</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">Input</span><span class="p">(</span>
+        <span class="n">Track</span><span class="p">(</span>
             <span class="sa">r</span><span class="s2">"$\hat</span><span class="si">{w}</span><span class="s2">_{t+1:t+H|t}$"</span><span class="p">,</span>
             <span class="s2">"Forecast: weather or price"</span><span class="p">,</span>
             <span class="s2">"cloud-sun"</span><span class="p">,</span>
             <span class="n">before</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
-            <span class="n">after</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+            <span class="n">after</span><span class="o">=</span><span class="s2">"predicted"</span><span class="p">,</span>
             <span class="n">after_note</span><span class="o">=</span><span class="s2">"Issued at $t$"</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">],</span>
+    <span class="n">before</span><span class="o">=</span><span class="s2">"Look-back window $W$"</span><span class="p">,</span>
+    <span class="n">after</span><span class="o">=</span><span class="s2">"Horizon $H$"</span><span class="p">,</span>
+    <span class="n">cut</span><span class="o">=</span><span class="s2">"Origin $t$"</span><span class="p">,</span>
     <span class="n">width</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <img alt="Four lanes of inputs on either side of a vertical line at the forecast origin under a look-back window and a horizon, the history and the observed covariate solid before and dashed and pale after, the calendar solid on both sides and the weather forecast dashed after only" class="pw-figure" src="../_images/diagram-origin.svg" />
 </section>
-<section id="direct-and-recursive-forecasting">
-<h2>Direct and recursive forecasting<a class="headerlink" href="#direct-and-recursive-forecasting" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.strategy</span></code> draws how a forecast several steps ahead is produced. The direct strategy fits one model for each
+<section id="a-series-and-its-predictions-from-a-cut">
+<h2>A series and its predictions from a cut<a class="headerlink" href="#a-series-and-its-predictions-from-a-cut" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.rollout</span></code> draws a series followed by predictions of several steps made from a cut, in two ways. The direct strategy fits one model for each
 horizon: every span starts at the forecast origin, so the error of one horizon does not enter another.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strategy</span><span class="p">(</span><span class="s2">"direct"</span><span class="p">,</span> <span class="n">horizons</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">rollout</span><span class="p">(</span><span class="s2">"direct"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 </pre></div>
 </div>
 <img alt="A load series observed up to a clock marking the forecast origin, then three forecasts in blue that follow the outcome, with three spans below that each start at the origin and end at a gear" class="pw-figure" src="../_images/diagram-direct.svg" />
 <p>The recursive strategy fits one model and uses it repeatedly: each forecast is fed back as an input for the next
 step, so an error at the first step is carried into every later one and the forecast drifts from the outcome, as the shaded gap shows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strategy</span><span class="p">(</span><span class="s2">"recursive"</span><span class="p">,</span> <span class="n">horizons</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">rollout</span><span class="p">(</span><span class="s2">"recursive"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 </pre></div>
 </div>
 <img alt="A load series observed up to a clock marking the forecast origin, then three forecasts in blue that drift above the outcome with the gap shaded and labelled error accumulates, and a row of hops below that each start from the previous forecast" class="pw-figure" src="../_images/diagram-recursive.svg" />
@@ -636,18 +639,18 @@ step, so an error at the first step is carried into every later one and the fore
 <p><code class="docutils literal notranslate"><span class="pre">pw.chain</span></code> draws a chain of sites on a ground line. Power moves forward along the chain, and the demand moves back
 against it: each dot marks a load that is to be forecast, at the substation, at the feeder and at the houses, and each
 is the sum of the load downstream of it. The unit of each load is written under its name.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Site</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Station</span>
 
 <span class="n">pw</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="n">Site</span><span class="p">(</span>
+        <span class="n">Station</span><span class="p">(</span>
             <span class="s2">"Substation"</span><span class="p">,</span>
             <span class="s2">"lightning-charge"</span><span class="p">,</span>
             <span class="s2">"Load of the substation"</span><span class="p">,</span>
             <span class="s2">"kW"</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">Site</span><span class="p">(</span><span class="s2">"Feeder"</span><span class="p">,</span> <span class="s2">"plug"</span><span class="p">,</span> <span class="s2">"Load of the feeder"</span><span class="p">,</span> <span class="s2">"kW"</span><span class="p">),</span>
-        <span class="n">Site</span><span class="p">(</span><span class="s2">"Houses"</span><span class="p">,</span> <span class="s2">"house"</span><span class="p">,</span> <span class="s2">"Load of the houses"</span><span class="p">,</span> <span class="s2">"kW"</span><span class="p">),</span>
+        <span class="n">Station</span><span class="p">(</span><span class="s2">"Feeder"</span><span class="p">,</span> <span class="s2">"plug"</span><span class="p">,</span> <span class="s2">"Load of the feeder"</span><span class="p">,</span> <span class="s2">"kW"</span><span class="p">),</span>
+        <span class="n">Station</span><span class="p">(</span><span class="s2">"Houses"</span><span class="p">,</span> <span class="s2">"house"</span><span class="p">,</span> <span class="s2">"Load of the houses"</span><span class="p">,</span> <span class="s2">"kW"</span><span class="p">),</span>
     <span class="p">],</span>
     <span class="n">goods</span><span class="o">=</span><span class="s2">"power"</span><span class="p">,</span>
     <span class="n">orders</span><span class="o">=</span><span class="s2">"demand"</span><span class="p">,</span>
@@ -666,18 +669,20 @@ material at the factory and units of product beyond it. The demand at each site 
 to plan for.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="n">Site</span><span class="p">(</span><span class="s2">"Supplier"</span><span class="p">,</span> <span class="s2">"box-seam"</span><span class="p">),</span>
-        <span class="n">Site</span><span class="p">(</span>
+        <span class="n">Station</span><span class="p">(</span><span class="s2">"Supplier"</span><span class="p">,</span> <span class="s2">"box-seam"</span><span class="p">),</span>
+        <span class="n">Station</span><span class="p">(</span>
             <span class="s2">"Factory"</span><span class="p">,</span>
             <span class="s2">"building-gear"</span><span class="p">,</span>
             <span class="s2">"Orders of the factory"</span><span class="p">,</span>
             <span class="s2">"units of material"</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">Site</span><span class="p">(</span>
+        <span class="n">Station</span><span class="p">(</span>
             <span class="s2">"Depot"</span><span class="p">,</span> <span class="s2">"boxes"</span><span class="p">,</span> <span class="s2">"Orders of the depot"</span><span class="p">,</span> <span class="s2">"units of product"</span>
         <span class="p">),</span>
-        <span class="n">Site</span><span class="p">(</span><span class="s2">"Shop"</span><span class="p">,</span> <span class="s2">"shop"</span><span class="p">,</span> <span class="s2">"Orders of the shops"</span><span class="p">,</span> <span class="s2">"units of product"</span><span class="p">),</span>
-        <span class="n">Site</span><span class="p">(</span>
+        <span class="n">Station</span><span class="p">(</span>
+            <span class="s2">"Shop"</span><span class="p">,</span> <span class="s2">"shop"</span><span class="p">,</span> <span class="s2">"Orders of the shops"</span><span class="p">,</span> <span class="s2">"units of product"</span>
+        <span class="p">),</span>
+        <span class="n">Station</span><span class="p">(</span>
             <span class="s2">"Shoppers"</span><span class="p">,</span>
             <span class="s2">"people"</span><span class="p">,</span>
             <span class="s2">"Purchases of shoppers"</span><span class="p">,</span>
@@ -692,26 +697,30 @@ to plan for.</p>
 </div>
 <img alt="Five icons on a ground line from a supplier to shoppers with goods arrows labelled lead time below and order arrows above, each order with a dot, a heading and a unit" class="pw-figure" src="../_images/diagram-supply-chain.svg" />
 </section>
-<section id="the-horizon-of-a-forecast">
-<h2>The horizon of a forecast<a class="headerlink" href="#the-horizon-of-a-forecast" title="Link to this heading">#</a></h2>
-<p>The horizon sets the decision a forecast serves. <code class="docutils literal notranslate"><span class="pre">pw.horizons</span></code> draws the horizons along a line of time that ends in an
+<section id="waypoints-along-a-line-of-time">
+<h2>Waypoints along a line of time<a class="headerlink" href="#waypoints-along-a-line-of-time" title="Link to this heading">#</a></h2>
+<p>The horizon sets the decision a forecast serves. <code class="docutils literal notranslate"><span class="pre">pw.progression</span></code> draws the horizons along a line of time that ends in an
 arrow, each a ringed icon with its name and its use: replenishment over weeks, materials and production over months,
 and the assortment and the capacity over years. The longer the horizon, the less the forecast can be checked against
 the outcome before the decision is taken.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Term</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Waypoint</span>
 
-<span class="n">pw</span><span class="o">.</span><span class="n">horizons</span><span class="p">(</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">progression</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="n">Term</span><span class="p">(</span><span class="s2">"Short term"</span><span class="p">,</span> <span class="s2">"Weeks: replenishment"</span><span class="p">,</span> <span class="s2">"truck"</span><span class="p">),</span>
-        <span class="n">Term</span><span class="p">(</span><span class="s2">"Medium term"</span><span class="p">,</span> <span class="s2">"Months: materials and production"</span><span class="p">,</span> <span class="s2">"gear"</span><span class="p">),</span>
-        <span class="n">Term</span><span class="p">(</span><span class="s2">"Long term"</span><span class="p">,</span> <span class="s2">"Years: assortment and capacity"</span><span class="p">,</span> <span class="s2">"building"</span><span class="p">),</span>
+        <span class="n">Waypoint</span><span class="p">(</span><span class="s2">"Short term"</span><span class="p">,</span> <span class="s2">"Weeks: replenishment"</span><span class="p">,</span> <span class="s2">"truck"</span><span class="p">),</span>
+        <span class="n">Waypoint</span><span class="p">(</span>
+            <span class="s2">"Medium term"</span><span class="p">,</span> <span class="s2">"Months: materials and production"</span><span class="p">,</span> <span class="s2">"gear"</span>
+        <span class="p">),</span>
+        <span class="n">Waypoint</span><span class="p">(</span>
+            <span class="s2">"Long term"</span><span class="p">,</span> <span class="s2">"Years: assortment and capacity"</span><span class="p">,</span> <span class="s2">"building"</span>
+        <span class="p">),</span>
     <span class="p">],</span>
     <span class="n">title</span><span class="o">=</span><span class="s2">"Horizon of the forecast"</span><span class="p">,</span>
     <span class="n">width</span><span class="o">=</span><span class="mf">6.5</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A line of time ending in an arrow with three ringed icons, a truck for the short term in weeks, a gear for the medium term in months and a building for the long term in years, each with its use written under it" class="pw-figure" src="../_images/diagram-horizons.svg" />
+<img alt="A line of time ending in an arrow with three ringed icons, a truck for the short term in weeks, a gear for the medium term in months and a building for the long term in years, each with its use written under it" class="pw-figure" src="../_images/diagram-progression.svg" />
 </section>
 </section>
 
@@ -763,11 +772,11 @@ the outcome before the decision is taken.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-hierarchy-that-adds-up">A hierarchy that adds up</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-known-at-the-origin">What is known at the origin</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-and-recursive-forecasting">Direct and recursive forecasting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-known-before-and-after-a-cut">What is known before and after a cut</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-series-and-its-predictions-from-a-cut">A series and its predictions from a cut</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-low-voltage-feeder">A low-voltage feeder</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-retail-supply-chain">A retail supply chain</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-horizon-of-a-forecast">The horizon of a forecast</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#waypoints-along-a-line-of-time">Waypoints along a line of time</a></li>
 </ul>
   </nav></div>
 
