@@ -1,6 +1,6 @@
-# Forecast figures
+# A forecast study in figures
 
-Six figures that a forecasting study needs, each drawn in a few lines from synthetic data with the shape of the real
+The figures that a forecasting study needs, each drawn in a few lines from synthetic data with the shape of the real
 case: the forecast of one day and the spread round it, the width of that spread at two hours, the distribution of the
 load on two kinds of day, a comparison of methods with the reference, the quantile levels a model chose and how far
 they moved from the fixed ones. Every figure uses the same colours by role, the same line weights and the same type,
@@ -97,6 +97,21 @@ pw.density(samples, "load", by="sky", unit="kW", xlabel="Net load at 14:00, kW",
 
 ```{image} ../_static/guide/forecast-density.svg
 :alt: Two filled density curves of net load at 14:00, clear days low and cloudy days high, with dashed median lines
+:class: pw-figure
+```
+
+## The error across levels of the grid
+
+`pw.ridgeline` stacks one density for each group and orders them by median, the highest at the top, with a dashed
+line at each median. `band=` shades the region that matters, such as the errors a decision can tolerate, and a column
+at the right prints the share of each group inside it. Rows with no value are named in the error, not smoothed.
+
+```python
+pw.ridgeline(errors, "error", "level", band=(-0.5, 0.5), xlabel="Forecast error, kW", size="half")
+```
+
+```{image} ../_static/guide/forecast-ridgeline.svg
+:alt: Four stacked density ridges of forecast error, wide for households and narrow for substations, with the tolerable band shaded and the share inside it printed
 :class: pw-figure
 ```
 

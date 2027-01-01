@@ -67,11 +67,11 @@ pweza
       apart under every kind of colour-vision deficiency.
 
    .. grid-item-card:: Figures that match
-      :link: guide/charts
+      :link: charts/index
       :link-type: doc
 
-      Line, bar, heatmap, dumbbell and strip charts share one contract: a frame, column names, a title and a
-      named size such as ``"column"`` or ``"phone"``.
+      Line, fan, bar, forest, ridgeline, reliability and more share one contract: a frame, column names, a
+      title and a named size such as ``"column"`` or ``"phone"``. Find the chart by the question it answers.
 
 .. toctree::
    :hidden:
@@ -79,6 +79,8 @@ pweza
 
    getting-started/index
    guide/index
+   charts/index
+   examples/index
    gallery
    api/index
    changelog

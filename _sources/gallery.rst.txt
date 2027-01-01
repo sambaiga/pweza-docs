@@ -20,6 +20,11 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/heatmap-diverging-letsplot.svg
       .. image:: _static/gallery/dumbbell-letsplot.svg
       .. image:: _static/gallery/strip-letsplot.svg
+      .. image:: _static/gallery/fan-letsplot.svg
+      .. image:: _static/gallery/ridgeline-letsplot.svg
+      .. image:: _static/gallery/forest-letsplot.svg
+      .. image:: _static/gallery/reliability-letsplot.svg
+      .. image:: _static/gallery/folds-letsplot.svg
 
    .. tab-item:: plotnine
 
@@ -30,6 +35,11 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/heatmap-diverging-plotnine.svg
       .. image:: _static/gallery/dumbbell-plotnine.svg
       .. image:: _static/gallery/strip-plotnine.svg
+      .. image:: _static/gallery/fan-plotnine.svg
+      .. image:: _static/gallery/ridgeline-plotnine.svg
+      .. image:: _static/gallery/forest-plotnine.svg
+      .. image:: _static/gallery/reliability-plotnine.svg
+      .. image:: _static/gallery/folds-plotnine.svg
 
    .. tab-item:: matplotlib
 
@@ -40,6 +50,11 @@ documentation is built, so they always match the code.
       .. image:: _static/gallery/heatmap-diverging-matplotlib.svg
       .. image:: _static/gallery/dumbbell-matplotlib.svg
       .. image:: _static/gallery/strip-matplotlib.svg
+      .. image:: _static/gallery/fan-matplotlib.svg
+      .. image:: _static/gallery/ridgeline-matplotlib.svg
+      .. image:: _static/gallery/forest-matplotlib.svg
+      .. image:: _static/gallery/reliability-matplotlib.svg
+      .. image:: _static/gallery/folds-matplotlib.svg
 
 Diagrams
 --------

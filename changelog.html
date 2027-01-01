@@ -168,6 +168,20 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery.html">
     Gallery
   </a>
@@ -180,20 +194,30 @@
   </a>
 </li>
 
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     Changelog
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="contributing.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="contributing.html">
     Contributing
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -324,6 +348,20 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide/index.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
   </a>
 </li>
 
@@ -489,6 +527,9 @@
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>The shared diagnostics of the experiment repositories as general charts: <code class="docutils literal notranslate"><span class="pre">pw.forest</span></code> (estimates with intervals, a printed column, the two sides of the reference and an optional noise bar), <code class="docutils literal notranslate"><span class="pre">pw.reliability</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.folds</span></code> (the windows of every fold on a time axis) and <code class="docutils literal notranslate"><span class="pre">pw.coverage_width</span></code>. Their data work is in <code class="docutils literal notranslate"><span class="pre">pweza.summaries</span></code>: <code class="docutils literal notranslate"><span class="pre">extremes</span></code>, <code class="docutils literal notranslate"><span class="pre">rescale</span></code> and <code class="docutils literal notranslate"><span class="pre">with_mean</span></code>, each tested against the loops they replace.</p></li>
+<li><p>The documentation follows the order of the twiga documentation: Get started (with Key concepts), Guide, Charts (by the question a chart answers), Examples (a forecast study, backtest diagnostics and defence slides) and Reference. The gallery shows the fan, ridgeline, forest, reliability and folds on every engine.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pw.ridgeline</span></code>: one density ridge for each group, ordered by median with a dashed median line, an optional <code class="docutils literal notranslate"><span class="pre">band=</span></code> for the region that matters and a column printing the share of each group inside it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">spans=</span></code> and <code class="docutils literal notranslate"><span class="pre">notes=</span></code> on <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.fan</span></code> shade a window of the horizontal axis in a pale wash of the highlight colour and write halo text at data positions; <code class="docutils literal notranslate"><span class="pre">reference=</span></code> draws dotted levels and is also on <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.strip</span></code>. <code class="docutils literal notranslate"><span class="pre">ticks=&quot;hours&quot;</span></code> gives the ticks of one day.</p></li>
 <li><p>A validated dark palette and the <code class="docutils literal notranslate"><span class="pre">night</span></code> preset (<code class="docutils literal notranslate"><span class="pre">pw.NIGHT</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.preset(&quot;night&quot;)</span></code>): subject and highlight re-stepped into the dark lightness band, a danger colour apart from every category, pale ink, and washes for bands and fills. <code class="docutils literal notranslate"><span class="pre">Palette.wash</span></code> mixes towards the background, <code class="docutils literal notranslate"><span class="pre">Palette.dark</span></code> says whether it is dark, <code class="docutils literal notranslate"><span class="pre">Palette.readable</span></code> lightens text on a dark surface, and <code class="docutils literal notranslate"><span class="pre">colour.lighten_to_contrast</span></code> is the counterpart of <code class="docutils literal notranslate"><span class="pre">darken_to_contrast</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pw.significance</span></code>: a matrix of pairwise tests where a tile is blue when the row method is significantly better, orange when significantly worse and light grey when the pair cannot be told apart, with the adjusted p-value printed on it; the diagonal is empty.</p></li>

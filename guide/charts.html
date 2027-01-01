@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Charts &#8212; pweza</title>
+    <title>The chart contract &#8212; pweza</title>
   
   
   
@@ -61,7 +61,7 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Forecast figures" href="forecast-figures.html" />
+    <link rel="next" title="Tables" href="tables.html" />
     <link rel="prev" title="Style and palette" href="style.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -168,6 +168,20 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../gallery.html">
     Gallery
   </a>
@@ -180,20 +194,30 @@
   </a>
 </li>
 
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../changelog.html">
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
     Changelog
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
     Contributing
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -329,6 +353,20 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../gallery.html">
     Gallery
   </a>
@@ -437,8 +475,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="engines.html">Engines</a></li>
 <li class="toctree-l1"><a class="reference internal" href="style.html">Style and palette</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Charts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="forecast-figures.html">Forecast figures</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">The chart contract</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tables.html">Tables</a></li>
 <li class="toctree-l1"><a class="reference internal" href="diagrams.html">Diagrams</a></li>
 <li class="toctree-l1"><a class="reference internal" href="colour.html">Colour and accessibility</a></li>
@@ -486,7 +523,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Guide</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Charts</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The chart contract</span></li>
   </ul>
 </nav>
 </div>
@@ -503,8 +540,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="charts">
-<h1>Charts<a class="headerlink" href="#charts" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="the-chart-contract">
+<h1>The chart contract<a class="headerlink" href="#the-chart-contract" title="Link to this heading">#</a></h1>
 <p>Every chart has the same contract: a frame, the names of its columns, and keyword options.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">chart</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </pre></div>
@@ -541,11 +578,12 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.strip</span></code></p></td>
 <td><p>each observation as a dot, with the mean</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code>, <code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Every chart, with the question it answers and an example, is on the <a class="reference internal" href="../charts/index.html"><span class="std std-doc">chart pages</span></a>; this page holds what they share.</p>
 <section id="rules-the-charts-keep">
 <h2>Rules the charts keep<a class="headerlink" href="#rules-the-charts-keep" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -557,66 +595,6 @@ every run.</p></li>
 <li><p><strong>No domain objects.</strong> A chart knows frames and columns, not feeders or forecasts; the gallery uses power-system
 data only as an example.</p></li>
 </ul>
-</section>
-<section id="the-line-chart">
-<h2>The line chart<a class="headerlink" href="#the-line-chart" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.line</span></code> keeps the standard rules for a line plot, so a figure needs no per-chart styling. Each option below is shown on the same feeder day.</p>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A forecast drawn as one heavy blue line with two lighter lines" class="pw-figure" src="../_images/line-subject.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="The forecast as a heavy line, persistence dashed and observations as hollow markers" class="pw-figure" src="../_images/line-dashed-points.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="The forecast with a shaded interval around it" class="pw-figure" src="../_images/line-interval.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="The forecast with a dotted reference level" class="pw-figure" src="../_images/line-reference.svg" />
-</div>
-</div>
-</div>
-<ul class="simple">
-<li><p><strong>One subject.</strong> The series named by <code class="docutils literal notranslate"><span class="pre">subject</span></code> (the first when omitted) is the heavy line in the subject colour; the others are lighter. Above: <code class="docutils literal notranslate"><span class="pre">subject=&quot;forecast&quot;</span></code>.</p></li>
-<li><p><strong>Dashes and markers.</strong> A second series of the same role is <code class="docutils literal notranslate"><span class="pre">dashed=[&quot;persistence&quot;]</span></code>; observations are small hollow markers, <code class="docutils literal notranslate"><span class="pre">points=[&quot;observed&quot;]</span></code>.</p></li>
-<li><p><strong>A band</strong> from <code class="docutils literal notranslate"><span class="pre">lower=</span></code> and <code class="docutils literal notranslate"><span class="pre">upper=</span></code>, and a dotted <code class="docutils literal notranslate"><span class="pre">reference=</span></code> level.</p></li>
-</ul>
-<p>The rules the line chart keeps:</p>
-<ul class="simple">
-<li><p><strong>One subject.</strong> The series named by <code class="docutils literal notranslate"><span class="pre">subject</span></code> (the first when omitted) is the heavy line in the subject colour;
-the others are lighter. A second series of the same role is drawn dashed (<code class="docutils literal notranslate"><span class="pre">dashed=[&quot;persistence&quot;]</span></code>), never as a
-lighter blue line.</p></li>
-<li><p><strong>Observations are small hollow markers</strong> (<code class="docutils literal notranslate"><span class="pre">points=[&quot;observed&quot;]</span></code>), not a line.</p></li>
-<li><p><strong>A dotted reference</strong> (<code class="docutils literal notranslate"><span class="pre">reference=0.9</span></code> or a list) marks a nominal level, zero or a record mean.</p></li>
-<li><p><strong>Round limits.</strong> The vertical axis runs between round numbers with about four ticks and always holds the data
-and the band; <code class="docutils literal notranslate"><span class="pre">from_zero=True</span></code> suits an error or a width and <code class="docutils literal notranslate"><span class="pre">unit_interval=True</span></code> a rate. The rule is
-<code class="docutils literal notranslate"><span class="pre">pweza.axes.nice_limits</span></code>.</p></li>
-<li><p><strong>A plot area of 2:1</strong> at every size.</p></li>
-<li><p><strong>One legend row below the axis</strong> whose keys show the colour, dash and weight of each series.</p></li>
-<li><p><strong>Direct labels</strong> (<code class="docutils literal notranslate"><span class="pre">label_ends=True</span></code>, with <code class="docutils literal notranslate"><span class="pre">by</span></code>): each line is named at its last point, in ink that reads on the
-white background (a light or orange colour is darkened to 4.5:1) with a halo of the background, so a label stays
-legible where it meets a line. Labels that would touch are moved apart about their mean, the axis widens on the
-right to hold the longest name, and the vertical limits widen if a label had to move outside them. The ocean preset
-keeps the legend row as well; pass <code class="docutils literal notranslate"><span class="pre">legend=False</span></code> when the labels name the lines and the row would repeat them.</p></li>
-</ul>
-<p>Direct labels name each line at its end, so the legend row can be dropped:</p>
-<img alt="Two lines named at their right ends" class="pw-figure" src="../_images/line-labelled-letsplot.svg" />
-<p>All the options combine:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
-    <span class="n">day</span><span class="p">,</span>
-    <span class="s2">"hour"</span><span class="p">,</span>
-    <span class="s2">"load"</span><span class="p">,</span>
-    <span class="n">by</span><span class="o">=</span><span class="s2">"series"</span><span class="p">,</span>
-    <span class="n">subject</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
-    <span class="n">points</span><span class="o">=</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">],</span>
-    <span class="n">dashed</span><span class="o">=</span><span class="p">[</span><span class="s2">"persistence"</span><span class="p">],</span>
-    <span class="n">reference</span><span class="o">=</span><span class="mf">55.0</span><span class="p">,</span>
-    <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
-    <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
 </section>
 <section id="sizes-aspect-and-type">
 <h2>Sizes, aspect and type<a class="headerlink" href="#sizes-aspect-and-type" title="Link to this heading">#</a></h2>
@@ -690,109 +668,6 @@ their own margins, so there it holds to within about 6 % on lets-plot and 15 % o
 <code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;forecast.svg&quot;,</span> <span class="pre">alt=&quot;...&quot;)</span></code> writes the text into the SVG as its <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, which
 screen readers announce; the caption stays in the page.</p>
 </section>
-<section id="heatmap-scales-and-numbers">
-<h2>Heatmap scales and numbers<a class="headerlink" href="#heatmap-scales-and-numbers" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">scale</span></code> names the colour scale, and each scale is built from the palette’s roles (<code class="docutils literal notranslate"><span class="pre">palette.scale(name)</span></code>):</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Scale</p></th>
-<th class="head"><p>Use it for</p></th>
-<th class="head"><p>Runs from</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;sequential&quot;</span></code> (default)</p></td>
-<td><p>a magnitude: an error, a count</p></td>
-<td><p>a pale tint of the subject to the subject</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;diverging&quot;</span></code></p></td>
-<td><p>a signed quantity, such as a change from a baseline</p></td>
-<td><p>subject, white at 0, highlight</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;worst_best&quot;</span></code></p></td>
-<td><p>a score where one end is better</p></td>
-<td><p>pale highlight, white, pale subject, subject</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;coverage&quot;</span></code></p></td>
-<td><p>coverage below, at and above its nominal level</p></td>
-<td><p>danger, white, subject</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The four scales on small synthetic scores:</p>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A sequential heatmap of skill" class="pw-figure" src="../_images/scale-sequential.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A diverging heatmap of a change in skill" class="pw-figure" src="../_images/scale-diverging.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A coverage heatmap centred on the nominal level" class="pw-figure" src="../_images/scale-coverage.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A worst-to-best heatmap of skill" class="pw-figure" src="../_images/scale-worst-best.svg" />
-</div>
-</div>
-</div>
-<p>A scale with a centre is symmetric about it, so equal distances above and below read as equally strong: a diverging
-scale is centred on 0, and <code class="docutils literal notranslate"><span class="pre">centre=0.9</span></code> centres a coverage scale on the nominal level. <code class="docutils literal notranslate"><span class="pre">worst_best</span></code> is not told
-apart by lightness alone, so print the values (<code class="docutils literal notranslate"><span class="pre">decimals</span></code> is on by default).</p>
-<p>Each number is drawn in ink or white, whichever has the higher contrast with its own tile, computed from the colour
-the reader sees there rather than from the position in the value range. The numbers use the style’s <code class="docutils literal notranslate"><span class="pre">label_size</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">change</span><span class="p">,</span> <span class="s2">"horizon"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"diverging"</span><span class="p">)</span>
-<span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">coverage</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"coverage"</span><span class="p">,</span> <span class="n">centre</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="change-against-a-reference">
-<h2>Change against a reference<a class="headerlink" href="#change-against-a-reference" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.change_bars(frame,</span> <span class="pre">&quot;model&quot;,</span> <span class="pre">&quot;change&quot;,</span> <span class="pre">subject=&quot;Proposed&quot;,</span> <span class="pre">reference=&quot;persistence&quot;)</span></code> compares many models with
-one reference on one measure. Each row is a horizontal bar from zero, which is the reference, for its change as a
-fraction (<code class="docutils literal notranslate"><span class="pre">-0.25</span></code> is a quarter lower); rows run best first, the subject is blue and a little thicker, a bar on the
-worse side of zero is orange, and the rest are grey. The value is printed at the bar end with a true minus sign, in whole percent from 1% up, so the axis is left out
-(pass <code class="docutils literal notranslate"><span class="pre">axis=True</span></code> to draw it) and the name of the reference sits above the zero line. The honest finding, a model
-that is no better than the reference, stands out in orange. Pass <code class="docutils literal notranslate"><span class="pre">lower_is_better=False</span></code> for a score where a rise is the good side.</p>
-<img alt="Horizontal bars of the change in error against a reference for six models, the proposed one in blue" class="pw-figure" src="../_images/change-bars.svg" />
-</section>
-<section id="calibration-charts">
-<h2>Calibration charts<a class="headerlink" href="#calibration-charts" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pw.coverage</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.pit_ecdf</span></code> show whether a probabilistic forecast is calibrated, each against the range that
-chance alone allows.</p>
-<img alt="Observed coverage by hour for two models against a band around the nominal level" class="pw-figure" src="../_images/coverage-by-hour.svg" />
-<p><code class="docutils literal notranslate"><span class="pre">pw.coverage(frame,</span> <span class="pre">&quot;hour&quot;,</span> <span class="pre">&quot;coverage&quot;,</span> <span class="pre">&quot;count&quot;,</span> <span class="pre">0.9,</span> <span class="pre">by=&quot;model&quot;)</span></code> draws the observed coverage of an interval
-with nominal level 0.9 for each hour, a dotted line at the nominal level and a band of plus and minus 1.96
-standard deviations, <code class="docutils literal notranslate"><span class="pre">sqrt(0.9</span> <span class="pre">*</span> <span class="pre">0.1</span> <span class="pre">/</span> <span class="pre">n)</span></code>, computed from the number of outcomes behind each hour. A point that rests
-on few outcomes has a wide band, so an hour with few outcomes is not read as miscalibrated on noise.</p>
-<img alt="The ECDF of PIT values minus the uniform distribution for three forecasts, inside a simultaneous band" class="pw-figure" src="../_images/pit-ecdf.svg" />
-<p><code class="docutils literal notranslate"><span class="pre">pw.pit_ecdf(values,</span> <span class="pre">&quot;pit&quot;,</span> <span class="pre">by=&quot;forecast&quot;)</span></code> draws the empirical distribution of the probability integral transform
-minus the uniform one. The band holds a uniform sample of the same size inside it at every point at once with
-probability <code class="docutils literal notranslate"><span class="pre">level</span></code> (0.95), found by simulation with a fixed seed, so a curve that leaves it is not uniform. A curve
-below zero on the left and above it on the right, as for the too wide forecast, means values bunch in the middle, so
-the forecast distribution is too wide; the opposite shape means it is too narrow.</p>
-</section>
-<section id="other-charts">
-<h2>Other charts<a class="headerlink" href="#other-charts" title="Link to this heading">#</a></h2>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A grouped bar chart of error by model" class="pw-figure" src="../_images/bar-letsplot.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A dumbbell chart of CRPS before and after a method" class="pw-figure" src="../_images/dumbbell-letsplot.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A strip chart of fold errors by model" class="pw-figure" src="../_images/strip-letsplot.svg" />
-</div>
-<div class="sd-col sd-d-flex-column docutils">
-<img alt="A heatmap of skill over persistence by model and horizon" class="pw-figure" src="../_images/heatmap-letsplot.svg" />
-</div>
-</div>
-</div>
-<p>See the <a class="reference internal" href="../gallery.html"><span class="std std-doc">gallery</span></a> for each chart on each engine.</p>
-</section>
 </section>
 
 
@@ -815,11 +690,11 @@ the forecast distribution is too wide; the opposite shape means it is too narrow
       </div>
     </a>
     <a class="right-next"
-       href="forecast-figures.html"
+       href="tables.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Forecast figures</p>
+        <p class="prev-next-title">Tables</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -843,13 +718,8 @@ the forecast distribution is too wide; the opposite shape means it is too narrow
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-the-charts-keep">Rules the charts keep</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-line-chart">The line chart</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sizes-aspect-and-type">Sizes, aspect and type</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-scales-and-numbers">Heatmap scales and numbers</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#change-against-a-reference">Change against a reference</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calibration-charts">Calibration charts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-charts">Other charts</a></li>
 </ul>
   </nav></div>
 
