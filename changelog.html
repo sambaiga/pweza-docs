@@ -518,6 +518,7 @@
 <section id="changed">
 <h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pweza.diagrams.builders</span></code> (531 lines) is split by family into <code class="docutils literal notranslate"><span class="pre">sequences</span></code>, <code class="docutils literal notranslate"><span class="pre">comparisons</span></code>, <code class="docutils literal notranslate"><span class="pre">measures</span></code> and <code class="docutils literal notranslate"><span class="pre">rendering</span></code>; <code class="docutils literal notranslate"><span class="pre">pw.flow</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.timeline</span></code> and the other builders are imported as before. The table test no longer fails when the random table id spells “nan”.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tests/unit/test_mirror.py</span></code> fails when a new module has no test module at its mirrored path; the modules that predate the rule are listed and the list may only shrink.</p></li>
 <li><p>The plot-area aspect is now tested on every engine by measuring rendered files: matplotlib within 2 %, lets-plot within 6 %, plotnine within 15 % (it reached 13 % with a legend and a title). The guides state these figures instead of “a few per cent”.</p></li>
 <li><p>The gallery shows direct end labels and a diverging heatmap on every engine.</p></li>

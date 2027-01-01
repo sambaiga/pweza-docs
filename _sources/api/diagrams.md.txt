@@ -1,15 +1,15 @@
 # Diagrams
 
 ```{eval-rst}
-.. autofunction:: pweza.diagrams.builders.flow
-.. autofunction:: pweza.diagrams.builders.stack
-.. autofunction:: pweza.diagrams.builders.procedure
-.. autofunction:: pweza.diagrams.builders.flowchart
-.. autofunction:: pweza.diagrams.builders.contrast
-.. autofunction:: pweza.diagrams.builders.lanes
-.. autofunction:: pweza.diagrams.builders.timeline
-.. autofunction:: pweza.diagrams.builders.nested
-.. autofunction:: pweza.diagrams.builders.gauge
+.. autofunction:: pweza.diagrams.sequences.flow
+.. autofunction:: pweza.diagrams.sequences.stack
+.. autofunction:: pweza.diagrams.sequences.procedure
+.. autofunction:: pweza.diagrams.sequences.flowchart
+.. autofunction:: pweza.diagrams.comparisons.contrast
+.. autofunction:: pweza.diagrams.comparisons.lanes
+.. autofunction:: pweza.diagrams.measures.timeline
+.. autofunction:: pweza.diagrams.comparisons.nested
+.. autofunction:: pweza.diagrams.measures.gauge
 .. autofunction:: pweza.diagrams.sheet.canvas
 .. autoclass:: pweza.diagrams.sheet.Canvas
    :members:
