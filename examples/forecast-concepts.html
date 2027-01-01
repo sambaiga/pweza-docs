@@ -693,6 +693,27 @@ to plan for.</p>
 </div>
 <img alt="Five icons on a ground line from a supplier to shoppers with goods arrows labelled lead time below and order arrows above, each order with a dot, a heading and a unit" class="pw-figure" src="../_images/diagram-supply-chain.svg" />
 </section>
+<section id="the-horizon-of-a-forecast">
+<h2>The horizon of a forecast<a class="headerlink" href="#the-horizon-of-a-forecast" title="Link to this heading">#</a></h2>
+<p>The horizon sets the decision a forecast serves. <code class="docutils literal notranslate"><span class="pre">pw.horizons</span></code> draws the horizons along a line of time that ends in an
+arrow, each a ringed icon with its name and its use: replenishment over weeks, materials and production over months,
+and the assortment and the capacity over years. The longer the horizon, the less the forecast can be checked against
+the outcome before the decision is taken.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Term</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">horizons</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Term</span><span class="p">(</span><span class="s2">"Short term"</span><span class="p">,</span> <span class="s2">"Weeks: replenishment"</span><span class="p">,</span> <span class="s2">"truck"</span><span class="p">),</span>
+        <span class="n">Term</span><span class="p">(</span><span class="s2">"Medium term"</span><span class="p">,</span> <span class="s2">"Months: materials and production"</span><span class="p">,</span> <span class="s2">"gear"</span><span class="p">),</span>
+        <span class="n">Term</span><span class="p">(</span><span class="s2">"Long term"</span><span class="p">,</span> <span class="s2">"Years: assortment and capacity"</span><span class="p">,</span> <span class="s2">"building"</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Horizon of the forecast"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">6.5</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A line of time ending in an arrow with three ringed icons, a truck for the short term in weeks, a gear for the medium term in months and a building for the long term in years, each with its use written under it" class="pw-figure" src="../_images/diagram-horizons.svg" />
+</section>
 </section>
 
 
@@ -747,6 +768,7 @@ to plan for.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-and-recursive-forecasting">Direct and recursive forecasting</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-low-voltage-feeder">A low-voltage feeder</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-retail-supply-chain">A retail supply chain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-horizon-of-a-forecast">The horizon of a forecast</a></li>
 </ul>
   </nav></div>
 

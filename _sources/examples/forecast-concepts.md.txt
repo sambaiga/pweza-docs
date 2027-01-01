@@ -185,3 +185,29 @@ pw.chain(
 :alt: Five icons on a ground line from a supplier to shoppers with goods arrows labelled lead time below and order arrows above, each order with a dot, a heading and a unit
 :class: pw-figure
 ```
+
+## The horizon of a forecast
+
+The horizon sets the decision a forecast serves. `pw.horizons` draws the horizons along a line of time that ends in an
+arrow, each a ringed icon with its name and its use: replenishment over weeks, materials and production over months,
+and the assortment and the capacity over years. The longer the horizon, the less the forecast can be checked against
+the outcome before the decision is taken.
+
+```python
+from pweza.diagrams import Term
+
+pw.horizons(
+    [
+        Term("Short term", "Weeks: replenishment", "truck"),
+        Term("Medium term", "Months: materials and production", "gear"),
+        Term("Long term", "Years: assortment and capacity", "building"),
+    ],
+    title="Horizon of the forecast",
+    width=6.5,
+)
+```
+
+```{image} ../_static/guide/diagram-horizons.svg
+:alt: A line of time ending in an arrow with three ringed icons, a truck for the short term in weeks, a gear for the medium term in months and a building for the long term in years, each with its use written under it
+:class: pw-figure
+```
