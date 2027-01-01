@@ -751,9 +751,9 @@ the reader sees there rather than from the position in the value range. The numb
 <p><code class="docutils literal notranslate"><span class="pre">pw.change_bars(frame,</span> <span class="pre">&quot;model&quot;,</span> <span class="pre">&quot;change&quot;,</span> <span class="pre">subject=&quot;Proposed&quot;,</span> <span class="pre">reference=&quot;persistence&quot;)</span></code> compares many models with
 one reference on one measure. Each row is a horizontal bar from zero, which is the reference, for its change as a
 fraction (<code class="docutils literal notranslate"><span class="pre">-0.25</span></code> is a quarter lower); rows run best first, the subject is blue and a little thicker, a bar on the
-worse side of zero is orange, and the rest are grey. The value is printed at the bar end with a true minus sign, so
-the axis needs no reading, and the honest finding, a model that is no better than the reference, stands out in
-orange. Pass <code class="docutils literal notranslate"><span class="pre">lower_is_better=False</span></code> for a score where a rise is the good side.</p>
+worse side of zero is orange, and the rest are grey. The value is printed at the bar end with a true minus sign, in whole percent from 1% up, so the axis is left out
+(pass <code class="docutils literal notranslate"><span class="pre">axis=True</span></code> to draw it) and the name of the reference sits above the zero line. The honest finding, a model
+that is no better than the reference, stands out in orange. Pass <code class="docutils literal notranslate"><span class="pre">lower_is_better=False</span></code> for a score where a rise is the good side.</p>
 <img alt="Horizontal bars of the change in error against a reference for six models, the proposed one in blue" class="pw-figure" src="../_images/change-bars.svg" />
 </section>
 <section id="calibration-charts">

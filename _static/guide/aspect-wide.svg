@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="223.8235pt" height="118.250333pt" viewBox="0 0 223.8235 118.250333" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="228.836pt" height="118.250333pt" viewBox="0 0 228.836 118.250333" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2027-01-01T09:00:03.807349</dc:date>
+    <dc:date>2027-01-01T09:23:56.734286</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -22,8 +22,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 118.250333 
-L 223.8235 118.250333 
-L 223.8235 0 
+L 228.836 118.250333 
+L 228.836 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
@@ -42,7 +42,7 @@ z
      <g id="line2d_1"/>
      <g id="text_1">
       <!-- 0 -->
-      <g style="fill: #6b7280" transform="translate(41.213443 95.386333) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(40.946195 95.386333) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2db" d="M 2208 4813 
 Q 2586 4813 2909 4656 
@@ -86,7 +86,7 @@ z
      <g id="line2d_2"/>
      <g id="text_2">
       <!-- 5 -->
-      <g style="fill: #6b7280" transform="translate(77.096104 95.386333) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(75.666906 95.386333) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2e0" d="M 3482 4749 
 Q 3546 4749 3565 4729 
@@ -144,7 +144,7 @@ z
      <g id="line2d_3"/>
      <g id="text_3">
       <!-- 10 -->
-      <g style="fill: #6b7280" transform="translate(110.847514 95.386333) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(108.256367 95.386333) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2dc" d="M 2637 486 
 Q 2707 486 2707 422 
@@ -185,7 +185,7 @@ z
      <g id="line2d_4"/>
      <g id="text_4">
       <!-- 15 -->
-      <g style="fill: #6b7280" transform="translate(146.730175 95.386333) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(142.977078 95.386333) scale(0.08 -0.08)">
        <use xlink:href="#LibreFranklin-Regular-2dc"/>
        <use xlink:href="#LibreFranklin-Regular-2e0" transform="translate(46.5 0)"/>
       </g>
@@ -195,7 +195,7 @@ z
      <g id="line2d_5"/>
      <g id="text_5">
       <!-- 20 -->
-      <g style="fill: #6b7280" transform="translate(181.805335 95.386333) scale(0.08 -0.08)">
+      <g style="fill: #6b7280" transform="translate(176.890289 95.386333) scale(0.08 -0.08)">
        <defs>
         <path id="LibreFranklin-Regular-2dd" d="M 1850 1990 
 Q 2118 2246 2304 2448 
@@ -245,7 +245,17 @@ z
       </g>
      </g>
     </g>
-    <g id="text_6">
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <!-- 25 -->
+      <g style="fill: #6b7280" transform="translate(211.611 95.386333) scale(0.08 -0.08)">
+       <use xlink:href="#LibreFranklin-Regular-2dd"/>
+       <use xlink:href="#LibreFranklin-Regular-2e0" transform="translate(59.90625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_7">
      <!-- Hour -->
      <g style="fill: #1e293b" transform="translate(116.999125 109.082333) scale(0.08 -0.08)">
       <defs>
@@ -376,8 +386,8 @@ z
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_6"/>
-     <g id="text_7">
+     <g id="line2d_7"/>
+     <g id="text_8">
       <!-- 30 -->
       <g style="fill: #6b7280" transform="translate(21.11225 87.522333) scale(0.08 -0.08)">
        <defs>
@@ -441,8 +451,8 @@ z
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_7"/>
-     <g id="text_8">
+     <g id="line2d_8"/>
+     <g id="text_9">
       <!-- 40 -->
       <g style="fill: #6b7280" transform="translate(21.04725 75.463667) scale(0.08 -0.08)">
        <defs>
@@ -490,8 +500,8 @@ z
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_8"/>
-     <g id="text_9">
+     <g id="line2d_9"/>
+     <g id="text_10">
       <!-- 50 -->
       <g style="fill: #6b7280" transform="translate(21.00725 63.405) scale(0.08 -0.08)">
        <use xlink:href="#LibreFranklin-Regular-2e0"/>
@@ -500,8 +510,8 @@ z
      </g>
     </g>
     <g id="ytick_4">
-     <g id="line2d_9"/>
-     <g id="text_10">
+     <g id="line2d_10"/>
+     <g id="text_11">
       <!-- 60 -->
       <g style="fill: #6b7280" transform="translate(20.95225 51.346333) scale(0.08 -0.08)">
        <defs>
@@ -564,8 +574,8 @@ z
      </g>
     </g>
     <g id="ytick_5">
-     <g id="line2d_10"/>
-     <g id="text_11">
+     <g id="line2d_11"/>
+     <g id="text_12">
       <!-- 70 -->
       <g style="fill: #6b7280" transform="translate(21.44725 39.287667) scale(0.08 -0.08)">
        <defs>
@@ -603,8 +613,8 @@ z
      </g>
     </g>
     <g id="ytick_6">
-     <g id="line2d_11"/>
-     <g id="text_12">
+     <g id="line2d_12"/>
+     <g id="text_13">
       <!-- 80 -->
       <g style="fill: #6b7280" transform="translate(20.896 27.229) scale(0.08 -0.08)">
        <defs>
@@ -671,7 +681,7 @@ z
       </g>
      </g>
     </g>
-    <g id="text_13">
+    <g id="text_14">
      <!-- Net load (kW) -->
      <g style="fill: #1e293b" transform="translate(14.928 78.740417) rotate(-90) scale(0.08 -0.08)">
       <defs>
@@ -1026,32 +1036,32 @@ z
      </g>
     </g>
    </g>
-   <g id="line2d_12">
-    <path d="M 43.965318 78.834867 
-L 51.114725 78.095266 
-L 58.264132 75.926868 
-L 65.41354 72.477444 
-L 72.562947 67.982067 
-L 79.712354 62.747089 
-L 86.861761 57.129267 
-L 94.011168 51.511444 
-L 101.160575 46.276467 
-L 108.309982 41.78109 
-L 115.459389 38.331666 
-L 122.608796 36.163267 
-L 129.758204 35.423667 
-L 136.907611 36.163267 
-L 144.057018 38.331666 
-L 151.206425 41.78109 
-L 158.355832 46.276467 
-L 165.505239 51.511444 
-L 172.654646 57.129267 
-L 179.804053 62.747089 
-L 186.95346 67.982067 
-L 194.102868 72.477444 
-L 201.252275 75.926868 
-L 208.401682 78.095266 
-" clip-path="url(#p3616a7735c)" style="fill: none; stroke: #0369a1; stroke-width: 1.7; stroke-linecap: round"/>
+   <g id="line2d_13">
+    <path d="M 43.69807 78.834867 
+L 50.615087 78.095266 
+L 57.532104 75.926868 
+L 64.449121 72.477444 
+L 71.366139 67.982067 
+L 78.283156 62.747089 
+L 85.200173 57.129267 
+L 92.11719 51.511444 
+L 99.034207 46.276467 
+L 105.951225 41.78109 
+L 112.868242 38.331666 
+L 119.785259 36.163267 
+L 126.702276 35.423667 
+L 133.619293 36.163267 
+L 140.536311 38.331666 
+L 147.453328 41.78109 
+L 154.370345 46.276467 
+L 161.287362 51.511444 
+L 168.20438 57.129267 
+L 175.121397 62.747089 
+L 182.038414 67.982067 
+L 188.955431 72.477444 
+L 195.872448 75.926868 
+L 202.789466 78.095266 
+" clip-path="url(#p24ebe042b0)" style="fill: none; stroke: #0369a1; stroke-width: 1.7; stroke-linecap: round"/>
    </g>
    <g id="patch_3">
     <path d="M 35.7435 83.658333 
@@ -1063,7 +1073,7 @@ L 35.7435 23.365
 L 216.6235 83.658333 
 " style="fill: none; stroke: #ced4da; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_14">
+   <g id="text_15">
     <!-- Aspect 3, wider -->
     <g style="fill: #1e293b" transform="translate(35.7435 17.365) scale(0.095 -0.095)">
      <defs>
@@ -1395,7 +1405,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p3616a7735c">
+  <clipPath id="p24ebe042b0">
    <rect x="35.7435" y="23.365" width="180.88" height="60.293333"/>
   </clipPath>
  </defs>

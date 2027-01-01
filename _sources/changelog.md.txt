@@ -7,6 +7,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `ticks=` on `pw.line` for the horizontal axis (`range(0, 25, 6)` for the hours of a day), and whole-number ticks by default for whole-number data. `integer_ticks` and `horizontal_ticks` in `pweza.axes`.
+- `pw.change_bars` leaves the axis out by default and names the reference above the zero line (`axis=True` draws the axis), keeps room only on the side that has a bar, and prints whole percent from 1% up.
 - Presets are named `ocean` (default), `pweza` and `journal`; the constants are `OCEAN`, `OCEAN_STYLE` and `JOURNAL_STYLE`.
 - `pw.change_bars`: one horizontal bar for each model from zero (the reference) for its change, best first, the subject in the subject colour, a worse-than-reference bar in the highlight colour, and the value printed at the bar end with a true minus sign.
 - `pw.coverage` (observed coverage against a binomial band computed from each point's count) and `pw.pit_ecdf` (the ECDF of PIT values minus the uniform one, inside a simultaneous band), with their computation in `pweza.calibration`. In the matplotlib line chart a series without a band no longer draws an empty band.
