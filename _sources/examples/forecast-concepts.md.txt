@@ -10,36 +10,35 @@ come from, a low-voltage feeder and a retail supply chain, as chains of sites wi
 ## A hierarchy that adds up
 
 `pw.tree` draws a hierarchy from the top, with each parent centred over its children. It shows that the load of a
-substation is the sum of the loads of its feeders, and the load of a feeder the sum of its houses. The node to notice
-takes the highlight role.
+substation is the sum of the loads of its transformers, and the load of a transformer the sum of its customers. A node
+with an `icon` is drawn as a disc, ringed for a parent and solid for a leaf, and `levels` names each level at the left.
 
 ```python
 from pweza.diagrams import Node
 
+houses = [Node(f"House {n}", icon="house") for n in range(1, 5)]
 pw.tree(
     Node(
         "Substation",
         (
-            Node("Feeder A", (Node("House 1"), Node("House 2"))),
-            Node(
-                "Feeder B",
-                (Node("House 3"), Node("House 4"), Node("House 5")),
-            ),
+            Node("Transformer A", tuple(houses[:2]), icon="plug"),
+            Node("Transformer B", tuple(houses[2:]), icon="plug"),
         ),
-        "highlight",
+        icon="lightning-charge",
     ),
-    title="Each level adds up to the level above",
+    levels=("Substation", "Transformer", "Customer"),
+    title="Each node sums the nodes below",
     width=6.0,
 )
 ```
 
 ```{image} ../_static/guide/diagram-hierarchy.svg
-:alt: A tree with a substation in orange at the top, two feeders below it and five houses at the bottom, each parent centred over its children
+:alt: A tree of icon discs with the levels named at the left, a substation at the top, two transformers below it and four houses at the bottom, each parent centred over its children
 :class: pw-figure
 ```
 
 A tree holds at most eight leaves and four levels, so that the names stay legible at the width of a page; group the
-rest into one node.
+rest into one node. A node without an icon is a block that carries its own name.
 
 ## What is known at the origin
 
@@ -65,26 +64,26 @@ pw.information(
 ## Direct and recursive forecasting
 
 `pw.strategy` draws how a forecast several steps ahead is produced. The direct strategy fits one model for each
-horizon, and every model reads the same history.
+horizon: every span starts at the forecast origin, so the error of one horizon does not enter another.
 
 ```python
 pw.strategy("direct", horizons=3, width=5.0)
 ```
 
 ```{image} ../_static/guide/diagram-direct.svg
-:alt: A tall history block in blue joined to three model blocks in light blue, each joined to a forecast block in orange for one, two and three steps ahead
+:alt: A load series observed up to a clock marking the forecast origin, then three forecasts in blue that follow the outcome, with three spans below that each start at the origin and end at a gear
 :class: pw-figure
 ```
 
 The recursive strategy fits one model and uses it repeatedly: each forecast is fed back as an input for the next
-step, so an error at the first step is carried into every later one, which the arrows in orange trace.
+step, so an error at the first step is carried into every later one and the forecast drifts from the outcome, as the shaded gap shows.
 
 ```python
 pw.strategy("recursive", horizons=3, width=5.0)
 ```
 
 ```{image} ../_static/guide/diagram-recursive.svg
-:alt: Three rows of history, one model and a forecast, with orange arrows carrying each forecast down into the history of the next row
+:alt: A load series observed up to a clock marking the forecast origin, then three forecasts in blue that drift above the outcome with the gap shaded and labelled error accumulates, and a row of hops below that each start from the previous forecast
 :class: pw-figure
 ```
 

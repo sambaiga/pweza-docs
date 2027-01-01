@@ -43,6 +43,8 @@
    :members:
 .. automodule:: pweza.diagrams.strategies
    :members:
+.. automodule:: pweza.diagrams.trajectories
+   :members:
 .. automodule:: pweza.diagrams.chains
    :members:
 .. automodule:: pweza.diagrams.dials

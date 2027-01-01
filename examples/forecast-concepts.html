@@ -549,30 +549,29 @@ come from, a low-voltage feeder and a retail supply chain, as chains of sites wi
 <section id="a-hierarchy-that-adds-up">
 <h2>A hierarchy that adds up<a class="headerlink" href="#a-hierarchy-that-adds-up" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.tree</span></code> draws a hierarchy from the top, with each parent centred over its children. It shows that the load of a
-substation is the sum of the loads of its feeders, and the load of a feeder the sum of its houses. The node to notice
-takes the highlight role.</p>
+substation is the sum of the loads of its transformers, and the load of a transformer the sum of its customers. A node
+with an <code class="docutils literal notranslate"><span class="pre">icon</span></code> is drawn as a disc, ringed for a parent and solid for a leaf, and <code class="docutils literal notranslate"><span class="pre">levels</span></code> names each level at the left.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
 
+<span class="n">houses</span> <span class="o">=</span> <span class="p">[</span><span class="n">Node</span><span class="p">(</span><span class="sa">f</span><span class="s2">"House </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"house"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
 <span class="n">pw</span><span class="o">.</span><span class="n">tree</span><span class="p">(</span>
     <span class="n">Node</span><span class="p">(</span>
         <span class="s2">"Substation"</span><span class="p">,</span>
         <span class="p">(</span>
-            <span class="n">Node</span><span class="p">(</span><span class="s2">"Feeder A"</span><span class="p">,</span> <span class="p">(</span><span class="n">Node</span><span class="p">(</span><span class="s2">"House 1"</span><span class="p">),</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"House 2"</span><span class="p">))),</span>
-            <span class="n">Node</span><span class="p">(</span>
-                <span class="s2">"Feeder B"</span><span class="p">,</span>
-                <span class="p">(</span><span class="n">Node</span><span class="p">(</span><span class="s2">"House 3"</span><span class="p">),</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"House 4"</span><span class="p">),</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"House 5"</span><span class="p">)),</span>
-            <span class="p">),</span>
+            <span class="n">Node</span><span class="p">(</span><span class="s2">"Transformer A"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">houses</span><span class="p">[:</span><span class="mi">2</span><span class="p">]),</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"plug"</span><span class="p">),</span>
+            <span class="n">Node</span><span class="p">(</span><span class="s2">"Transformer B"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">houses</span><span class="p">[</span><span class="mi">2</span><span class="p">:]),</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"plug"</span><span class="p">),</span>
         <span class="p">),</span>
-        <span class="s2">"highlight"</span><span class="p">,</span>
+        <span class="n">icon</span><span class="o">=</span><span class="s2">"lightning-charge"</span><span class="p">,</span>
     <span class="p">),</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">"Each level adds up to the level above"</span><span class="p">,</span>
+    <span class="n">levels</span><span class="o">=</span><span class="p">(</span><span class="s2">"Substation"</span><span class="p">,</span> <span class="s2">"Transformer"</span><span class="p">,</span> <span class="s2">"Customer"</span><span class="p">),</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Each node sums the nodes below"</span><span class="p">,</span>
     <span class="n">width</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A tree with a substation in orange at the top, two feeders below it and five houses at the bottom, each parent centred over its children" class="pw-figure" src="../_images/diagram-hierarchy.svg" />
+<img alt="A tree of icon discs with the levels named at the left, a substation at the top, two transformers below it and four houses at the bottom, each parent centred over its children" class="pw-figure" src="../_images/diagram-hierarchy.svg" />
 <p>A tree holds at most eight leaves and four levels, so that the names stay legible at the width of a page; group the
-rest into one node.</p>
+rest into one node. A node without an icon is a block that carries its own name.</p>
 </section>
 <section id="what-is-known-at-the-origin">
 <h2>What is known at the origin<a class="headerlink" href="#what-is-known-at-the-origin" title="Link to this heading">#</a></h2>
@@ -593,17 +592,17 @@ third segment leaks the future, so the diagram states which inputs a model may u
 <section id="direct-and-recursive-forecasting">
 <h2>Direct and recursive forecasting<a class="headerlink" href="#direct-and-recursive-forecasting" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.strategy</span></code> draws how a forecast several steps ahead is produced. The direct strategy fits one model for each
-horizon, and every model reads the same history.</p>
+horizon: every span starts at the forecast origin, so the error of one horizon does not enter another.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strategy</span><span class="p">(</span><span class="s2">"direct"</span><span class="p">,</span> <span class="n">horizons</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A tall history block in blue joined to three model blocks in light blue, each joined to a forecast block in orange for one, two and three steps ahead" class="pw-figure" src="../_images/diagram-direct.svg" />
+<img alt="A load series observed up to a clock marking the forecast origin, then three forecasts in blue that follow the outcome, with three spans below that each start at the origin and end at a gear" class="pw-figure" src="../_images/diagram-direct.svg" />
 <p>The recursive strategy fits one model and uses it repeatedly: each forecast is fed back as an input for the next
-step, so an error at the first step is carried into every later one, which the arrows in orange trace.</p>
+step, so an error at the first step is carried into every later one and the forecast drifts from the outcome, as the shaded gap shows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strategy</span><span class="p">(</span><span class="s2">"recursive"</span><span class="p">,</span> <span class="n">horizons</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Three rows of history, one model and a forecast, with orange arrows carrying each forecast down into the history of the next row" class="pw-figure" src="../_images/diagram-recursive.svg" />
+<img alt="A load series observed up to a clock marking the forecast origin, then three forecasts in blue that drift above the outcome with the gap shaded and labelled error accumulates, and a row of hops below that each start from the previous forecast" class="pw-figure" src="../_images/diagram-recursive.svg" />
 </section>
 <section id="a-low-voltage-feeder">
 <h2>A low-voltage feeder<a class="headerlink" href="#a-low-voltage-feeder" title="Link to this heading">#</a></h2>
