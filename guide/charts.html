@@ -531,7 +531,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code></p></td>
 <td><p>a value for each pair of categories</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">decimals</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decimals</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">centre</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pw.dumbbell</span></code></p></td>
 <td><p>two values per row joined by a line</p></td>
@@ -641,10 +641,45 @@ their own margins, so there it holds to within a few per cent.</p>
 <code class="docutils literal notranslate"><span class="pre">pw.save(figure,</span> <span class="pre">&quot;forecast.svg&quot;,</span> <span class="pre">alt=&quot;...&quot;)</span></code> writes the text into the SVG as its <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, which
 screen readers announce; the caption stays in the page.</p>
 </section>
-<section id="heatmap-numbers">
-<h2>Heatmap numbers<a class="headerlink" href="#heatmap-numbers" title="Link to this heading">#</a></h2>
-<p>Each number is drawn in ink on the paler half of the value range and in white on the darker half, so it
-reads on every tile.</p>
+<section id="heatmap-scales-and-numbers">
+<h2>Heatmap scales and numbers<a class="headerlink" href="#heatmap-scales-and-numbers" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">scale</span></code> names the colour scale, and each scale is built from the palette’s roles (<code class="docutils literal notranslate"><span class="pre">palette.scale(name)</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale</p></th>
+<th class="head"><p>Use it for</p></th>
+<th class="head"><p>Runs from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;sequential&quot;</span></code> (default)</p></td>
+<td><p>a magnitude: an error, a count</p></td>
+<td><p>a pale tint of the subject to the subject</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;diverging&quot;</span></code></p></td>
+<td><p>a signed quantity, such as a change from a baseline</p></td>
+<td><p>subject, white at 0, highlight</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;worst_best&quot;</span></code></p></td>
+<td><p>a score where one end is better</p></td>
+<td><p>pale highlight, white, pale subject, subject</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;coverage&quot;</span></code></p></td>
+<td><p>coverage below, at and above its nominal level</p></td>
+<td><p>danger, white, subject</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A scale with a centre is symmetric about it, so equal distances above and below read as equally strong: a diverging
+scale is centred on 0, and <code class="docutils literal notranslate"><span class="pre">centre=0.9</span></code> centres a coverage scale on the nominal level. <code class="docutils literal notranslate"><span class="pre">worst_best</span></code> is not told
+apart by lightness alone, so print the values (<code class="docutils literal notranslate"><span class="pre">decimals</span></code> is on by default).</p>
+<p>Each number is drawn in ink or white, whichever has the higher contrast with its own tile, computed from the colour
+the reader sees there rather than from the position in the value range. The numbers use the style’s <code class="docutils literal notranslate"><span class="pre">label_size</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">change</span><span class="p">,</span> <span class="s2">"horizon"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"diverging"</span><span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">coverage</span><span class="p">,</span> <span class="s2">"hour"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"coverage"</span><span class="p">,</span> <span class="n">centre</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>See the <a class="reference internal" href="../gallery.html"><span class="std std-doc">gallery</span></a> for each chart on each engine.</p>
 </section>
 </section>
@@ -700,7 +735,7 @@ reads on every tile.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-line-chart">The line chart</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sizes-aspect-and-type">Sizes, aspect and type</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titles-and-alt-text">Titles and alt text</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-numbers">Heatmap numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heatmap-scales-and-numbers">Heatmap scales and numbers</a></li>
 </ul>
   </nav></div>
 

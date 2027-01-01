@@ -767,6 +767,36 @@ returned unchanged. The background must be lighter than the colour will become.<
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="pweza.colour.sample">
+<span class="sig-prename descclassname"><span class="pre">pweza.colour.</span></span><span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colours</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">share</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.sample" title="Link to this definition">#</a></dt>
+<dd><p>The colour at a position along a scale whose anchors are spread evenly, mixed in OKLab.</p>
+<p>A tile of a heatmap is drawn by the engine from the same anchors, so this is the colour a reader sees there and
+the one a label on the tile must contrast with.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>colours</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span>) – The anchors of the scale, at least two.</p></li>
+<li><p><strong>share</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Position from 0 (first anchor) to 1 (last); values outside are clipped.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The colour as a hex string.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If fewer than two anchors are given.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span><span class="p">([</span><span class="s2">"#000000"</span><span class="p">,</span> <span class="s2">"#FFFFFF"</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">sample</span><span class="p">([</span><span class="s2">"#000000"</span><span class="p">,</span> <span class="s2">"#FFFFFF"</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="go">('#000000', '#FFFFFF')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="pweza.colour.sequential">
 <span class="sig-prename descclassname"><span class="pre">pweza.colour.</span></span><span class="sig-name descname"><span class="pre">sequential</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colour</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.sequential" title="Link to this definition">#</a></dt>
 <dd><p>A single-hue ramp from near white to <code class="docutils literal notranslate"><span class="pre">colour</span></code>, monotone in lightness, for ordered values.</p>
@@ -1421,6 +1451,36 @@ returned unchanged. The background must be lighter than the colour will become.<
 </div>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.colour.ramps.sample">
+<span class="sig-prename descclassname"><span class="pre">pweza.colour.ramps.</span></span><span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colours</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">share</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.colour.ramps.sample" title="Link to this definition">#</a></dt>
+<dd><p>The colour at a position along a scale whose anchors are spread evenly, mixed in OKLab.</p>
+<p>A tile of a heatmap is drawn by the engine from the same anchors, so this is the colour a reader sees there and
+the one a label on the tile must contrast with.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>colours</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span>) – The anchors of the scale, at least two.</p></li>
+<li><p><strong>share</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Position from 0 (first anchor) to 1 (last); values outside are clipped.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The colour as a hex string.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If fewer than two anchors are given.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span><span class="p">([</span><span class="s2">"#000000"</span><span class="p">,</span> <span class="s2">"#FFFFFF"</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">sample</span><span class="p">([</span><span class="s2">"#000000"</span><span class="p">,</span> <span class="s2">"#FFFFFF"</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="go">('#000000', '#FFFFFF')</span>
+</pre></div>
+</div>
+</dd></dl>
+
 </section>
 
 
@@ -1480,6 +1540,7 @@ returned unchanged. The background must be lighter than the colour will become.<
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.lightness"><code class="docutils literal notranslate"><span class="pre">lightness()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.luminance"><code class="docutils literal notranslate"><span class="pre">luminance()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.ramp"><code class="docutils literal notranslate"><span class="pre">ramp()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.sample"><code class="docutils literal notranslate"><span class="pre">sample()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.sequential"><code class="docutils literal notranslate"><span class="pre">sequential()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.shade"><code class="docutils literal notranslate"><span class="pre">shade()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
@@ -1506,6 +1567,7 @@ returned unchanged. The background must be lighter than the colour will become.<
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.ramps.ramp"><code class="docutils literal notranslate"><span class="pre">ramp()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.ramps.sequential"><code class="docutils literal notranslate"><span class="pre">sequential()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.ramps.diverging"><code class="docutils literal notranslate"><span class="pre">diverging()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.colour.ramps.sample"><code class="docutils literal notranslate"><span class="pre">sample()</span></code></a></li>
 </ul>
   </nav></div>
 

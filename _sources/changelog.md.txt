@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Colour scales of the palette (`palette.scale`: `sequential`, `diverging`, `worst_best`, `coverage`), `palette.significance` for a significance matrix, `colour.sample`, and `scale=` and `centre=` on `pw.heatmap`. A scale with a centre is symmetric about it.
 - Import layers enforced by import-linter (`make layers`, CI and the pre-push hook), and a contributing guide that states the layers, where new code goes and how tests mirror the package.
 - Colour maths in pure numpy: OKLab conversion, WCAG contrast, colour-vision simulation, tints, blends and ramps.
 - The role palette with the `book` and `pweza` presets, `Style`, and `use`, `using` and `reset`.
@@ -29,6 +30,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- The number on a heatmap tile is ink or white by contrast with the tile's own colour (it was by the half of the value range), and is set at `label_size`.
 - Charts set axis titles and ticks at `label_size` and legends at `note_size`; `base_size` now sets the text of diagrams and tables. The `half` size is 0.49 of the text block, 3.09 in wide.
 - `Backend`, `SizeName` and `Deficiency` are PEP 695 `type` aliases, frozen dataclasses use `slots=True`, and CI tests Python 3.14.
 - `palette.series` is now the book's four categories in the book's order (subject, highlight, ink, support); the fourth was the dark highlight.

@@ -674,6 +674,51 @@ in <code class="docutils literal notranslate"><span class="pre">support</span></
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pweza.palette.Palette.scale">
+<span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.palette.Palette.scale" title="Link to this definition">#</a></dt>
+<dd><p>The anchor colours of a named colour scale, spread evenly from the lowest value to the highest.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;sequential&quot;</span></code>: a pale tint of the subject to the subject, for a magnitude (an error, a count).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;diverging&quot;</span></code>: subject, background, highlight, for a signed quantity around a centre.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;worst_best&quot;</span></code>: pale highlight, background, pale subject, subject, for a score where one end is better;
+print the values, since the two ends are not told apart by lightness alone.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;coverage&quot;</span></code>: danger, background, subject, for a coverage below, at and above its nominal level.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – One of the scale names above.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The anchors, from the lowest value to the highest.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="support.html#pweza.errors.UnknownChoiceError" title="pweza.errors.UnknownChoiceError"><strong>UnknownChoiceError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">name</span></code> is not a scale.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">BOOK</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="s2">"diverging"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">BOOK</span><span class="o">.</span><span class="n">background</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pweza.palette.Palette.significance">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">significance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#pweza.palette.Palette.significance" title="Link to this definition">#</a></dt>
+<dd><p>a pale tint where the difference is significant, grey where not.</p>
+<p>A significant cell is nearly white so the eye passes over it; a cell that is not significant is dark, so the
+pairs that cannot be told apart stand out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The tile colours of a significance matrix</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pweza.palette.Palette.role_tint">
 <span class="sig-name descname"><span class="pre">role_tint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">role</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.85</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.palette.Palette.role_tint" title="Link to this definition">#</a></dt>
 <dd><p>A role’s colour mixed towards white, for fills under marks.</p>
@@ -1157,6 +1202,8 @@ capital, directly or after a hyphen), are left unchanged.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.readable"><code class="docutils literal notranslate"><span class="pre">Palette.readable()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.sequential"><code class="docutils literal notranslate"><span class="pre">Palette.sequential()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.diverging"><code class="docutils literal notranslate"><span class="pre">Palette.diverging()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.scale"><code class="docutils literal notranslate"><span class="pre">Palette.scale()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.significance"><code class="docutils literal notranslate"><span class="pre">Palette.significance</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.palette.Palette.role_tint"><code class="docutils literal notranslate"><span class="pre">Palette.role_tint()</span></code></a></li>
 </ul>
 </li>

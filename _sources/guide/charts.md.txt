@@ -15,7 +15,7 @@ pw.chart(frame, x, y, *, title=None, xlabel=None, ylabel=None, size="column", as
 |---|---|---|
 | `pw.line` | a series, one line per `by`, with a band | `by`, `subject`, `dashed`, `points`, `reference`, `lower`, `upper`, `from_zero`, `unit_interval` |
 | `pw.bar` | one bar per category, grouped by `by` | `by`, `colours` |
-| `pw.heatmap` | a value for each pair of categories | `decimals` |
+| `pw.heatmap` | a value for each pair of categories | `decimals`, `scale`, `centre` |
 | `pw.dumbbell` | two values per row joined by a line | `left`, `right` |
 | `pw.strip` | each observation as a dot, with the mean | `seed` |
 
@@ -98,9 +98,27 @@ An axis title longer than its axis raises a `UserWarning`: name the quantity and
 `pw.save(figure, "forecast.svg", alt="...")` writes the text into the SVG as its `<title>` and `<desc>`, which
 screen readers announce; the caption stays in the page.
 
-## Heatmap numbers
+## Heatmap scales and numbers
 
-Each number is drawn in ink on the paler half of the value range and in white on the darker half, so it
-reads on every tile.
+`scale` names the colour scale, and each scale is built from the palette's roles (`palette.scale(name)`):
+
+| Scale | Use it for | Runs from |
+|---|---|---|
+| `"sequential"` (default) | a magnitude: an error, a count | a pale tint of the subject to the subject |
+| `"diverging"` | a signed quantity, such as a change from a baseline | subject, white at 0, highlight |
+| `"worst_best"` | a score where one end is better | pale highlight, white, pale subject, subject |
+| `"coverage"` | coverage below, at and above its nominal level | danger, white, subject |
+
+A scale with a centre is symmetric about it, so equal distances above and below read as equally strong: a diverging
+scale is centred on 0, and `centre=0.9` centres a coverage scale on the nominal level. `worst_best` is not told
+apart by lightness alone, so print the values (`decimals` is on by default).
+
+Each number is drawn in ink or white, whichever has the higher contrast with its own tile, computed from the colour
+the reader sees there rather than from the position in the value range. The numbers use the style's `label_size`.
+
+```python
+pw.heatmap(change, "horizon", "model", "change", scale="diverging")
+pw.heatmap(coverage, "hour", "model", "coverage", scale="coverage", centre=0.9)
+```
 
 See the [gallery](../gallery.rst) for each chart on each engine.

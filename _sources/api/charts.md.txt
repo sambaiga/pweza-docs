@@ -13,7 +13,7 @@
 ```{eval-rst}
 .. automodule:: pweza.charts.preparation
 .. automodule:: pweza.charts.heatmap
-   :members: text_colours
+   :members: scale_limits, tile_colours, text_colours, cell_aspect
    :no-index:
 .. automodule:: pweza.charts.strip
    :members: jittered_positions
