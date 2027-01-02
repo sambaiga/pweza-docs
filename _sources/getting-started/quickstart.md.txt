@@ -29,6 +29,11 @@ figure = pw.line(
 pw.save(figure, "forecast.svg")
 ```
 
+```{image} ../_static/guide/quickstart-forecast.svg
+:alt: A smooth curve of net load over 24 hours in blue with a pale band around it marking the 90 % interval
+:class: pw-figure
+```
+
 ## Choose the engine
 
 The default engine is lets-plot. Choose another for one chart, for a block, or for the whole session.

@@ -9,6 +9,7 @@ what every chart shares, and how the palette stays readable for everyone.
 engines
 style
 charts
+storytelling
 tables
 diagrams
 colour
