@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- `pw.line(label_ends=True)` on a text horizontal axis raises `UnsupportedFeatureError` with a way out (`legend=True`), where it had failed with a `TypeError`.
 - `pw.chain` with ring stations, a lead word and a glyph: the word no longer sits over the glyph on the arrow. `Canvas.gradient` takes `zorder`, so a gradient can be drawn on a card.
 - The diagrams section has a page for plans, schedules and measures (`pw.lanes`, `pw.timeline`, `pw.nested`, `pw.gauge`, `pw.chain`), and the diagram guide a card built from the canvas helpers.
 - The gallery page is generated from the charts that are drawn, so it lists every chart on every engine; it had listed 81 of 99 figures and missed the correlation pair, the ellipse scatter, the intervals, the ranking and the waterfall.
