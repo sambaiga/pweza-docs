@@ -152,71 +152,108 @@ pw.chain(
 
 ## A retail supply chain
 
-The same function draws a supply chain. Goods move from the supplier to the shoppers with a lead time between the
-sites, and orders move back. Each order is a demand that a forecast has to anticipate, in its own unit: units of
-material at the factory and units of product beyond it. The demand at each site is what the site upstream of it has
-to plan for.
+The same function draws a supply chain, and a station with a `picture` (`crates`, `factory`, `warehouse`, `shop`, `house`,
+`solar-house`, `transformer`, `people` or `car`) stands on the ground line instead of in a ring. The
+forward arrows then run low between the pictograms with a glyph over each, here a truck, and the lead word is written
+on the row of names. Orders move back along the line above, and each order is a quantity in its own unit: units of
+material at the factory and units of product beyond it. `pw.compose` stacks a second layout under the chain, so that
+the horizons of the decisions share the figure.
 
 ```python
-pw.chain(
+from pweza.diagrams.chains import chain_layout
+from pweza.diagrams.progressions import progression_layout
+
+pw.compose(
     [
-        Station("Supplier", "box-seam"),
-        Station(
-            "Factory",
-            "building-gear",
-            "Orders of the factory",
-            "units of material",
+        chain_layout(
+            [
+                Station("Supplier", picture="crates"),
+                Station(
+                    "Factory",
+                    picture="factory",
+                    quantity="Orders of the factory",
+                    unit="units of material",
+                ),
+                Station(
+                    "Warehouse",
+                    picture="warehouse",
+                    quantity="Orders of the warehouse",
+                    unit="units of product",
+                ),
+                Station(
+                    "Shop",
+                    picture="shop",
+                    quantity="Orders of the shops",
+                    unit="units of product",
+                ),
+                Station(
+                    "Customers",
+                    picture="people",
+                    quantity="Purchases of customers",
+                    unit="units of product",
+                ),
+            ],
+            lead="lead time",
+            goods_icon="truck",
+            title="A retail supply chain",
+            width=7.0,
         ),
-        Station(
-            "Depot", "boxes", "Orders of the depot", "units of product"
+        progression_layout(
+            [
+                Waypoint("Short term", "Weeks: replenishment", "truck"),
+                Waypoint(
+                    "Medium term",
+                    "Months: materials and production",
+                    "gear",
+                ),
+                Waypoint(
+                    "Long term",
+                    "Years: assortment and capacity",
+                    "building",
+                ),
+            ],
+            width=7.0,
+            title="Horizon of the forecast",
         ),
-        Station(
-            "Shop", "shop", "Orders of the shops", "units of product"
-        ),
-        Station(
-            "Shoppers",
-            "people",
-            "Purchases of shoppers",
-            "units of product",
-        ),
-    ],
-    lead="lead time",
-    title="A retail supply chain",
-    width=6.8,
+    ]
 )
 ```
 
 ```{image} ../_static/guide/diagram-supply-chain.svg
-:alt: Five icons on a ground line from a supplier to shoppers with goods arrows labelled lead time below and order arrows above, each order with a dot, a heading and a unit
+:alt: A supplier, a factory, a warehouse, a shop and customers drawn standing on a ground line with a truck over each forward arrow and a lead time between them, order arrows above ending in a dot and a heading for each order, and under them a line of time with a short, a medium and a long term
 :class: pw-figure
 ```
 
 ## Waypoints along a line of time
 
-The horizon sets the decision a forecast serves. `pw.progression` draws the horizons along a line of time that ends in an
-arrow, each a ringed icon with its name and its use: replenishment over weeks, materials and production over months,
-and the assortment and the capacity over years. The longer the horizon, the less the forecast can be checked against
-the outcome before the decision is taken.
+`pw.progression` draws waypoints along a line of time that ends in an arrow, each a ringed icon with its name and a note.
+Here they are the horizons of a forecast of the load of a network, each with the decision it serves. The longer the
+horizon, the less the forecast can be checked against the outcome before the decision is taken.
 
 ```python
 from pweza.diagrams import Waypoint
 
 pw.progression(
     [
-        Waypoint("Short term", "Weeks: replenishment", "truck"),
         Waypoint(
-            "Medium term", "Months: materials and production", "gear"
+            "Very short term", "Minutes to an hour: operation", "clock"
         ),
         Waypoint(
-            "Long term", "Years: assortment and capacity", "building"
+            "Short term", "An hour to a week: scheduling", "calendar3"
         ),
+        Waypoint(
+            "Medium term",
+            "A week to a year: maintenance",
+            "calendar-week",
+        ),
+        Waypoint("Long term", "Years: planning", "graph-up"),
     ],
     title="Horizon of the forecast",
-    width=6.5,
+    width=7.0,
 )
 ```
 
 ```{image} ../_static/guide/diagram-progression.svg
-:alt: A line of time ending in an arrow with three ringed icons, a truck for the short term in weeks, a gear for the medium term in months and a building for the long term in years, each with its use written under it
+:alt: A line of time ending in an arrow with four ringed icons, a clock for the very short term, a calendar for the short term, a weekly calendar for the medium term and a rising line for the long term, each with the decision it serves written under it
 :class: pw-figure
 ```

@@ -663,64 +663,101 @@ is the sum of the load downstream of it. The unit of each load is written under 
 </section>
 <section id="a-retail-supply-chain">
 <h2>A retail supply chain<a class="headerlink" href="#a-retail-supply-chain" title="Link to this heading">#</a></h2>
-<p>The same function draws a supply chain. Goods move from the supplier to the shoppers with a lead time between the
-sites, and orders move back. Each order is a demand that a forecast has to anticipate, in its own unit: units of
-material at the factory and units of product beyond it. The demand at each site is what the site upstream of it has
-to plan for.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span>
+<p>The same function draws a supply chain, and a station with a <code class="docutils literal notranslate"><span class="pre">picture</span></code> (<code class="docutils literal notranslate"><span class="pre">crates</span></code>, <code class="docutils literal notranslate"><span class="pre">factory</span></code>, <code class="docutils literal notranslate"><span class="pre">warehouse</span></code>, <code class="docutils literal notranslate"><span class="pre">shop</span></code>, <code class="docutils literal notranslate"><span class="pre">house</span></code>,
+<code class="docutils literal notranslate"><span class="pre">solar-house</span></code>, <code class="docutils literal notranslate"><span class="pre">transformer</span></code>, <code class="docutils literal notranslate"><span class="pre">people</span></code> or <code class="docutils literal notranslate"><span class="pre">car</span></code>) stands on the ground line instead of in a ring. The
+forward arrows then run low between the pictograms with a glyph over each, here a truck, and the lead word is written
+on the row of names. Orders move back along the line above, and each order is a quantity in its own unit: units of
+material at the factory and units of product beyond it. <code class="docutils literal notranslate"><span class="pre">pw.compose</span></code> stacks a second layout under the chain, so that
+the horizons of the decisions share the figure.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams.chains</span><span class="w"> </span><span class="kn">import</span> <span class="n">chain_layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams.progressions</span><span class="w"> </span><span class="kn">import</span> <span class="n">progression_layout</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="n">Station</span><span class="p">(</span><span class="s2">"Supplier"</span><span class="p">,</span> <span class="s2">"box-seam"</span><span class="p">),</span>
-        <span class="n">Station</span><span class="p">(</span>
-            <span class="s2">"Factory"</span><span class="p">,</span>
-            <span class="s2">"building-gear"</span><span class="p">,</span>
-            <span class="s2">"Orders of the factory"</span><span class="p">,</span>
-            <span class="s2">"units of material"</span><span class="p">,</span>
+        <span class="n">chain_layout</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">Station</span><span class="p">(</span><span class="s2">"Supplier"</span><span class="p">,</span> <span class="n">picture</span><span class="o">=</span><span class="s2">"crates"</span><span class="p">),</span>
+                <span class="n">Station</span><span class="p">(</span>
+                    <span class="s2">"Factory"</span><span class="p">,</span>
+                    <span class="n">picture</span><span class="o">=</span><span class="s2">"factory"</span><span class="p">,</span>
+                    <span class="n">quantity</span><span class="o">=</span><span class="s2">"Orders of the factory"</span><span class="p">,</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="s2">"units of material"</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">Station</span><span class="p">(</span>
+                    <span class="s2">"Warehouse"</span><span class="p">,</span>
+                    <span class="n">picture</span><span class="o">=</span><span class="s2">"warehouse"</span><span class="p">,</span>
+                    <span class="n">quantity</span><span class="o">=</span><span class="s2">"Orders of the warehouse"</span><span class="p">,</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="s2">"units of product"</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">Station</span><span class="p">(</span>
+                    <span class="s2">"Shop"</span><span class="p">,</span>
+                    <span class="n">picture</span><span class="o">=</span><span class="s2">"shop"</span><span class="p">,</span>
+                    <span class="n">quantity</span><span class="o">=</span><span class="s2">"Orders of the shops"</span><span class="p">,</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="s2">"units of product"</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">Station</span><span class="p">(</span>
+                    <span class="s2">"Customers"</span><span class="p">,</span>
+                    <span class="n">picture</span><span class="o">=</span><span class="s2">"people"</span><span class="p">,</span>
+                    <span class="n">quantity</span><span class="o">=</span><span class="s2">"Purchases of customers"</span><span class="p">,</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="s2">"units of product"</span><span class="p">,</span>
+                <span class="p">),</span>
+            <span class="p">],</span>
+            <span class="n">lead</span><span class="o">=</span><span class="s2">"lead time"</span><span class="p">,</span>
+            <span class="n">goods_icon</span><span class="o">=</span><span class="s2">"truck"</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="s2">"A retail supply chain"</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">Station</span><span class="p">(</span>
-            <span class="s2">"Depot"</span><span class="p">,</span> <span class="s2">"boxes"</span><span class="p">,</span> <span class="s2">"Orders of the depot"</span><span class="p">,</span> <span class="s2">"units of product"</span>
+        <span class="n">progression_layout</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">Waypoint</span><span class="p">(</span><span class="s2">"Short term"</span><span class="p">,</span> <span class="s2">"Weeks: replenishment"</span><span class="p">,</span> <span class="s2">"truck"</span><span class="p">),</span>
+                <span class="n">Waypoint</span><span class="p">(</span>
+                    <span class="s2">"Medium term"</span><span class="p">,</span>
+                    <span class="s2">"Months: materials and production"</span><span class="p">,</span>
+                    <span class="s2">"gear"</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">Waypoint</span><span class="p">(</span>
+                    <span class="s2">"Long term"</span><span class="p">,</span>
+                    <span class="s2">"Years: assortment and capacity"</span><span class="p">,</span>
+                    <span class="s2">"building"</span><span class="p">,</span>
+                <span class="p">),</span>
+            <span class="p">],</span>
+            <span class="n">width</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="s2">"Horizon of the forecast"</span><span class="p">,</span>
         <span class="p">),</span>
-        <span class="n">Station</span><span class="p">(</span>
-            <span class="s2">"Shop"</span><span class="p">,</span> <span class="s2">"shop"</span><span class="p">,</span> <span class="s2">"Orders of the shops"</span><span class="p">,</span> <span class="s2">"units of product"</span>
-        <span class="p">),</span>
-        <span class="n">Station</span><span class="p">(</span>
-            <span class="s2">"Shoppers"</span><span class="p">,</span>
-            <span class="s2">"people"</span><span class="p">,</span>
-            <span class="s2">"Purchases of shoppers"</span><span class="p">,</span>
-            <span class="s2">"units of product"</span><span class="p">,</span>
-        <span class="p">),</span>
-    <span class="p">],</span>
-    <span class="n">lead</span><span class="o">=</span><span class="s2">"lead time"</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">"A retail supply chain"</span><span class="p">,</span>
-    <span class="n">width</span><span class="o">=</span><span class="mf">6.8</span><span class="p">,</span>
+    <span class="p">]</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="Five icons on a ground line from a supplier to shoppers with goods arrows labelled lead time below and order arrows above, each order with a dot, a heading and a unit" class="pw-figure" src="../_images/diagram-supply-chain.svg" />
+<img alt="A supplier, a factory, a warehouse, a shop and customers drawn standing on a ground line with a truck over each forward arrow and a lead time between them, order arrows above ending in a dot and a heading for each order, and under them a line of time with a short, a medium and a long term" class="pw-figure" src="../_images/diagram-supply-chain.svg" />
 </section>
 <section id="waypoints-along-a-line-of-time">
 <h2>Waypoints along a line of time<a class="headerlink" href="#waypoints-along-a-line-of-time" title="Link to this heading">#</a></h2>
-<p>The horizon sets the decision a forecast serves. <code class="docutils literal notranslate"><span class="pre">pw.progression</span></code> draws the horizons along a line of time that ends in an
-arrow, each a ringed icon with its name and its use: replenishment over weeks, materials and production over months,
-and the assortment and the capacity over years. The longer the horizon, the less the forecast can be checked against
-the outcome before the decision is taken.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pw.progression</span></code> draws waypoints along a line of time that ends in an arrow, each a ringed icon with its name and a note.
+Here they are the horizons of a forecast of the load of a network, each with the decision it serves. The longer the
+horizon, the less the forecast can be checked against the outcome before the decision is taken.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Waypoint</span>
 
 <span class="n">pw</span><span class="o">.</span><span class="n">progression</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="n">Waypoint</span><span class="p">(</span><span class="s2">"Short term"</span><span class="p">,</span> <span class="s2">"Weeks: replenishment"</span><span class="p">,</span> <span class="s2">"truck"</span><span class="p">),</span>
         <span class="n">Waypoint</span><span class="p">(</span>
-            <span class="s2">"Medium term"</span><span class="p">,</span> <span class="s2">"Months: materials and production"</span><span class="p">,</span> <span class="s2">"gear"</span>
+            <span class="s2">"Very short term"</span><span class="p">,</span> <span class="s2">"Minutes to an hour: operation"</span><span class="p">,</span> <span class="s2">"clock"</span>
         <span class="p">),</span>
         <span class="n">Waypoint</span><span class="p">(</span>
-            <span class="s2">"Long term"</span><span class="p">,</span> <span class="s2">"Years: assortment and capacity"</span><span class="p">,</span> <span class="s2">"building"</span>
+            <span class="s2">"Short term"</span><span class="p">,</span> <span class="s2">"An hour to a week: scheduling"</span><span class="p">,</span> <span class="s2">"calendar3"</span>
         <span class="p">),</span>
+        <span class="n">Waypoint</span><span class="p">(</span>
+            <span class="s2">"Medium term"</span><span class="p">,</span>
+            <span class="s2">"A week to a year: maintenance"</span><span class="p">,</span>
+            <span class="s2">"calendar-week"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Waypoint</span><span class="p">(</span><span class="s2">"Long term"</span><span class="p">,</span> <span class="s2">"Years: planning"</span><span class="p">,</span> <span class="s2">"graph-up"</span><span class="p">),</span>
     <span class="p">],</span>
     <span class="n">title</span><span class="o">=</span><span class="s2">"Horizon of the forecast"</span><span class="p">,</span>
-    <span class="n">width</span><span class="o">=</span><span class="mf">6.5</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<img alt="A line of time ending in an arrow with three ringed icons, a truck for the short term in weeks, a gear for the medium term in months and a building for the long term in years, each with its use written under it" class="pw-figure" src="../_images/diagram-progression.svg" />
+<img alt="A line of time ending in an arrow with four ringed icons, a clock for the very short term, a calendar for the short term, a weekly calendar for the medium term and a rising line for the long term, each with the decision it serves written under it" class="pw-figure" src="../_images/diagram-progression.svg" />
 </section>
 </section>
 

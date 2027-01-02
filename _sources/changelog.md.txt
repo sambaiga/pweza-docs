@@ -24,6 +24,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Pictograms (`crates`, `factory`, `warehouse`, `shop`, `house`, `solar-house`, `transformer`, `people`, `car`) drawn flat on a ground line: `Station(picture=...)` in `pw.chain` stands on the ground with low arrows, a glyph (`goods_icon="truck"`) over each and the lead word on the row of names, as in the original supply-chain figure.
+- `pw.compose` and `stack_layouts` stack layouts into one figure, the title of each later part becoming its heading; the supply-chain example shares its figure with the horizon strip.
 - `ellipse=` on `pw.scatter` draws the covariance ellipse of each group that holds the chosen share (`pweza.charts.ellipses.covariance_ellipse`), widening the axes to hold it.
 - `pweza.summaries.correlations` reduces a table of errors to the correlation of every pair of columns for `pw.heatmap` with a diverging scale.
 - Snapshot tests of the specification of four charts and the layout of the tree, chain, lanes of inputs, strategies and horizons diagrams, updated with `PWEZA_UPDATE_SNAPSHOTS=1`.

@@ -52,6 +52,12 @@
    :members:
 .. automodule:: pweza.diagrams.progressions
    :members:
+.. automodule:: pweza.diagrams.stacking
+   :members:
+.. automodule:: pweza.diagrams.composition
+   :members:
+.. automodule:: pweza.diagrams.pictograms
+   :members:
 .. automodule:: pweza.diagrams.dials
    :members:
 ```
