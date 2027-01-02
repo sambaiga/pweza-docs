@@ -91,6 +91,36 @@ The canvas has one method for each shape:
 | `plot_area` | a small plot with its own data coordinates, for the sketch inside a card |
 | `crop` | one panel of the figure, at the scale it was authored at |
 
+### A card built from the helpers
+
+The helpers compose: a card holds a badge, a pill and a gradient, a bracket measures the gradient, a leader joins it to a block and a curved arrow returns from the decision to the interval. A card is drawn at order 1, so raise `zorder` on a gradient that sits on it.
+
+```python
+sheet = pw.canvas(6.3, 2.4)
+sheet.header("Reading a forecast card", "Each shape is one method")
+sheet.card((0.2, 0.15, 3.4, 1.55), role="subject")
+sheet.badge((0.65, 1.3), "graph-up-arrow")
+sheet.pill((1.05, 1.15, 1.3, 0.3), "P10 to P90")
+sheet.gradient(
+    (0.5, 0.65, 2.8, 0.2),
+    "#E0EEF5",
+    "#0369A1",
+    vertical=False,
+    zorder=2,
+)
+sheet.bracket((0.5, 0.4), (3.3, 0.4))
+sheet.block(
+    (4.2, 0.35, 1.9, 0.75), "Dispatch the battery", role="highlight"
+)
+sheet.leader((3.3, 0.75), (4.2, 0.75))
+sheet.curved_arrow((5.1, 1.2), (2.5, 1.3), bend=0.3, role="highlight")
+```
+
+```{image} ../_static/guide/diagram-canvas.svg
+:alt: A pale blue card with a round badge holding a rising line, an outlined pill reading P10 to P90, a gradient bar from pale to dark blue and a measuring bracket under it, a thin leader from the bar to an orange block reading dispatch the battery, and a curved orange arrow from the block back to the pill
+:class: pw-figure
+```
+
 ## Sketches and panels
 
 `plot_area` returns a `PlotArea`: `frame` draws the two axis lines and their titles, `line` and `points` draw in

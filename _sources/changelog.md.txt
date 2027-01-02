@@ -7,6 +7,8 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- `pw.chain` with ring stations, a lead word and a glyph: the word no longer sits over the glyph on the arrow. `Canvas.gradient` takes `zorder`, so a gradient can be drawn on a card.
+- The diagrams section has a page for plans, schedules and measures (`pw.lanes`, `pw.timeline`, `pw.nested`, `pw.gauge`, `pw.chain`), and the diagram guide a card built from the canvas helpers.
 - The gallery page is generated from the charts that are drawn, so it lists every chart on every engine; it had listed 81 of 99 figures and missed the correlation pair, the ellipse scatter, the intervals, the ranking and the waterfall.
 - The diverging scale of a heatmap has a deeper shade of the subject at its low end and the coverage scale a lighter wash at its high end on a light background, so the sign of a tile survives a greyscale print; a number on a tile of middle lightness is drawn in black or white when neither brand colour reaches a contrast of 4.5.
 - The five concept diagrams have general names: `pw.horizons` is `pw.progression` (waypoints along a line, `Waypoint`), `pw.information` is `pw.cutoff` (tracks known before and after a cut, `Track`), `pw.strategy` is `pw.rollout` (`steps=`), and the stations of `pw.chain` are `Station` with a `quantity`. The states of a track are `known`, `predicted`, `unknown` and `none`. The modules are `progressions`, `cutoffs`, `tracks`, `rollouts` and `illustrations`.

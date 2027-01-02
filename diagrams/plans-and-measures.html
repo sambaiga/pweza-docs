@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Plans, schedules and measures &#8212; pweza</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pweza.css?v=b04571b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/figures.css?v=e4bd5a7d" />
+    <link crossorigin="anonymous" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=22840dfd"></script>
+    <script>let toggleHintShow = 'Show';</script>
+    <script>let toggleHintHide = 'Hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'diagrams/plans-and-measures';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Gallery" href="../gallery.html" />
+    <link rel="prev" title="Structure and process diagrams" href="structure-diagrams.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">pweza</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Diagrams
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Gallery
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="dropdown pw-version-wrapper">
+  <button
+    class="btn dropdown-toggle pw-version-button"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="pweza version 0.1.0"
+  >
+    <span>v0.1.0</span>
+    <span class="pw-alpha-pill">alpha</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end pw-version-menu">
+    <p><strong>pweza 0.1.0</strong> is in alpha. The API may change before 1.0.</p>
+    <a href="../changelog.html">View the changelog</a>
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sambaiga/pweza" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" class="icon-link-image" alt="GitHub"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/pweza/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam-fill.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../charts/index.html">
+    Charts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Diagrams
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../gallery.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="dropdown pw-version-wrapper">
+  <button
+    class="btn dropdown-toggle pw-version-button"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="pweza version 0.1.0"
+  >
+    <span>v0.1.0</span>
+    <span class="pw-alpha-pill">alpha</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end pw-version-menu">
+    <p><strong>pweza 0.1.0</strong> is in alpha. The API may change before 1.0.</p>
+    <a href="../changelog.html">View the changelog</a>
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sambaiga/pweza" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" class="icon-link-image" alt="GitHub"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/pweza/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam-fill.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="block-diagrams.html">Block diagrams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure-diagrams.html">Structure and process diagrams</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Plans, schedules and measures</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Diagrams</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Plans, schedules and measures</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="plans-schedules-and-measures">
+<h1>Plans, schedules and measures<a class="headerlink" href="#plans-schedules-and-measures" title="Link to this heading">#</a></h1>
+<p>Five functions draw what a plan, a schedule and a measurement need: <code class="docutils literal notranslate"><span class="pre">pw.lanes</span></code> routes a present practice to a changed one, <code class="docutils literal notranslate"><span class="pre">pw.timeline</span></code> places work and its evidence over time, <code class="docutils literal notranslate"><span class="pre">pw.nested</span></code> shows sets inside one another, <code class="docutils literal notranslate"><span class="pre">pw.gauge</span></code> reads one value against its limit and <code class="docutils literal notranslate"><span class="pre">pw.chain</span></code> follows a flow through stations with a demand flowing back. They use the same colours by role as the other diagrams, and each takes its own names and icons.</p>
+<section id="lanes-from-a-practice-to-a-change">
+<h2>Lanes from a practice to a change<a class="headerlink" href="#lanes-from-a-practice-to-a-change" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.lanes</span></code> takes one <code class="docutils literal notranslate"><span class="pre">Lane</span></code> for each practice: its title and icon, what happens today, what the work changes it to, and who takes the decision. A lane whose <code class="docutils literal notranslate"><span class="pre">role</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;highlight&quot;</span></code> is the one to notice. <code class="docutils literal notranslate"><span class="pre">conditions</span></code> writes what must be in place in a strip below.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lane</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">lanes</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Lane</span><span class="p">(</span>
+            <span class="s2">"Upgrades"</span><span class="p">,</span>
+            <span class="s2">"tools"</span><span class="p">,</span>
+            <span class="s2">"Sized on the peak of the last winter."</span><span class="p">,</span>
+            <span class="s2">"Sized on a probabilistic forecast of the peak."</span><span class="p">,</span>
+            <span class="s2">"Network planner"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Lane</span><span class="p">(</span>
+            <span class="s2">"Tariffs"</span><span class="p">,</span>
+            <span class="s2">"cash-coin"</span><span class="p">,</span>
+            <span class="s2">"One rate through the day."</span><span class="p">,</span>
+            <span class="s2">"Rates that follow the forecast peaks."</span><span class="p">,</span>
+            <span class="s2">"Regulator"</span><span class="p">,</span>
+            <span class="s2">"highlight"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">headings</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"Today"</span><span class="p">,</span>
+        <span class="s2">"What the forecast changes"</span><span class="p">,</span>
+        <span class="s2">"Who takes the decision"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">conditions_title</span><span class="o">=</span><span class="s2">"What must be in place"</span><span class="p">,</span>
+    <span class="n">conditions</span><span class="o">=</span><span class="p">[</span>
+        <span class="s2">"Smart meter coverage"</span><span class="p">,</span>
+        <span class="s2">"Regulator approval"</span><span class="p">,</span>
+        <span class="s2">"Data sharing agreement"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"From a peak rule to a forecast"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Two lanes from today's practice to a change, network upgrades in blue and tariffs in orange, each with an icon, the practice today, an arrow to what the forecast changes and the actor who decides, and under them a strip of three conditions" class="pw-figure" src="../_images/diagram-lanes.svg" />
+</section>
+<section id="work-and-its-evidence-over-time">
+<h2>Work and its evidence over time<a class="headerlink" href="#work-and-its-evidence-over-time" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.timeline</span></code> draws a <code class="docutils literal notranslate"><span class="pre">Bar</span></code> for each piece of work over shaded spans, and a <code class="docutils literal notranslate"><span class="pre">Milestone</span></code> on a line below for each point at which evidence exists that did not before. A bar’s <code class="docutils literal notranslate"><span class="pre">tail</span></code> is a lighter continuation at lower intensity, such as the upkeep of a data set after it is built. <code class="docutils literal notranslate"><span class="pre">spans</span></code> and <code class="docutils literal notranslate"><span class="pre">per_span</span></code> set the shaded periods, here three years of four quarters.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bar</span><span class="p">,</span> <span class="n">Milestone</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">timeline</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Bar</span><span class="p">(</span><span class="s2">"Meter data"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">)),</span>
+        <span class="n">Bar</span><span class="p">(</span><span class="s2">"Forecast models"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+        <span class="n">Bar</span><span class="p">(</span><span class="s2">"Pilot feeders"</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="p">[</span>
+        <span class="n">Milestone</span><span class="p">(</span><span class="mf">3.5</span><span class="p">,</span> <span class="s2">"Clean meter history"</span><span class="p">),</span>
+        <span class="n">Milestone</span><span class="p">(</span><span class="mf">7.0</span><span class="p">,</span> <span class="s2">"Models validated"</span><span class="p">),</span>
+        <span class="n">Milestone</span><span class="p">(</span><span class="mf">11.0</span><span class="p">,</span> <span class="s2">"Pilot report"</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">spans</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">per_span</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"A three-year programme"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Three bars over three shaded years, meter data in orange for the first year with a pale tail to the end, forecast models and pilot feeders in blue, and on a line below three orange milestones named clean meter history, models validated and pilot report" class="pw-figure" src="../_images/diagram-timeline.svg" />
+</section>
+<section id="sets-inside-one-another">
+<h2>Sets inside one another<a class="headerlink" href="#sets-inside-one-another" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.nested</span></code> draws each level as a circle inside the one before it, so that a method is shown as a special case of a field. <code class="docutils literal notranslate"><span class="pre">overlap</span></code> adds a set that crosses the outermost circle, given as its name and a short note.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">nested</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">"Forecasting"</span><span class="p">,</span> <span class="s2">"Probabilistic forecasting"</span><span class="p">,</span> <span class="s2">"Quantile regression"</span><span class="p">],</span>
+    <span class="n">overlap</span><span class="o">=</span><span class="p">(</span><span class="s2">"Decision making"</span><span class="p">,</span> <span class="s2">"Acts on the forecast"</span><span class="p">),</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Three circles inside one another named forecasting, probabilistic forecasting and quantile regression, and an orange ellipse named decision making that crosses the outer circle" class="pw-figure" src="../_images/diagram-nested.svg" />
+<p>For sets that share members, <code class="docutils literal notranslate"><span class="pre">pw.overlap</span></code> writes the count of every region; the <a class="reference internal" href="block-diagrams.html"><span class="std std-doc">block diagrams</span></a> show it.</p>
+</section>
+<section id="one-value-against-its-limit">
+<h2>One value against its limit<a class="headerlink" href="#one-value-against-its-limit" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.gauge</span></code> draws a half-circle dial over a <code class="docutils literal notranslate"><span class="pre">span</span></code>. The needle points at the <code class="docutils literal notranslate"><span class="pre">value</span></code>, the orange tick marks the <code class="docutils literal notranslate"><span class="pre">limit</span></code> and the pale wedge marks the <code class="docutils literal notranslate"><span class="pre">band</span></code> in which the value is expected. The value here is simulated.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">gauge</span><span class="p">(</span>
+    <span class="mf">82.0</span><span class="p">,</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span>
+    <span class="n">span</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">120.0</span><span class="p">),</span>
+    <span class="n">band</span><span class="o">=</span><span class="p">(</span><span class="mf">60.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">),</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"82 </span><span class="si">% o</span><span class="s2">f the rating"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Loading of a transformer"</span><span class="p">,</span>
+    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Simulated value at the evening peak"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A half-circle dial from zero to 120 with a pale wedge from 60 to 90, a needle at 82 and an orange tick at the limit of 100, labelled 82 % of the rating" class="pw-figure" src="../_images/diagram-gauge.svg" />
+</section>
+<section id="a-flow-forward-and-a-demand-back">
+<h2>A flow forward and a demand back<a class="headerlink" href="#a-flow-forward-and-a-demand-back" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.chain</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Station</span></code> for each step. A station with a <code class="docutils literal notranslate"><span class="pre">quantity</span></code> places a demand that flows back along the top, so a stage is seen to order from the one before it. The stations here are rings with icons; a station with a <code class="docutils literal notranslate"><span class="pre">picture</span></code> stands on the ground line instead, as in the <a class="reference internal" href="structure-diagrams.html"><span class="std std-doc">retail supply chain</span></a>. <code class="docutils literal notranslate"><span class="pre">goods_icon</span></code> draws a glyph over each forward arrow and <code class="docutils literal notranslate"><span class="pre">lead</span></code> writes a word under it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pweza.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Station</span>
+
+<span class="n">pw</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">Station</span><span class="p">(</span><span class="s2">"Plant"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"lightning-charge"</span><span class="p">),</span>
+        <span class="n">Station</span><span class="p">(</span>
+            <span class="s2">"Grid"</span><span class="p">,</span>
+            <span class="n">icon</span><span class="o">=</span><span class="s2">"diagram-3"</span><span class="p">,</span>
+            <span class="n">quantity</span><span class="o">=</span><span class="s2">"Dispatch of the grid"</span><span class="p">,</span>
+            <span class="n">unit</span><span class="o">=</span><span class="s2">"MW"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Station</span><span class="p">(</span>
+            <span class="s2">"Feeder"</span><span class="p">,</span>
+            <span class="n">icon</span><span class="o">=</span><span class="s2">"plug"</span><span class="p">,</span>
+            <span class="n">quantity</span><span class="o">=</span><span class="s2">"Load of the feeder"</span><span class="p">,</span>
+            <span class="n">unit</span><span class="o">=</span><span class="s2">"kW"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">Station</span><span class="p">(</span>
+            <span class="s2">"Customers"</span><span class="p">,</span>
+            <span class="n">icon</span><span class="o">=</span><span class="s2">"house"</span><span class="p">,</span>
+            <span class="n">quantity</span><span class="o">=</span><span class="s2">"Demand of customers"</span><span class="p">,</span>
+            <span class="n">unit</span><span class="o">=</span><span class="s2">"kW"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">goods</span><span class="o">=</span><span class="s2">"energy"</span><span class="p">,</span>
+    <span class="n">orders</span><span class="o">=</span><span class="s2">"demand"</span><span class="p">,</span>
+    <span class="n">lead</span><span class="o">=</span><span class="s2">"delay"</span><span class="p">,</span>
+    <span class="n">goods_icon</span><span class="o">=</span><span class="s2">"lightning-charge"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"From generation to demand"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Four ringed icons on a ground line, a plant, a grid, a feeder and customers, with arrows forward carrying a lightning glyph and the word delay, and above them blue dots with a demand arrow that runs back from the customers to the grid, each headed by its quantity and unit" class="pw-figure" src="../_images/diagram-chain.svg" />
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="structure-diagrams.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Structure and process diagrams</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../gallery.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Gallery</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lanes-from-a-practice-to-a-change">Lanes from a practice to a change</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#work-and-its-evidence-over-time">Work and its evidence over time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sets-inside-one-another">Sets inside one another</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-value-against-its-limit">One value against its limit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-flow-forward-and-a-demand-back">A flow forward and a demand back</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, sambaiga.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
