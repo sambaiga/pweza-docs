@@ -24,6 +24,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- Two presets: `lagoon` (`pw.LAGOON`, `LAGOON_STYLE`), a deep teal with a deepened orange and a light cyan in serif type at body size and a 1.4:1 line plot, for print; and `web` (`WEB_STYLE`), the ocean colours in Inter with 9 pt labels and golden-ratio panels, for a page or a post. Both pass the contrast, colour-vision, greyscale and heatmap checks of the family.
 - `pw.ranking` (a ranking as thin bars on a pale track, with the values in a column and one category highlighted) and `pw.waterfall` (the steps between two levels as floating bars, one row for each step). A slope chart needs no new function: the examples draw it with `pw.line`.
 - `pw.intervals`: an estimate and its interval for each category, with the groups of a category side by side, a hollow marker for chosen groups and an optional dotted reference; the colour names the group, unlike `pw.forest`, where it names the side of a reference.
 - `step="post"` or `"pre"` on `pw.line` draws the points as a staircase (a distribution or quantile function), and a band between two columns follows the steps; `log=True` draws the vertical axis on a logarithmic scale with a tick at every power of ten. `pw.summaries.cumulative` gives the empirical distribution or survival function of a column for each sample, and `pweza.axes.log_limits` the limits of a logarithmic axis. Examples: the tail of an error and quantile functions as staircases with their gap.

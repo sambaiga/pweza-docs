@@ -20,7 +20,7 @@ palette names colours by the **role** they play, so a figure says what it means.
 :class: pw-figure
 ```
 
-Four presets ship: `"ocean"`, the default, with the colours of the figures read from the kinyonga brand file; `"night"`, the same figures on a dark surface; `"pweza"`, with the colours of this library's logo; and `"journal"`, the ocean colours with serif type sized for a printed journal page.
+Six presets ship: `"ocean"`, the default, with the colours of the figures read from the kinyonga brand file; `"night"`, the same figures on a dark surface; `"pweza"`, with the colours of this library's logo; `"journal"`, the ocean colours with serif type sized for a printed journal page; `"lagoon"`, a deep teal with a deepened orange and a light cyan in the same serif type, for print; and `"web"`, the ocean colours in Inter with slightly larger type and golden-ratio panels, for a web page or a post.
 
 ```python
 pw.preset("ocean").palette.subject  # '#0369A1'
@@ -49,11 +49,11 @@ orange, and a label beside a blue line stays blue.
 The `ocean` preset sets body text and labels in Libre Franklin and titles in Jost; the `pweza` preset uses Inter and
 Poppins. All four ship with pweza in their regular and semibold weights (SIL Open Font License; Inter 4.1 from its
 official release), so a figure looks the same on a machine without them and bold labels use a real semibold face.
-The four categories of each preset keep a 12-point step in greyscale lightness and a colour-vision distance above 10
+The four categories of each light preset keep a 12-point step in greyscale lightness and a colour-vision distance above 10
 (a test pins it), so a chart survives a black-and-white print.
 Type follows the ocean preset at the printed size: axis titles and ticks at `label_size` (8 pt), legends and notes at
 `note_size` (7 pt), titles at `title_size` (9.5 pt). `base_size` sets the text of diagrams and tables. The `journal`
-preset sets 10 pt, an 8 pt legend, serif type and a 1.7:1 line plot. A figure for a slide or a phone gets larger type
+preset sets 10 pt, an 8 pt legend, serif type and a 1.7:1 line plot, and `lagoon` the same type with a 1.4:1 line plot. The `web` preset sets 9 pt, a 7.5 pt legend and a 1.618:1 panel for every kind of chart. A figure for a slide or a phone gets larger type
 from `Style.scaled`, which the size applies for you (see [Sizes, aspect and type](charts.md#sizes-aspect-and-type)).
 Lines follow the ocean preset: `subject_width` (1.7 pt) for the one subject line of a panel, `second_width` (0.85 pt, drawn
 dashed) for a second series, and `context_width` (0.5 pt) for references and axes.
@@ -100,6 +100,18 @@ The same chart in each preset:
 :::{grid-item}
 ```{image} ../_static/guide/preset-journal.svg
 :alt: A line chart in the journal preset
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/preset-lagoon.svg
+:alt: A line chart in the lagoon preset, in deep teal and orange with serif type
+:class: pw-figure
+```
+:::
+:::{grid-item}
+```{image} ../_static/guide/preset-web.svg
+:alt: A line chart in the web preset, in the ocean colours with Inter type and a wider plot
 :class: pw-figure
 ```
 :::
