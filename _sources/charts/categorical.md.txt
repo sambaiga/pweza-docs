@@ -8,7 +8,7 @@ A categorical variable names a group: the day of the week, the customer class, t
 | What is the shape of the values of each group? | `pw.strip(clouds=True, boxes=True)`, `pw.density`, `pw.ridgeline` | `violinplot`, `boxplot`, `boxenplot` |
 | How do the group means differ, with their uncertainty? | `pw.bar(lower=, upper=)` or `pw.intervals`, after `summaries.mean_interval` | `barplot`, `pointplot` |
 | How many observations of each group pass a limit? | `pw.bar` on counts | `countplot` |
-| Does a second category change the answer? | `by=` on `pw.bar`, `pw.line` and `pw.intervals` | `hue` |
+| Does a second category change the answer? | `by=` on `pw.strip`, `pw.bar`, `pw.line` and `pw.intervals` | `hue`, `dodge` |
 | How do two values of one group compare, row by row? | `pw.dumbbell` | paired `pointplot` |
 
 A figure has one panel, so where seaborn's `catplot` makes one panel for each value of `col`, pweza draws one figure for each and the document lays them out as subfigures.
@@ -35,6 +35,31 @@ pw.strip(
 ```
 
 For the shape of each group rather than its points, `clouds=True` adds a half density and `boxes=True` a box; the [raincloud](distributions.md) shows them.
+
+## A second category
+
+`by` draws a second category side by side within each category, in its own colour, with a legend under the axis. With `boxes=True` each group gets its own box of the quartiles, so the level, the spread and every observation of both seasons show together. Clouds are drawn for one group at a time, so `by` and `clouds` cannot be combined.
+
+```python
+pw.strip(
+    peaks,
+    "day",
+    "peak",
+    by="season",
+    boxes=True,
+    reference=8.0,
+    xlabel="Day of the week",
+    ylabel="Daily peak (kW)",
+    size="two_thirds",
+)
+```
+
+```{image} ../_static/guide/categorical-dodged.svg
+:alt: For each day of the week a blue group of points and box for the dry season beside an orange group for the wet season, the orange higher and more spread on every day, with a dotted line at 8 kW that the wet season passes on weekdays
+:class: pw-figure
+```
+
+The wet season is higher and more spread on every day: its standard deviation is about 0.8 kW against 0.5 kW in the dry season, which the boxes show and the means of the next section cannot.
 
 ## The mean with its uncertainty
 

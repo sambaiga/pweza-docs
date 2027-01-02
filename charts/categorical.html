@@ -577,8 +577,8 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">countplot</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Does a second category change the answer?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">by=</span></code> on <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.intervals</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">hue</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">by=</span></code> on <code class="docutils literal notranslate"><span class="pre">pw.strip</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.intervals</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hue</span></code>, <code class="docutils literal notranslate"><span class="pre">dodge</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>How do two values of one group compare, row by row?</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pw.dumbbell</span></code></p></td>
@@ -604,6 +604,25 @@
 </div>
 <img alt="The daily peak load of a feeder in the dry season for each day of the week as a column of grey points with an orange bar at the mean, weekdays near 7 kW, Saturday near 6 and Sunday near 5, with a dotted line at 8 kW that only three Thursday points pass" class="pw-figure" src="../_images/categorical-strip.svg" />
 <p>For the shape of each group rather than its points, <code class="docutils literal notranslate"><span class="pre">clouds=True</span></code> adds a half density and <code class="docutils literal notranslate"><span class="pre">boxes=True</span></code> a box; the <a class="reference internal" href="distributions.html"><span class="std std-doc">raincloud</span></a> shows them.</p>
+</section>
+<section id="a-second-category">
+<h2>A second category<a class="headerlink" href="#a-second-category" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">by</span></code> draws a second category side by side within each category, in its own colour, with a legend under the axis. With <code class="docutils literal notranslate"><span class="pre">boxes=True</span></code> each group gets its own box of the quartiles, so the level, the spread and every observation of both seasons show together. Clouds are drawn for one group at a time, so <code class="docutils literal notranslate"><span class="pre">by</span></code> and <code class="docutils literal notranslate"><span class="pre">clouds</span></code> cannot be combined.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span>
+    <span class="n">peaks</span><span class="p">,</span>
+    <span class="s2">"day"</span><span class="p">,</span>
+    <span class="s2">"peak"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"season"</span><span class="p">,</span>
+    <span class="n">boxes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">reference</span><span class="o">=</span><span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Day of the week"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Daily peak (kW)"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="For each day of the week a blue group of points and box for the dry season beside an orange group for the wet season, the orange higher and more spread on every day, with a dotted line at 8 kW that the wet season passes on weekdays" class="pw-figure" src="../_images/categorical-dodged.svg" />
+<p>The wet season is higher and more spread on every day: its standard deviation is about 0.8 kW against 0.5 kW in the dry season, which the boxes show and the means of the next section cannot.</p>
 </section>
 <section id="the-mean-with-its-uncertainty">
 <h2>The mean with its uncertainty<a class="headerlink" href="#the-mean-with-its-uncertainty" title="Link to this heading">#</a></h2>
@@ -696,6 +715,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-observation-of-each-group">Every observation of each group</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-second-category">A second category</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mean-with-its-uncertainty">The mean with its uncertainty</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counts-of-a-category">Counts of a category</a></li>
 </ul>
