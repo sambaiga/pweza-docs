@@ -268,3 +268,34 @@ pw.bar(
 
 The uncorrected threshold flags 65 households, more than the 40 that are unusual, so at least 25 of the flags are false.
 The corrected rule flags 26, and it is the one to act on.
+
+## Brackets between bars
+
+`brackets` joins two bars with a line and a label, and stacks the brackets that overlap, so that the comparisons a reader
+should make are written on the figure. The label is the text you give it, such as a p-value from the test you ran; the
+chart does not run a test. The bars stand for the mean over the folds, the bar ends for their range, and the
+values and the p-values are simulated for this page.
+
+```python
+pw.bar(
+    scores,
+    "model",
+    "nrmse",
+    lower="lower",
+    upper="upper",
+    brackets=[
+        ("Boosting", "Neural", "p = 0.03"),
+        ("Seasonal naive", "Neural", "p < 0.001"),
+        ("Persistence", "Neural", "p < 0.001"),
+    ],
+    ylabel="NRMSE, %",
+)
+```
+
+```{image} ../_static/guide/forecast-brackets.svg
+:alt: Four bars of NRMSE, from persistence at 12 percent down to the neural model at 6 percent, with three brackets from the neural model to each of the other three, labelled with p-values
+:class: pw-figure
+```
+
+The neural model's error is lower than that of each other method, and the bracket to the boosting model shows the
+smallest difference, with the largest p-value. For many pairs a matrix is clearer: see [`pw.significance`](../charts/comparisons.md).

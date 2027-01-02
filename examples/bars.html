@@ -758,6 +758,31 @@ instead controls the share of false flags among the flagged households.</p>
 <p>The uncorrected threshold flags 65 households, more than the 40 that are unusual, so at least 25 of the flags are false.
 The corrected rule flags 26, and it is the one to act on.</p>
 </section>
+<section id="brackets-between-bars">
+<h2>Brackets between bars<a class="headerlink" href="#brackets-between-bars" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">brackets</span></code> joins two bars with a line and a label, and stacks the brackets that overlap, so that the comparisons a reader
+should make are written on the figure. The label is the text you give it, such as a p-value from the test you ran; the
+chart does not run a test. The bars stand for the mean over the folds, the bar ends for their range, and the
+values and the p-values are simulated for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="n">scores</span><span class="p">,</span>
+    <span class="s2">"model"</span><span class="p">,</span>
+    <span class="s2">"nrmse"</span><span class="p">,</span>
+    <span class="n">lower</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span>
+    <span class="n">brackets</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">(</span><span class="s2">"Boosting"</span><span class="p">,</span> <span class="s2">"Neural"</span><span class="p">,</span> <span class="s2">"p = 0.03"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Seasonal naive"</span><span class="p">,</span> <span class="s2">"Neural"</span><span class="p">,</span> <span class="s2">"p &lt; 0.001"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Persistence"</span><span class="p">,</span> <span class="s2">"Neural"</span><span class="p">,</span> <span class="s2">"p &lt; 0.001"</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"NRMSE, %"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Four bars of NRMSE, from persistence at 12 percent down to the neural model at 6 percent, with three brackets from the neural model to each of the other three, labelled with p-values" class="pw-figure" src="../_images/forecast-brackets.svg" />
+<p>The neural model’s error is lower than that of each other method, and the bracket to the boosting model shows the
+smallest difference, with the largest p-value. For many pairs a matrix is clearer: see <a class="reference internal" href="../charts/comparisons.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">pw.significance</span></code></span></a>.</p>
+</section>
 </section>
 
 
@@ -818,6 +843,7 @@ The corrected rule flags 26, and it is the one to act on.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-ranking-against-the-full-scale">A ranking against the full scale</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-a-difference-comes-from">Where a difference comes from</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-to-flag">How many to flag</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brackets-between-bars">Brackets between bars</a></li>
 </ul>
   </nav></div>
 
