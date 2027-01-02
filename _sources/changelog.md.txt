@@ -27,6 +27,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- A Utilities guide page (densities, ticks, colour arithmetic, sizes, settings, alt text), a section on the layout functions and the drawing functions in the diagram guide, and a test that every public name of `pweza` and `pweza.diagrams` appears in the documentation.
 - `summaries.mean_interval`: the mean of each group with a bootstrap interval, ready for `pw.bar` or `pw.intervals`; and a Categorical data page that answers the questions of a categorical variable with `pw.strip`, `pw.bar` and `pw.intervals`.
 - `rules=[(x, label)]` on `pw.line` and `pw.fan`: a dotted vertical line with its label centred at the top of the plot, for a chosen value or the date of a change. The number-of-groups example uses it.
 - `pw.overlap` draws two or three sets as overlapping circles with the count of every region written in it, and `Shape` has an `opacity` so that shapes that overlap show one another.

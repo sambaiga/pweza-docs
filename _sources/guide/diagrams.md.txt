@@ -121,6 +121,28 @@ sheet.curved_arrow((5.1, 1.2), (2.5, 1.3), bend=0.3, role="highlight")
 :class: pw-figure
 ```
 
+## Layouts and the drawing functions
+
+Each diagram function has a pure layout function that returns a `Layout` of inch positions and draws nothing: `flowchart_layout`, `contrast_layout`, `cutoff_layout`, `rollout_layout`, `tree_layout`, `network_layout`, `procedure_layout`, `lanes_layout`, `timeline_layout`, `nested_layout`, `overlap_layout`, `gauge_layout` and `stack_layouts`, beside `flow_layout`, `stack_layout`, `chain_layout` and `progression_layout`. A layout is a value: test it, snapshot it, or place it with `compose` or `Canvas.place`. `draw_layout` draws one on an axes of your own, and the parts of a layout are the components `Block`, `Link`, `Label`, `Badge`, `Card`, `Group`, `Region`, `Rule` and `Shape`.
+
+```python
+import matplotlib.pyplot as plt
+from pweza.diagrams import draw_badge, draw_layout, flow_layout
+
+layout = flow_layout(["Meter", "Model", "Forecast"], width=5.0)
+figure, axes = plt.subplots(figsize=(layout.width, layout.height))
+axes.set_xlim(0, layout.width)
+axes.set_ylim(0, layout.height)
+axes.axis("off")
+style = pw.current_style()
+draw_layout(axes, style, layout)
+draw_badge(
+    axes, style, (0.4, 0.9), "lightning-charge", role="highlight"
+)
+```
+
+The functions that the canvas methods call are public too, and each takes the axes and the style first: `draw_badge`, `draw_card`, `draw_pill`, `draw_gradient`, `draw_bracket`, `draw_leader`, `draw_curved_arrow`, `draw_line` and `draw_icon`, which writes a Bootstrap icon at a point in a colour. Use them to add a mark to an axes that a chart drew.
+
 ## Sketches and panels
 
 `plot_area` returns a `PlotArea`: `frame` draws the two axis lines and their titles, `line` and `points` draw in

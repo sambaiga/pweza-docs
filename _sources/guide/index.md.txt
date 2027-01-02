@@ -15,4 +15,5 @@ tables
 diagrams
 colour
 brand
+utilities
 ```
