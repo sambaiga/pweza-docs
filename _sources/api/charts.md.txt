@@ -1,5 +1,39 @@
 # Charts
 
+Every chart takes a frame and column names and returns the engine's own figure. The table lists them with the first
+line of their documentation; the entries below give every argument.
+
+```{eval-rst}
+.. autosummary::
+   :nosignatures:
+
+   ~pweza.charts.line.line
+   ~pweza.charts.bar.bar
+   ~pweza.charts.heatmap.heatmap
+   ~pweza.charts.dumbbell.dumbbell
+   ~pweza.charts.strip.strip
+   ~pweza.charts.histogram.histogram
+   ~pweza.charts.scatter.scatter
+   ~pweza.charts.contour.contour
+   ~pweza.charts.value.value_curves
+   ~pweza.charts.changebars.change_bars
+   ~pweza.charts.fan.fan
+   ~pweza.charts.autocorrelation.acf
+   ~pweza.charts.ranks.rank_lines
+   ~pweza.charts.density.density
+   ~pweza.charts.ridgeline.ridgeline
+   ~pweza.charts.significance.significance
+   ~pweza.charts.forest.forest
+   ~pweza.charts.intervals.intervals
+   ~pweza.charts.ranking.ranking
+   ~pweza.charts.waterfall.waterfall
+   ~pweza.charts.folds.folds
+   ~pweza.charts.reliability.reliability
+   ~pweza.charts.tradeoff.coverage_width
+   ~pweza.charts.diagnostics.coverage
+   ~pweza.charts.diagnostics.pit_ecdf
+```
+
 ```{eval-rst}
 .. autofunction:: pweza.charts.line.line
 .. autofunction:: pweza.charts.bar.bar

@@ -553,6 +553,88 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="charts">
 <h1>Charts<a class="headerlink" href="#charts" title="Link to this heading">#</a></h1>
+<p>Every chart takes a frame and column names and returns the engine’s own figure. The table lists them with the first
+line of their documentation; the entries below give every argument.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.line.line" title="pweza.charts.line.line"><code class="xref py py-obj docutils literal notranslate"><span class="pre">line</span></code></a></p></td>
+<td><p>Draw <code class="docutils literal notranslate"><span class="pre">vertical</span></code> against <code class="docutils literal notranslate"><span class="pre">horizontal</span></code> as a line, one line per value of <code class="docutils literal notranslate"><span class="pre">by</span></code>, with an optional band.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.bar.bar" title="pweza.charts.bar.bar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bar</span></code></a></p></td>
+<td><p>Draw <code class="docutils literal notranslate"><span class="pre">value</span></code> as a bar for each value of <code class="docutils literal notranslate"><span class="pre">category</span></code>, grouped by <code class="docutils literal notranslate"><span class="pre">by</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.heatmap.heatmap" title="pweza.charts.heatmap.heatmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">heatmap</span></code></a></p></td>
+<td><p>Draw <code class="docutils literal notranslate"><span class="pre">value</span></code> as a tile for each pair of <code class="docutils literal notranslate"><span class="pre">horizontal</span></code> and <code class="docutils literal notranslate"><span class="pre">vertical</span></code>, darker for larger values.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.dumbbell.dumbbell" title="pweza.charts.dumbbell.dumbbell"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dumbbell</span></code></a></p></td>
+<td><p>Draw <code class="docutils literal notranslate"><span class="pre">left</span></code> and <code class="docutils literal notranslate"><span class="pre">right</span></code> as two dots on each row of <code class="docutils literal notranslate"><span class="pre">label</span></code>, joined by a line.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.strip.strip" title="pweza.charts.strip.strip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">strip</span></code></a></p></td>
+<td><p>Draw each observation of <code class="docutils literal notranslate"><span class="pre">value</span></code> as a dot above its category in <code class="docutils literal notranslate"><span class="pre">group</span></code>, with a bar at each mean.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.histogram.histogram" title="pweza.charts.histogram.histogram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">histogram</span></code></a></p></td>
+<td><p>Draw the counts of one column in equal bins, with an optional dashed level of the expected count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.scatter.scatter" title="pweza.charts.scatter.scatter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scatter</span></code></a></p></td>
+<td><p>Draw one hollow marker for each row, grouped by colour, with the points to notice in the highlight colour.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.contour.contour" title="pweza.charts.contour.contour"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contour</span></code></a></p></td>
+<td><p>Draw a surface <code class="docutils literal notranslate"><span class="pre">z</span></code> over <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> as filled bands of one hue, palest lowest, with its best point marked.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.value.value_curves" title="pweza.charts.value.value_curves"><code class="xref py py-obj docutils literal notranslate"><span class="pre">value_curves</span></code></a></p></td>
+<td><p>Draw the relative value of a forecast against the cost-loss ratio of the user, one curve for each forecast.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.changebars.change_bars" title="pweza.charts.changebars.change_bars"><code class="xref py py-obj docutils literal notranslate"><span class="pre">change_bars</span></code></a></p></td>
+<td><p>Draw each row's change against a reference as a horizontal bar from zero, best first, with its value printed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.fan.fan" title="pweza.charts.fan.fan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fan</span></code></a></p></td>
+<td><p>Draw a forecast as a heavy median line inside nested bands that deepen towards the median.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.autocorrelation.acf" title="pweza.charts.autocorrelation.acf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">acf</span></code></a></p></td>
+<td><p>Draw the correlation of a series with its own past, one stem for each lag.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.ranks.rank_lines" title="pweza.charts.ranks.rank_lines"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rank_lines</span></code></a></p></td>
+<td><p>Draw the rank of each item in each condition as a line, the subject heavy and the others grey.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.density.density" title="pweza.charts.density.density"><code class="xref py py-obj docutils literal notranslate"><span class="pre">density</span></code></a></p></td>
+<td><p>Draw the distribution of <code class="docutils literal notranslate"><span class="pre">value</span></code> as a filled density curve for each group, with the median marked and named.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.ridgeline.ridgeline" title="pweza.charts.ridgeline.ridgeline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ridgeline</span></code></a></p></td>
+<td><p>Draw the distribution of <code class="docutils literal notranslate"><span class="pre">value</span></code> for each group as a stacked ridge, ordered by median.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.significance.significance" title="pweza.charts.significance.significance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">significance</span></code></a></p></td>
+<td><p>Draw, for each pair of methods, whether the row method is significantly better or worse than the column method.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.forest.forest" title="pweza.charts.forest.forest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forest</span></code></a></p></td>
+<td><p>Draw an estimate and its interval for each row, with a dotted reference line.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.intervals.intervals" title="pweza.charts.intervals.intervals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">intervals</span></code></a></p></td>
+<td><p>Draw an estimate and its interval for each category, with the groups of a category side by side.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.ranking.ranking" title="pweza.charts.ranking.ranking"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ranking</span></code></a></p></td>
+<td><p>Draw a value for each category as a thin bar on a pale track, with the values in a column at the right.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.waterfall.waterfall" title="pweza.charts.waterfall.waterfall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">waterfall</span></code></a></p></td>
+<td><p>Draw the steps that take one level to another as floating bars, one row for each step, joined by connectors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.folds.folds" title="pweza.charts.folds.folds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">folds</span></code></a></p></td>
+<td><p>Draw every fold's windows as one horizontal bar each, so the design of a backtest can be read at a glance.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.reliability.reliability" title="pweza.charts.reliability.reliability"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reliability</span></code></a></p></td>
+<td><p>Draw the observed frequency against the forecast probability, with the diagonal of perfect calibration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.tradeoff.coverage_width" title="pweza.charts.tradeoff.coverage_width"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coverage_width</span></code></a></p></td>
+<td><p>Draw each method's coverage against its interval width at every nominal level, with the nominal levels dotted.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pweza.charts.diagnostics.coverage" title="pweza.charts.diagnostics.coverage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coverage</span></code></a></p></td>
+<td><p>Draw the observed coverage of an interval against the range it may take when it is calibrated.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pweza.charts.diagnostics.pit_ecdf" title="pweza.charts.diagnostics.pit_ecdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pit_ecdf</span></code></a></p></td>
+<td><p>Draw the empirical distribution of PIT values minus the uniform distribution, inside a simultaneous band.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.charts.line.line">
 <span class="sig-prename descclassname"><span class="pre">pweza.charts.line.</span></span><span class="sig-name descname"><span class="pre">line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizontal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dashed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_zero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_ends</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ticks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uniform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colours</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xlabel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ylabel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'column'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.charts.line.line" title="Link to this definition">#</a></dt>

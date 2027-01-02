@@ -8,6 +8,11 @@ Six ideas explain how pweza is used. Read them once and every chart works the sa
 figure = pw.line(frame, "hour", "load", by="series")
 ```
 
+```{image} ../_static/guide/concept-contract.svg
+:alt: Three lines of net load over a day, one for each series, drawn in the palette's colours with a legend below the axis
+:class: pw-figure
+```
+
 A chart takes a pandas frame and the names of its columns, never arrays or domain objects, and returns the engine's own
 figure. Every chart accepts `title`, `xlabel`, `ylabel`, `size`, `aspect`, `backend` and `style`. A name that is not a
 column raises `MissingColumnError`, which lists the columns the frame has.
