@@ -7,6 +7,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Changed
 
+- The gallery page is generated from the charts that are drawn, so it lists every chart on every engine; it had listed 81 of 99 figures and missed the correlation pair, the ellipse scatter, the intervals, the ranking and the waterfall.
 - The diverging scale of a heatmap has a deeper shade of the subject at its low end and the coverage scale a lighter wash at its high end on a light background, so the sign of a tile survives a greyscale print; a number on a tile of middle lightness is drawn in black or white when neither brand colour reaches a contrast of 4.5.
 - The five concept diagrams have general names: `pw.horizons` is `pw.progression` (waypoints along a line, `Waypoint`), `pw.information` is `pw.cutoff` (tracks known before and after a cut, `Track`), `pw.strategy` is `pw.rollout` (`steps=`), and the stations of `pw.chain` are `Station` with a `quantity`. The states of a track are `known`, `predicted`, `unknown` and `none`. The modules are `progressions`, `cutoffs`, `tracks`, `rollouts` and `illustrations`.
 - The figures and helper modules of the documentation examples have neutral names (`bar-rescaled`, `survival-curve`, `onset-strip` instead of `study-*` and `case-*`).
@@ -24,6 +25,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `fill_by=` and `colours=` on `pw.heatmap` fill each tile by a named category with a legend and print the value on it, for a grid of tests that shows the winner of each (a winner grid).
 - Two presets: `lagoon` (`pw.LAGOON`, `LAGOON_STYLE`), a deep teal with a deepened orange and a light cyan in serif type at body size and a 1.4:1 line plot, for print; and `web` (`WEB_STYLE`), the ocean colours in Inter with 9 pt labels and golden-ratio panels, for a page or a post. Both pass the contrast, colour-vision, greyscale and heatmap checks of the family.
 - `pw.ranking` (a ranking as thin bars on a pale track, with the values in a column and one category highlighted) and `pw.waterfall` (the steps between two levels as floating bars, one row for each step). A slope chart needs no new function: the examples draw it with `pw.line`.
 - `pw.intervals`: an estimate and its interval for each category, with the groups of a category side by side, a hollow marker for chosen groups and an optional dotted reference; the colour names the group, unlike `pw.forest`, where it names the side of a reference.

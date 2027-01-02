@@ -572,6 +572,31 @@ below.</p>
 <img alt="A heatmap of the coverage of four methods on eight test folds with a Mean column, orange below 0.9 and blue above" class="pw-figure" src="../_images/heatmap-coverage.svg" />
 <p>Quantile regression falls short of 0.9 on every fold, so its shortfall is systematic rather than a bad fold.</p>
 </section>
+<section id="which-method-wins-in-each-setting">
+<h2>Which method wins in each setting<a class="headerlink" href="#which-method-wins-in-each-setting" title="Link to this heading">#</a></h2>
+<p>When the question is which of two methods is significantly better, a colour scale carries less than a category. With
+<code class="docutils literal notranslate"><span class="pre">fill_by</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.heatmap</span></code> fills each tile by a named category and prints the adjusted p-value on it, so a grid of
+tests reads as a map of winners. The colours are given by name, and a tile of a non-significant test stays grey. The
+data are simulated for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+    <span class="n">tests</span><span class="p">,</span>
+    <span class="s2">"score"</span><span class="p">,</span>
+    <span class="s2">"feeder"</span><span class="p">,</span>
+    <span class="s2">"p"</span><span class="p">,</span>
+    <span class="n">fill_by</span><span class="o">=</span><span class="s2">"winner"</span><span class="p">,</span>
+    <span class="n">colours</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Repaired better"</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>
+        <span class="s2">"Baseline better"</span><span class="p">:</span> <span class="n">highlight</span><span class="p">,</span>
+        <span class="s2">"Neither"</span><span class="p">:</span> <span class="n">grey</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A grid of six feeders by four scores in which seven tiles are blue for the repaired method, two orange for the baseline and the rest grey" class="pw-figure" src="../_images/backtest-winners.svg" />
+<p>The repaired method is significantly better in 7 of the 24 tests and the baseline in 2, and neither method wins the
+other 15, so the repair helps often and rarely hurts.</p>
+</section>
 <section id="a-signal-from-the-ocean">
 <h2>A signal from the ocean<a class="headerlink" href="#a-signal-from-the-ocean" title="Link to this heading">#</a></h2>
 <p>The ocean dipole index of each season against the delay of the onset. Seasons whose onset was late by over eight days
@@ -688,6 +713,7 @@ a frame of days; and one panel for each metric is several calls, not an option.<
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-design-of-the-backtest">The design of the backtest</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coverage-on-every-fold">Coverage on every fold</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-method-wins-in-each-setting">Which method wins in each setting</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-signal-from-the-ocean">A signal from the ocean</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-from-the-earlier-experiment-code">Moving from the earlier experiment code</a></li>
 </ul>

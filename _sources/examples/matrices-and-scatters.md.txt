@@ -46,6 +46,37 @@ pw.heatmap(
 
 Quantile regression falls short of 0.9 on every fold, so its shortfall is systematic rather than a bad fold.
 
+## Which method wins in each setting
+
+When the question is which of two methods is significantly better, a colour scale carries less than a category. With
+`fill_by`, `pw.heatmap` fills each tile by a named category and prints the adjusted p-value on it, so a grid of
+tests reads as a map of winners. The colours are given by name, and a tile of a non-significant test stays grey. The
+data are simulated for this page.
+
+```python
+pw.heatmap(
+    tests,
+    "score",
+    "feeder",
+    "p",
+    fill_by="winner",
+    colours={
+        "Repaired better": subject,
+        "Baseline better": highlight,
+        "Neither": grey,
+    },
+    size="half",
+)
+```
+
+```{image} ../_static/guide/backtest-winners.svg
+:alt: A grid of six feeders by four scores in which seven tiles are blue for the repaired method, two orange for the baseline and the rest grey
+:class: pw-figure
+```
+
+The repaired method is significantly better in 7 of the 24 tests and the baseline in 2, and neither method wins the
+other 15, so the repair helps often and rarely hurts.
+
 ## A signal from the ocean
 
 The ocean dipole index of each season against the delay of the onset. Seasons whose onset was late by over eight days
