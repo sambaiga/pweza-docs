@@ -588,6 +588,49 @@ the ticks of one day at 0, 6, 12, 18 and 24.</p>
 </div>
 <img alt="A forecast fan with the evening hours shaded in pale orange and the words Evening peak written beside the peak" class="pw-figure" src="../_images/forecast-window.svg" />
 </section>
+<section id="a-day-inside-the-fan-and-a-day-outside-it">
+<h2>A day inside the fan and a day outside it<a class="headerlink" href="#a-day-inside-the-fan-and-a-day-outside-it" title="Link to this heading">#</a></h2>
+<p>Two days of one forecaster, drawn on one shared vertical scale, show what a fan promises. On the calm day every
+observed value lies inside the outermost band. On the disturbed day a cloud passes between 11 and 15 h and the load
+falls below the band, which is the event a reader should ask about. Both days are simulated for this page.
+<code class="docutils literal notranslate"><span class="pre">pw.shared_limits</span></code> gives the two figures one scale, and <code class="docutils literal notranslate"><span class="pre">spans</span></code> and <code class="docutils literal notranslate"><span class="pre">notes</span></code> mark the cloud.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">shared</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">shared_limits</span><span class="p">(</span>
+    <span class="n">calm</span><span class="p">[[</span><span class="s2">"lower_10"</span><span class="p">,</span> <span class="s2">"upper_10"</span><span class="p">,</span> <span class="s2">"observed"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span>
+    <span class="n">disturbed</span><span class="p">[[</span><span class="s2">"lower_10"</span><span class="p">,</span> <span class="s2">"upper_10"</span><span class="p">,</span> <span class="s2">"observed"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
+    <span class="n">calm</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"median"</span><span class="p">,</span>
+    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">,</span>
+    <span class="n">observed</span><span class="o">=</span><span class="s2">"observed"</span><span class="p">,</span>
+    <span class="n">limits</span><span class="o">=</span><span class="n">shared</span><span class="p">,</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A forecast fan with every observed point inside the outer band" class="pw-figure" src="../_images/forecast-calm-day.svg" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">fan</span><span class="p">(</span>
+    <span class="n">disturbed</span><span class="p">,</span>
+    <span class="s2">"hour"</span><span class="p">,</span>
+    <span class="s2">"median"</span><span class="p">,</span>
+    <span class="n">bands</span><span class="o">=</span><span class="n">bands</span><span class="p">,</span>
+    <span class="n">observed</span><span class="o">=</span><span class="s2">"observed"</span><span class="p">,</span>
+    <span class="n">spans</span><span class="o">=</span><span class="p">[(</span><span class="mf">11.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">)],</span>
+    <span class="n">notes</span><span class="o">=</span><span class="p">[(</span><span class="mf">11.3</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">,</span> <span class="s2">"Passing cloud"</span><span class="p">)],</span>
+    <span class="n">limits</span><span class="o">=</span><span class="n">shared</span><span class="p">,</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Hour of the day"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="The same fan with observed points below the outer band while a shaded window marks a passing cloud" class="pw-figure" src="../_images/forecast-disturbed-day.svg" />
+</section>
 <section id="the-width-of-the-spread">
 <h2>The width of the spread<a class="headerlink" href="#the-width-of-the-spread" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">widths_at</span></code> draws a ruler across the outermost band at chosen hours and writes its width, so that a spread that is
@@ -848,6 +891,7 @@ three weeks ahead, because its interval does not widen as the onset becomes hard
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-forecast-of-a-day">The forecast of a day</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-window-and-a-note">A window and a note</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-day-inside-the-fan-and-a-day-outside-it">A day inside the fan and a day outside it</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-width-of-the-spread">The width of the spread</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#many-levels-on-one-axis">Many levels on one axis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-value-for-each-slot">A value for each slot</a></li>

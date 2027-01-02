@@ -60,6 +60,59 @@ pw.fan(
 :class: pw-figure
 ```
 
+## A day inside the fan and a day outside it
+
+Two days of one forecaster, drawn on one shared vertical scale, show what a fan promises. On the calm day every
+observed value lies inside the outermost band. On the disturbed day a cloud passes between 11 and 15 h and the load
+falls below the band, which is the event a reader should ask about. Both days are simulated for this page.
+`pw.shared_limits` gives the two figures one scale, and `spans` and `notes` mark the cloud.
+
+```python
+shared = pw.shared_limits(
+    calm[["lower_10", "upper_10", "observed"]].to_numpy().ravel(),
+    disturbed[["lower_10", "upper_10", "observed"]].to_numpy().ravel(),
+)
+pw.fan(
+    calm,
+    "hour",
+    "median",
+    bands=bands,
+    observed="observed",
+    limits=shared,
+    ticks=range(0, 25, 6),
+    xlabel="Hour of the day",
+    ylabel="Net load, kW",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-calm-day.svg
+:alt: A forecast fan with every observed point inside the outer band
+:class: pw-figure
+```
+
+```python
+pw.fan(
+    disturbed,
+    "hour",
+    "median",
+    bands=bands,
+    observed="observed",
+    spans=[(11.0, 15.0)],
+    notes=[(11.3, 52.0, "Passing cloud")],
+    limits=shared,
+    ticks=range(0, 25, 6),
+    xlabel="Hour of the day",
+    ylabel="Net load, kW",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-disturbed-day.svg
+:alt: The same fan with observed points below the outer band while a shaded window marks a passing cloud
+:class: pw-figure
+```
+
 ## The width of the spread
 
 `widths_at` draws a ruler across the outermost band at chosen hours and writes its width, so that a spread that is
