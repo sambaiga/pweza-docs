@@ -2835,7 +2835,7 @@ a fraction of the text width.</p></li>
 </section>
 <section id="module-pweza.summaries">
 <span id="summaries"></span><h2>Summaries<a class="headerlink" href="#module-pweza.summaries" title="Link to this heading">#</a></h2>
-<p>Reductions of a table of results to the frame a chart draws: extremes, rescaling, a fold matrix, correlations.</p>
+<p>Reductions of a table of results to the frame a chart draws: extremes, rescaling, correlations, distributions.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pweza.summaries.extremes">
 <span class="sig-prename descclassname"><span class="pre">pweza.summaries.</span></span><span class="sig-name descname"><span class="pre">extremes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.summaries.extremes" title="Link to this definition">#</a></dt>
@@ -3068,6 +3068,42 @@ axis for a tail, or with the axes swapped and <code class="docutils literal notr
 <span class="go">[0.25, 0.5, 0.75, 1.0]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cumulative</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="n">survival</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">"probability"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[0.75, 0.5, 0.25, 0.0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pweza.summaries.quantile_pairs">
+<span class="sig-prename descclassname"><span class="pre">pweza.summaries.</span></span><span class="sig-name descname"><span class="pre">quantile_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pweza.summaries.quantile_pairs" title="Link to this definition">#</a></dt>
+<dd><p>Each standardised value paired with the quantile of the standard normal distribution at its plotting position.</p>
+<p>The pairs lie on the diagonal when the values are normal. A heavy tail bends the ends away from it, and a skew
+bends one end. Draw them with <code class="docutils literal notranslate"><span class="pre">pw.scatter(...,</span> <span class="pre">identity=True)</span></code>, which draws the diagonal on equal axes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span>) – The observations, such as forecast errors.</p></li>
+<li><p><strong>value</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The column of values; <code class="docutils literal notranslate"><span class="pre">NaN</span></code> is dropped.</p></li>
+<li><p><strong>by</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Column naming separate samples, each standardised on its own, in order of first appearance.</p></li>
+<li><p><strong>levels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The number of evenly spaced quantile levels to compare, which keeps a long sample from overprinting
+itself; every observation is used when omitted.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One row per observation, or per level, sorted within each sample, with <code class="docutils literal notranslate"><span class="pre">by</span></code> when given, <code class="docutils literal notranslate"><span class="pre">theoretical</span></code> (the
+normal quantile at the plotting position <code class="docutils literal notranslate"><span class="pre">(rank</span> <span class="pre">-</span> <span class="pre">0.5)</span> <span class="pre">/</span> <span class="pre">n</span></code>, with <code class="docutils literal notranslate"><span class="pre">levels</span></code> in place of <code class="docutils literal notranslate"><span class="pre">n</span></code> when given)
+and <code class="docutils literal notranslate"><span class="pre">sample</span></code> (the value less its mean, over its sample standard deviation).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a sample has fewer than three values or no spread.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">errors</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"error"</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">quantile_pairs</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">)[</span><span class="s2">"sample"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[-1.0, 0.0, 1.0]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -3373,6 +3409,7 @@ point together.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.rank_by_condition"><code class="docutils literal notranslate"><span class="pre">rank_by_condition()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.correlations"><code class="docutils literal notranslate"><span class="pre">correlations()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.cumulative"><code class="docutils literal notranslate"><span class="pre">cumulative()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pweza.summaries.quantile_pairs"><code class="docutils literal notranslate"><span class="pre">quantile_pairs()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-pweza.densities">Density computation</a><ul class="nav section-nav flex-column">

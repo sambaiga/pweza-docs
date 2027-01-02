@@ -60,6 +60,36 @@ pw.line(
 One day in a hundred the heavy-tailed forecaster errs by 9.5 kW or more and the light-tailed one by 5.4 kW or more,
 although their errors are alike on a typical day. A mean error would not show this; the tail does.
 
+## Whether the errors are normal
+
+Many intervals assume that the errors are normal. `summaries.quantile_pairs` standardises the errors of each model and
+pairs each with the quantile of the standard normal distribution at the same level (`levels` compares a fixed number of
+evenly spaced levels, so that a long sample does not overprint itself), and `pw.scatter` with `identity=True`
+draws the pairs against the diagonal on which they lie when the errors are normal. The data are simulated for this page.
+
+```python
+pairs = summaries.quantile_pairs(errors, "error", by="model", levels=50)
+pw.scatter(
+    pairs,
+    "theoretical",
+    "sample",
+    by="model",
+    identity=True,
+    xlabel="Normal quantile",
+    ylabel="Standardised error quantile",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-qq.svg
+:alt: Quantiles of the standardised errors of two models against normal quantiles; the linear model lies on the diagonal and the boosting model lies above it at both ends, with a short lower tail and a long upper tail
+:class: pw-figure
+```
+
+The linear model's errors follow the diagonal, so a normal interval suits them. The boosting model's errors lie above it
+at both ends: the lower tail is shorter than a normal one and the upper tail longer, because the errors are skewed towards
+large positive values. An interval that is symmetric about the forecast would be too wide below it and too narrow above it.
+
 ## Quantile functions as staircases
 
 A quantile function gives the value below which a share of the observations falls. Drawn at a finite number of

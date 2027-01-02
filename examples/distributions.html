@@ -599,6 +599,30 @@ for this page.</p>
 <p>One day in a hundred the heavy-tailed forecaster errs by 9.5 kW or more and the light-tailed one by 5.4 kW or more,
 although their errors are alike on a typical day. A mean error would not show this; the tail does.</p>
 </section>
+<section id="whether-the-errors-are-normal">
+<h2>Whether the errors are normal<a class="headerlink" href="#whether-the-errors-are-normal" title="Link to this heading">#</a></h2>
+<p>Many intervals assume that the errors are normal. <code class="docutils literal notranslate"><span class="pre">summaries.quantile_pairs</span></code> standardises the errors of each model and
+pairs each with the quantile of the standard normal distribution at the same level (<code class="docutils literal notranslate"><span class="pre">levels</span></code> compares a fixed number of
+evenly spaced levels, so that a long sample does not overprint itself), and <code class="docutils literal notranslate"><span class="pre">pw.scatter</span></code> with <code class="docutils literal notranslate"><span class="pre">identity=True</span></code>
+draws the pairs against the diagonal on which they lie when the errors are normal. The data are simulated for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pairs</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">quantile_pairs</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+    <span class="n">pairs</span><span class="p">,</span>
+    <span class="s2">"theoretical"</span><span class="p">,</span>
+    <span class="s2">"sample"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span>
+    <span class="n">identity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Normal quantile"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Standardised error quantile"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Quantiles of the standardised errors of two models against normal quantiles; the linear model lies on the diagonal and the boosting model lies above it at both ends, with a short lower tail and a long upper tail" class="pw-figure" src="../_images/forecast-qq.svg" />
+<p>The linear model’s errors follow the diagonal, so a normal interval suits them. The boosting model’s errors lie above it
+at both ends: the lower tail is shorter than a normal one and the upper tail longer, because the errors are skewed towards
+large positive values. An interval that is symmetric about the forecast would be too wide below it and too narrow above it.</p>
+</section>
 <section id="quantile-functions-as-staircases">
 <h2>Quantile functions as staircases<a class="headerlink" href="#quantile-functions-as-staircases" title="Link to this heading">#</a></h2>
 <p>A quantile function gives the value below which a share of the observations falls. Drawn at a finite number of
@@ -769,6 +793,7 @@ check.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-distribution-on-two-kinds-of-day">The distribution on two kinds of day</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tail-of-the-error">The tail of the error</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whether-the-errors-are-normal">Whether the errors are normal</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantile-functions-as-staircases">Quantile functions as staircases</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-across-levels-of-the-grid">The error across levels of the grid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-households-are-unusual">Which households are unusual</a></li>
