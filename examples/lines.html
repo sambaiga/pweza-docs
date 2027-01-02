@@ -674,6 +674,30 @@ levels they started from are dotted reference lines behind them.</p>
 </div>
 <img alt="Nine blue lines of learned quantile levels over a day, each near its dotted fixed level" class="pw-figure" src="../_images/forecast-levels.svg" />
 </section>
+<section id="a-change-between-two-years">
+<h2>A change between two years<a class="headerlink" href="#a-change-between-two-years" title="Link to this heading">#</a></h2>
+<p>A slope chart is a line of two points for each method. <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> draws it with <code class="docutils literal notranslate"><span class="pre">markers=True</span></code> and names each line at
+its end with <code class="docutils literal notranslate"><span class="pre">label_ends=True</span></code>, so the slope of each line and the order of the methods at each end are read at once.
+The data are simulated for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span>
+    <span class="s2">"year"</span><span class="p">,</span>
+    <span class="s2">"nrmse"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"Neural"</span><span class="p">,</span>
+    <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">label_ends</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="p">[</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">2024</span><span class="p">],</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Year"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"NRMSE"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Four lines from 2023 to 2024, the neural method falling steeply from 0.27 to 0.19 and the others falling slightly" class="pw-figure" src="../_images/forecast-slope.svg" />
+<p>The neural method improves by 0.08 in NRMSE, from the second best to the best, while the others improve by 0.01 to 0.02.</p>
+</section>
 <section id="a-value-for-each-slot">
 <h2>A value for each slot<a class="headerlink" href="#a-value-for-each-slot" title="Link to this heading">#</a></h2>
 <p>A line of a few points takes <code class="docutils literal notranslate"><span class="pre">markers=True</span></code>, whole-number ticks follow from whole-number data, and <code class="docutils literal notranslate"><span class="pre">label_ends=True</span></code>
@@ -894,6 +918,7 @@ three weeks ahead, because its interval does not widen as the onset becomes hard
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-day-inside-the-fan-and-a-day-outside-it">A day inside the fan and a day outside it</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-width-of-the-spread">The width of the spread</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#many-levels-on-one-axis">Many levels on one axis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-change-between-two-years">A change between two years</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-value-for-each-slot">A value for each slot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-chance-that-a-battery-survives">The chance that a battery survives</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-forecast-is-worth">What the forecast is worth</a></li>

@@ -195,6 +195,57 @@ pw.intervals(
 Quantile regression covers between 77 % and 83 % of the days on the five feeders, 7 to 13 points short of the nominal
 level, while the repaired method stays within 3 points of it on all five.
 
+## A ranking against the full scale
+
+`pw.ranking` draws each value as a thin bar on a pale track that runs the length of the axis, so that a bar is read
+against the full scale as well as against its neighbours, and it prints the values in a column. The largest is on top,
+and `highlight` keeps the category the figure is about in the subject colour and the others in the supporting light
+blue. The data are simulated for this page.
+
+```python
+pw.ranking(
+    importance,
+    "feature",
+    "importance",
+    highlight=["Lagged load"],
+    xlabel="Importance, %",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-ranking.svg
+:alt: Seven inputs ranked by importance as thin bars on pale tracks, the lagged load at the top in blue and the rest in light blue, with the values in a column
+:class: pw-figure
+```
+
+The lagged load accounts for 31.5 % of the error reduction, more than the next input by 9 points.
+
+## Where a difference comes from
+
+A waterfall draws the steps that take one level to another. The two levels, given in `totals`, stand on zero, and each
+change floats from the level reached so far, in the subject colour when it lowers the error and in the highlight
+colour when it raises it. The data are simulated for this page.
+
+```python
+pw.waterfall(
+    steps,
+    "step",
+    "nrmse",
+    totals=["Persistence", "Tuned model"],
+    decimals=2,
+    xlabel="NRMSE",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-waterfall.svg
+:alt: Floating bars from a persistence error of 0.36 down to a tuned error of 0.21, with one small rise in orange
+:class: pw-figure
+```
+
+Lagged load removes 0.09 of the 0.15 that the model gains, and the quantile loss adds 0.02, a cost of the interval that
+the point forecast does not pay.
+
 ## How many to flag
 
 Flagging every household with a p-value below 0.05 also flags about 5 % of the typical ones. The Benjamini-Hochberg rule

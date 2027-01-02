@@ -166,6 +166,36 @@ pw.line(
 :class: pw-figure
 ```
 
+## A change between two years
+
+A slope chart is a line of two points for each method. `pw.line` draws it with `markers=True` and names each line at
+its end with `label_ends=True`, so the slope of each line and the order of the methods at each end are read at once.
+The data are simulated for this page.
+
+```python
+pw.line(
+    errors,
+    "year",
+    "nrmse",
+    by="method",
+    subject="Neural",
+    markers=True,
+    label_ends=True,
+    legend=False,
+    ticks=[2023, 2024],
+    xlabel="Year",
+    ylabel="NRMSE",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-slope.svg
+:alt: Four lines from 2023 to 2024, the neural method falling steeply from 0.27 to 0.19 and the others falling slightly
+:class: pw-figure
+```
+
+The neural method improves by 0.08 in NRMSE, from the second best to the best, while the others improve by 0.01 to 0.02.
+
 ## A value for each slot
 
 A line of a few points takes `markers=True`, whole-number ticks follow from whole-number data, and `label_ends=True`
