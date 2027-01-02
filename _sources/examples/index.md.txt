@@ -11,8 +11,7 @@ have the shape of real forecasting cases, so every example runs as written.
 | [Densities, ridgelines and histograms](distributions.md) | `pw.density`, `pw.ridgeline`, `pw.histogram`, `pw.strip`, `pw.pit_ecdf` | a distribution on two kinds of day, the error across levels, p-values against their expected level, onsets by zone, PIT values |
 | [Matrices, scatters and folds](matrices-and-scatters.md) | `pw.heatmap`, `pw.scatter`, `pw.folds` | the folds of a backtest, coverage on every fold, a signal against an index |
 | [Reliability and width](reliability.md) | `pw.reliability`, `pw.coverage_width` | observed frequency against the stated probability, coverage against the width of an interval |
-| [Block diagrams](diagrams.md) | `pw.flow`, `pw.flowchart`, `pw.contrast`, `pw.stack`, `pw.procedure` | a workflow, a split of time series data, a gate with a way back, a contract, the records kept at each stage, a funnel of checks |
-| [Structure and process diagrams](structure-diagrams.md) | `pw.tree`, `pw.cutoff`, `pw.rollout`, `pw.chain`, `pw.progression` | a hierarchy that adds up, what is known at the forecast origin, direct and recursive forecasting, a low-voltage feeder, a retail supply chain, the horizons of a forecast |
+| [Diagrams](../diagrams/index.md) | `pw.flow`, `pw.tree`, `pw.chain` and the rest | block, structure and process diagrams, now in their own section |
 | [Sizes and presets](sizes-and-presets.md) | `pw.save`, `size=`, `style=` | the same charts at the size of a slide, on the light and the dark preset |
 
 ```{toctree}
@@ -24,7 +23,5 @@ bars
 distributions
 matrices-and-scatters
 reliability
-diagrams
-structure-diagrams
 sizes-and-presets
 ```

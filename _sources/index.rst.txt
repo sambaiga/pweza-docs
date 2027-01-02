@@ -29,6 +29,7 @@ pweza
        <div class="pw-actions">
          <a class="pw-primary" href="getting-started/quickstart.html">Get started</a>
          <a class="pw-secondary" href="gallery.html">Gallery</a>
+         <a class="pw-secondary" href="api/index.html">API reference</a>
        </div>
      </div>
      <div>
@@ -79,6 +80,7 @@ pweza
    guide/index
    charts/index
    examples/index
+   diagrams/index
    gallery
    api/index
    changelog
