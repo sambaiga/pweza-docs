@@ -241,6 +241,40 @@ pw.procedure(
 :class: pw-figure
 ```
 
+## Which rules flag the same households
+
+`pw.overlap` draws two or three sets as overlapping circles and writes the count of every region in it. A household
+flagged by several detection rules is counted once, in the region of exactly the rules that flagged it, so the figure
+shows how much the rules agree before any of them is trusted. The circles are equal whatever the counts, so read the
+numbers, not the areas. The counts are simulated for this page.
+
+```python
+rules = ["Voltage rule", "Load-shape rule", "Statistical rule"]
+pw.overlap(
+    rules,
+    {
+        ("Voltage rule",): 18,
+        ("Load-shape rule",): 25,
+        ("Statistical rule",): 12,
+        ("Voltage rule", "Load-shape rule"): 9,
+        ("Voltage rule", "Statistical rule"): 4,
+        ("Load-shape rule", "Statistical rule"): 6,
+        tuple(rules): 3,
+    },
+    title="Households flagged",
+    subtitle="Simulated counts for three detection rules",
+    width=4.2,
+)
+```
+
+```{image} ../_static/guide/diagram-overlap.svg
+:alt: Three overlapping circles for the voltage, load-shape and statistical rules, with the number of households flagged by exactly those rules written in each region and the size of each rule beside its name
+:class: pw-figure
+```
+
+Only 3 of the 77 flagged households are flagged by all three rules, and 43 are flagged by the load-shape rule, so no
+single rule covers the others. A region that is left out of `counts` counts zero.
+
 ## See also
 
 - [Diagrams](../guide/diagrams.md) lists every diagram function, the canvas and the units.

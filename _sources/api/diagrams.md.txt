@@ -9,6 +9,7 @@
 .. autofunction:: pweza.diagrams.comparisons.lanes
 .. autofunction:: pweza.diagrams.measures.timeline
 .. autofunction:: pweza.diagrams.comparisons.nested
+.. autofunction:: pweza.diagrams.comparisons.overlap
 .. autofunction:: pweza.diagrams.measures.gauge
 .. autofunction:: pweza.diagrams.illustrations.tree
 .. autofunction:: pweza.diagrams.illustrations.cutoff

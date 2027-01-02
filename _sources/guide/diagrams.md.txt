@@ -27,6 +27,7 @@ pw.stack(["Application", "Library", "Engine"], title="Layers")
 | `pw.lanes` | lanes that route from today's practice to a changed one, with who acts and a strip of conditions |
 | `pw.timeline` | bars over shaded spans, with milestones on a line below |
 | `pw.nested` | sets as circles inside one another, with an optional overlapping set |
+| `pw.overlap` | two or three sets as overlapping circles, with the count of every region written in it |
 | `pw.gauge` | a half-circle dial with a limit, a marked range and a needle |
 | `pw.canvas` | a blank canvas in inches, for a diagram of your own |
 

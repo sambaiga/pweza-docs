@@ -25,6 +25,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `pw.overlap` draws two or three sets as overlapping circles with the count of every region written in it, and `Shape` has an `opacity` so that shapes that overlap show one another.
 - `fill_by=` and `colours=` on `pw.heatmap` fill each tile by a named category with a legend and print the value on it, for a grid of tests that shows the winner of each (a winner grid).
 - Two presets: `lagoon` (`pw.LAGOON`, `LAGOON_STYLE`), a deep teal with a deepened orange and a light cyan in serif type at body size and a 1.4:1 line plot, for print; and `web` (`WEB_STYLE`), the ocean colours in Inter with 9 pt labels and golden-ratio panels, for a page or a post. Both pass the contrast, colour-vision, greyscale and heatmap checks of the family.
 - `pw.ranking` (a ranking as thin bars on a pale track, with the values in a column and one category highlighted) and `pw.waterfall` (the steps between two levels as floating bars, one row for each step). A slope chart needs no new function: the examples draw it with `pw.line`.

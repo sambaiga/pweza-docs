@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2027-01-02T11:01:52.678653</dc:date>
+    <dc:date>2027-01-02T11:12:51.080389</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1323,48 +1323,48 @@ z
    <g id="LineCollection_1">
     <path d="M 59.46375 18.96 
 L 193.362055 18.96 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
     <path d="M 59.46375 38.56 
 L 193.362055 38.56 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
     <path d="M 59.46375 58.16 
 L 193.362055 58.16 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
     <path d="M 59.46375 77.76 
 L 193.362055 77.76 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
     <path d="M 59.46375 97.36 
 L 193.362055 97.36 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
     <path d="M 59.46375 116.96 
 L 193.362055 116.96 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
     <path d="M 59.46375 136.56 
 L 193.362055 136.56 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #ebeef0; stroke-width: 7"/>
    </g>
    <g id="LineCollection_2">
     <path d="M 59.46375 18.96 
 L 164.908665 18.96 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #0369a1; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #0369a1; stroke-width: 7"/>
     <path d="M 59.46375 38.56 
 L 134.446801 38.56 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
     <path d="M 59.46375 58.16 
 L 120.387479 58.16 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
     <path d="M 59.46375 77.76 
 L 92.268835 77.76 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
     <path d="M 59.46375 97.36 
 L 79.883242 97.36 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
     <path d="M 59.46375 116.96 
 L 73.857818 116.96 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
     <path d="M 59.46375 136.56 
 L 69.171377 136.56 
-" clip-path="url(#p7a27ec95f5)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
+" clip-path="url(#p52553e6585)" style="fill: none; stroke: #81b4d0; stroke-width: 7"/>
    </g>
    <g id="patch_3">
     <path d="M 59.46375 148.32 
@@ -1665,7 +1665,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p7a27ec95f5">
+  <clipPath id="p52553e6585">
    <rect x="59.46375" y="7.2" width="158" height="141.12"/>
   </clipPath>
  </defs>

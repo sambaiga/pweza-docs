@@ -751,6 +751,34 @@ sentence of explanation: here a recommendation made from past cases.</p>
 </div>
 <img alt="Four cards in a row numbered one to four, describe, retrieve, rank and recommend, each with an icon and a sentence" class="pw-figure" src="../_images/diagram-recommend.svg" />
 </section>
+<section id="which-rules-flag-the-same-households">
+<h2>Which rules flag the same households<a class="headerlink" href="#which-rules-flag-the-same-households" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.overlap</span></code> draws two or three sets as overlapping circles and writes the count of every region in it. A household
+flagged by several detection rules is counted once, in the region of exactly the rules that flagged it, so the figure
+shows how much the rules agree before any of them is trusted. The circles are equal whatever the counts, so read the
+numbers, not the areas. The counts are simulated for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Voltage rule"</span><span class="p">,</span> <span class="s2">"Load-shape rule"</span><span class="p">,</span> <span class="s2">"Statistical rule"</span><span class="p">]</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">overlap</span><span class="p">(</span>
+    <span class="n">rules</span><span class="p">,</span>
+    <span class="p">{</span>
+        <span class="p">(</span><span class="s2">"Voltage rule"</span><span class="p">,):</span> <span class="mi">18</span><span class="p">,</span>
+        <span class="p">(</span><span class="s2">"Load-shape rule"</span><span class="p">,):</span> <span class="mi">25</span><span class="p">,</span>
+        <span class="p">(</span><span class="s2">"Statistical rule"</span><span class="p">,):</span> <span class="mi">12</span><span class="p">,</span>
+        <span class="p">(</span><span class="s2">"Voltage rule"</span><span class="p">,</span> <span class="s2">"Load-shape rule"</span><span class="p">):</span> <span class="mi">9</span><span class="p">,</span>
+        <span class="p">(</span><span class="s2">"Voltage rule"</span><span class="p">,</span> <span class="s2">"Statistical rule"</span><span class="p">):</span> <span class="mi">4</span><span class="p">,</span>
+        <span class="p">(</span><span class="s2">"Load-shape rule"</span><span class="p">,</span> <span class="s2">"Statistical rule"</span><span class="p">):</span> <span class="mi">6</span><span class="p">,</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">rules</span><span class="p">):</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Households flagged"</span><span class="p">,</span>
+    <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Simulated counts for three detection rules"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">4.2</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Three overlapping circles for the voltage, load-shape and statistical rules, with the number of households flagged by exactly those rules written in each region and the size of each rule beside its name" class="pw-figure" src="../_images/diagram-overlap.svg" />
+<p>Only 3 of the 77 flagged households are flagged by all three rules, and 43 are flagged by the load-shape rule, so no
+single rule covers the others. A region that is left out of <code class="docutils literal notranslate"><span class="pre">counts</span></code> counts zero.</p>
+</section>
 <section id="see-also">
 <h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -814,6 +842,7 @@ sentence of explanation: here a recommendation made from past cases.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#records-kept-at-each-stage-of-a-review">Records kept at each stage of a review</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-funnel-of-checks">A funnel of checks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-steps-with-a-sentence-each">Four steps with a sentence each</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-rules-flag-the-same-households">Which rules flag the same households</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>
   </nav></div>

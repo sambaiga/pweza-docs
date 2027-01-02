@@ -34,6 +34,9 @@ Block diagrams are drawn with matplotlib at their final size, so a label of 8 pt
 .. image:: _static/gallery/nested.svg
    :class: pw-gallery-figure
    :width: 50%
+.. image:: _static/gallery/overlap.svg
+   :class: pw-gallery-figure
+   :width: 45%
 .. image:: _static/gallery/gauge.svg
    :class: pw-gallery-figure
    :width: 25%
