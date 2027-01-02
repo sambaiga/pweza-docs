@@ -666,6 +666,30 @@ the warranty of 1,500 cycles.</p>
 <p>The medians agree within about 10 %, but the interval narrows as the prior carries more knowledge. The flat prior cannot rule out a
 life below the warranty; the fleet prior can.</p>
 </section>
+<section id="two-methods-within-each-category">
+<h2>Two methods within each category<a class="headerlink" href="#two-methods-within-each-category" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pw.intervals</span></code> draws an estimate and its interval for each category and puts the groups of a category one under the
+other, so that two methods are compared feeder by feeder. The subject method is filled and the baseline is hollow and
+grey, which survives a greyscale print. The dotted line is the nominal coverage. The data are simulated for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">intervals</span><span class="p">(</span>
+    <span class="n">coverage</span><span class="p">,</span>
+    <span class="s2">"feeder"</span><span class="p">,</span>
+    <span class="s2">"coverage"</span><span class="p">,</span>
+    <span class="s2">"low"</span><span class="p">,</span>
+    <span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"method"</span><span class="p">,</span>
+    <span class="n">hollow</span><span class="o">=</span><span class="p">[</span><span class="s2">"quantile regression"</span><span class="p">],</span>
+    <span class="n">colours</span><span class="o">=</span><span class="p">[</span><span class="n">subject</span><span class="p">,</span> <span class="n">grey</span><span class="p">],</span>
+    <span class="n">reference</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Coverage of the 90 </span><span class="si">% i</span><span class="s2">nterval"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Coverage of a 90 percent interval on five feeders for two methods, filled blue dots near the dotted 0.9 line and hollow grey dots well to its left" class="pw-figure" src="../_images/forecast-coverage-intervals.svg" />
+<p>Quantile regression covers between 77 % and 83 % of the days on the five feeders, 7 to 13 points short of the nominal
+level, while the repaired method stays within 3 points of it on all five.</p>
+</section>
 <section id="how-many-to-flag">
 <h2>How many to flag<a class="headerlink" href="#how-many-to-flag" title="Link to this heading">#</a></h2>
 <p>Flagging every household with a p-value below 0.05 also flags about 5 % of the typical ones. The Benjamini-Hochberg rule
@@ -739,6 +763,7 @@ The corrected rule flags 26, and it is the one to act on.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scores-across-datasets">Scores across datasets</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-differences-are-real">Which differences are real</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-life-quoted-under-three-priors">The life quoted under three priors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-methods-within-each-category">Two methods within each category</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-to-flag">How many to flag</a></li>
 </ul>
   </nav></div>

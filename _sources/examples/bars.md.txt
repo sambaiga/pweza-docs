@@ -165,6 +165,36 @@ pw.forest(
 The medians agree within about 10 %, but the interval narrows as the prior carries more knowledge. The flat prior cannot rule out a
 life below the warranty; the fleet prior can.
 
+## Two methods within each category
+
+`pw.intervals` draws an estimate and its interval for each category and puts the groups of a category one under the
+other, so that two methods are compared feeder by feeder. The subject method is filled and the baseline is hollow and
+grey, which survives a greyscale print. The dotted line is the nominal coverage. The data are simulated for this page.
+
+```python
+pw.intervals(
+    coverage,
+    "feeder",
+    "coverage",
+    "low",
+    "high",
+    by="method",
+    hollow=["quantile regression"],
+    colours=[subject, grey],
+    reference=0.9,
+    xlabel="Coverage of the 90 % interval",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-coverage-intervals.svg
+:alt: Coverage of a 90 percent interval on five feeders for two methods, filled blue dots near the dotted 0.9 line and hollow grey dots well to its left
+:class: pw-figure
+```
+
+Quantile regression covers between 77 % and 83 % of the days on the five feeders, 7 to 13 points short of the nominal
+level, while the repaired method stays within 3 points of it on all five.
+
 ## How many to flag
 
 Flagging every household with a p-value below 0.05 also flags about 5 % of the typical ones. The Benjamini-Hochberg rule

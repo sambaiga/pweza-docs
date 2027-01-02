@@ -24,6 +24,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `pw.intervals`: an estimate and its interval for each category, with the groups of a category side by side, a hollow marker for chosen groups and an optional dotted reference; the colour names the group, unlike `pw.forest`, where it names the side of a reference.
 - `step="post"` or `"pre"` on `pw.line` draws the points as a staircase (a distribution or quantile function), and a band between two columns follows the steps; `log=True` draws the vertical axis on a logarithmic scale with a tick at every power of ten. `pw.summaries.cumulative` gives the empirical distribution or survival function of a column for each sample, and `pweza.axes.log_limits` the limits of a logarithmic axis. Examples: the tail of an error and quantile functions as staircases with their gap.
 - Two examples of `pw.fan` on one shared scale, a calm day that stays inside the outer band and a disturbed day on which a passing cloud takes the load out of it, with `spans` and `notes` marking the cloud.
 - `pw.network` (`Tap`, `network_layout`) draws a trunk line fed by a source on a pole, with pictograms tapped off it by dotted drops and a quantity, an icon and a unit over each; it replaces the chain version of the low-voltage feeder example.

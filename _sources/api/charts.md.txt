@@ -18,6 +18,7 @@
 .. autofunction:: pweza.charts.ridgeline.ridgeline
 .. autofunction:: pweza.charts.significance.significance
 .. autofunction:: pweza.charts.forest.forest
+.. autofunction:: pweza.charts.intervals.intervals
 .. autofunction:: pweza.charts.folds.folds
 .. autofunction:: pweza.charts.reliability.reliability
 .. autofunction:: pweza.charts.tradeoff.coverage_width
