@@ -1,8 +1,8 @@
 # Structure and process diagrams
 
-Five functions draw the structures that a chart cannot: `pw.tree` a hierarchy that adds up, `pw.cutoff` what is known
-before and after a cut in time, `pw.rollout` a series with predictions made from a cut, `pw.chain` stations with a
-flow forward and a flow back, and `pw.progression` waypoints along a line of time. They draw in the same colours by
+Six functions draw the structures that a chart cannot: `pw.tree` a hierarchy that adds up, `pw.cutoff` what is known
+before and after a cut in time, `pw.rollout` a series with predictions made from a cut, `pw.network` a trunk with things tapped off it, `pw.chain`
+stations with a flow forward and a flow back, and `pw.progression` waypoints along a line of time. They draw in the same colours by
 role as the charts: the subject is blue, the known supporting information is light blue and the quantity to notice is
 orange. The examples below use forecasting and energy settings, and each function takes its own names and icons, so the
 same call draws a different subject.
@@ -118,35 +118,62 @@ pw.rollout("recursive", steps=3, width=5.0)
 :class: pw-figure
 ```
 
-## A low-voltage feeder
+## A trunk with taps
 
-`pw.chain` draws a chain of sites on a ground line. Power moves forward along the chain, and the demand moves back
-against it: each dot marks a load that is to be forecast, at the substation, at the feeder and at the houses, and each
-is the sum of the load downstream of it. The unit of each load is written under its name.
+`pw.network` draws a trunk line fed by a source at its left end, with things tapped off it. The source stands on a pole
+(`transformer`) and each tap stands on the ground line, joined to the trunk by a dotted drop. Over the trunk each tap
+carries a quantity with its unit and an icon, and `lift` staggers neighbouring quantities so that their text does not
+meet. The colour of a quantity says what it is: the subject colour for a load and the highlight colour for the one
+to notice. Here a low-voltage feeder is fed by a transformer and serves four houses, one with solar panels and one
+with a car to charge.
 
 ```python
-from pweza.diagrams import Station
+from pweza.diagrams import Tap
 
-pw.chain(
+pw.network(
+    Tap(
+        "LV transformer",
+        "transformer",
+        "Net load and loading",
+        "kW, and kVA as a share of the rating",
+        lift=0.5,
+    ),
     [
-        Station(
-            "Substation",
-            "lightning-charge",
-            "Load of the substation",
-            "kW",
+        Tap(
+            picture="house",
+            quantity="Household demand",
+            unit="kW",
+            icon="house-fill",
         ),
-        Station("Feeder", "plug", "Load of the feeder", "kW"),
-        Station("Houses", "house", "Load of the houses", "kW"),
+        Tap(
+            picture="solar-house",
+            quantity="PV generation",
+            unit="kW",
+            icon="sun-fill",
+            tone="highlight",
+            lift=0.3,
+        ),
+        Tap(
+            picture="house",
+            quantity="EV charging",
+            unit="kW",
+            icon="lightning-charge-fill",
+            companion="car",
+        ),
+        Tap(
+            picture="house",
+            quantity="Voltage at the customer",
+            unit="pu, between 0.94 and 1.10",
+            align="right",
+            lift=0.3,
+        ),
     ],
-    goods="power",
-    orders="demand",
-    title="A low-voltage feeder",
-    width=5.5,
+    width=7.0,
 )
 ```
 
 ```{image} ../_static/guide/diagram-feeder.svg
-:alt: Three icons on a ground line, a substation, a feeder and houses, with a forward arrow labelled power below and a backward arrow labelled demand above, joining a dot and a heading for the load at each
+:alt: A horizontal line fed by a transformer on a pole at the left, with four houses standing on the ground and dotted drops up to dots on the line, the quantities written over them, household demand, PV generation in orange over a house with solar panels, EV charging beside a car, and the voltage at the customer
 :class: pw-figure
 ```
 

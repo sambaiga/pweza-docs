@@ -24,6 +24,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `pw.network` (`Tap`, `network_layout`) draws a trunk line fed by a source on a pole, with pictograms tapped off it by dotted drops and a quantity, an icon and a unit over each; it replaces the chain version of the low-voltage feeder example.
 - Pictograms (`crates`, `factory`, `warehouse`, `shop`, `house`, `solar-house`, `transformer`, `people`, `car`) drawn flat on a ground line: `Station(picture=...)` in `pw.chain` stands on the ground with low arrows, a glyph (`goods_icon="truck"`) over each and the lead word on the row of names, as in the original supply-chain figure.
 - `pw.compose` and `stack_layouts` stack layouts into one figure, the title of each later part becoming its heading; the supply-chain example shares its figure with the horizon strip.
 - `ellipse=` on `pw.scatter` draws the covariance ellipse of each group that holds the chosen share (`pweza.charts.ellipses.covariance_ellipse`), widening the axes to hold it.

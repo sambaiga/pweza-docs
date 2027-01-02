@@ -14,6 +14,7 @@
 .. autofunction:: pweza.diagrams.illustrations.cutoff
 .. autofunction:: pweza.diagrams.illustrations.rollout
 .. autofunction:: pweza.diagrams.illustrations.chain
+.. autofunction:: pweza.diagrams.illustrations.network
 .. autofunction:: pweza.diagrams.illustrations.progression
 .. autofunction:: pweza.diagrams.sheet.canvas
 .. autoclass:: pweza.diagrams.sheet.Canvas
@@ -51,6 +52,8 @@
 .. automodule:: pweza.diagrams.chains
    :members:
 .. automodule:: pweza.diagrams.progressions
+   :members:
+.. automodule:: pweza.diagrams.networks
    :members:
 .. automodule:: pweza.diagrams.stacking
    :members:
