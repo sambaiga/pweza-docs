@@ -27,6 +27,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- A pointplot example on the Categorical data page: `pw.line` with `by`, `lower` and `upper` over ordered categories draws means joined across them with a band, so no new function is needed.
 - `by=` on `pw.strip`: a second category dodged side by side within each category, in its own colour with a legend, with dots, means or boxes, on all three engines. Not with `clouds`.
 - A Utilities guide page (densities, ticks, colour arithmetic, sizes, settings, alt text), a section on the layout functions and the drawing functions in the diagram guide, and a test that every public name of `pweza` and `pweza.diagrams` appears in the documentation.
 - `summaries.mean_interval`: the mean of each group with a bootstrap interval, ready for `pw.bar` or `pw.intervals`; and a Categorical data page that answers the questions of a categorical variable with `pw.strip`, `pw.bar` and `pw.intervals`.

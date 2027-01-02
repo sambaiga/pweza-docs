@@ -9,6 +9,7 @@ A categorical variable names a group: the day of the week, the customer class, t
 | How do the group means differ, with their uncertainty? | `pw.bar(lower=, upper=)` or `pw.intervals`, after `summaries.mean_interval` | `barplot`, `pointplot` |
 | How many observations of each group pass a limit? | `pw.bar` on counts | `countplot` |
 | Does a second category change the answer? | `by=` on `pw.strip`, `pw.bar`, `pw.line` and `pw.intervals` | `hue`, `dodge` |
+| How does the mean move across ordered categories? | `pw.line` with `lower`, `upper` and `by` | `pointplot` |
 | How do two values of one group compare, row by row? | `pw.dumbbell` | paired `pointplot` |
 
 A figure has one panel, so where seaborn's `catplot` makes one panel for each value of `col`, pweza draws one figure for each and the document lays them out as subfigures.
@@ -89,6 +90,33 @@ pw.bar(
 ```
 
 The wet season is about 1 kW above the dry season on every day of the week, and the intervals of the two seasons do not overlap on any day, so the difference is not noise. Read the bars as means only: the strip above shows the spread of the days that a mean hides.
+
+## Means joined across ordered categories
+
+When the categories have an order, as the days of the week do, a line through the means shows the pattern across them, and a band the interval. `pw.line` draws it from the same frame: the categories are its horizontal axis, `by` gives one line for each season, `lower` and `upper` the band, and `uniform=True` draws the lines at one weight, since neither season is the subject.
+
+```python
+pw.line(
+    means,
+    "day",
+    "mean",
+    by="season",
+    lower="low",
+    upper="high",
+    markers=True,
+    uniform=True,
+    ylabel="Mean daily peak (kW)",
+    xlabel="Day of the week",
+    size="two_thirds",
+)
+```
+
+```{image} ../_static/guide/categorical-points.svg
+:alt: Two lines of the mean daily peak for each day of the week with a pale band round each, the wet season in orange about 1 kW above the dry season in blue on every day, both flat through Friday and falling on Saturday and Sunday, with a legend under the axis
+:class: pw-figure
+```
+
+Both seasons are flat from Monday to Friday and fall at the weekend, the wet season by the same amount as the dry season, so the seasons differ in level and not in weekly pattern.
 
 ## Counts of a category
 

@@ -580,7 +580,11 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">by=</span></code> on <code class="docutils literal notranslate"><span class="pre">pw.strip</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.bar</span></code>, <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.intervals</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hue</span></code>, <code class="docutils literal notranslate"><span class="pre">dodge</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>How do two values of one group compare, row by row?</p></td>
+<tr class="row-odd"><td><p>How does the mean move across ordered categories?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.line</span></code> with <code class="docutils literal notranslate"><span class="pre">lower</span></code>, <code class="docutils literal notranslate"><span class="pre">upper</span></code> and <code class="docutils literal notranslate"><span class="pre">by</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pointplot</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>How do two values of one group compare, row by row?</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pw.dumbbell</span></code></p></td>
 <td><p>paired <code class="docutils literal notranslate"><span class="pre">pointplot</span></code></p></td>
 </tr>
@@ -646,6 +650,27 @@
 </div>
 <img alt="Paired blue and orange bars for each day of the week, the dry and the wet season, with an interval at the top of each bar, the wet bar about 1 kW above the dry one on every day, and a dotted line at 8 kW" class="pw-figure" src="../_images/categorical-means.svg" />
 <p>The wet season is about 1 kW above the dry season on every day of the week, and the intervals of the two seasons do not overlap on any day, so the difference is not noise. Read the bars as means only: the strip above shows the spread of the days that a mean hides.</p>
+</section>
+<section id="means-joined-across-ordered-categories">
+<h2>Means joined across ordered categories<a class="headerlink" href="#means-joined-across-ordered-categories" title="Link to this heading">#</a></h2>
+<p>When the categories have an order, as the days of the week do, a line through the means shows the pattern across them, and a band the interval. <code class="docutils literal notranslate"><span class="pre">pw.line</span></code> draws it from the same frame: the categories are its horizontal axis, <code class="docutils literal notranslate"><span class="pre">by</span></code> gives one line for each season, <code class="docutils literal notranslate"><span class="pre">lower</span></code> and <code class="docutils literal notranslate"><span class="pre">upper</span></code> the band, and <code class="docutils literal notranslate"><span class="pre">uniform=True</span></code> draws the lines at one weight, since neither season is the subject.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">means</span><span class="p">,</span>
+    <span class="s2">"day"</span><span class="p">,</span>
+    <span class="s2">"mean"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"season"</span><span class="p">,</span>
+    <span class="n">lower</span><span class="o">=</span><span class="s2">"low"</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">uniform</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Mean daily peak (kW)"</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Day of the week"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Two lines of the mean daily peak for each day of the week with a pale band round each, the wet season in orange about 1 kW above the dry season in blue on every day, both flat through Friday and falling on Saturday and Sunday, with a legend under the axis" class="pw-figure" src="../_images/categorical-points.svg" />
+<p>Both seasons are flat from Monday to Friday and fall at the weekend, the wet season by the same amount as the dry season, so the seasons differ in level and not in weekly pattern.</p>
 </section>
 <section id="counts-of-a-category">
 <h2>Counts of a category<a class="headerlink" href="#counts-of-a-category" title="Link to this heading">#</a></h2>
@@ -717,6 +742,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-observation-of-each-group">Every observation of each group</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-second-category">A second category</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mean-with-its-uncertainty">The mean with its uncertainty</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#means-joined-across-ordered-categories">Means joined across ordered categories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counts-of-a-category">Counts of a category</a></li>
 </ul>
   </nav></div>
