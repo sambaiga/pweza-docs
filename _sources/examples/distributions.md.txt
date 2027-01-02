@@ -24,6 +24,77 @@ pw.density(
 :class: pw-figure
 ```
 
+## The tail of the error
+
+Two forecasters have the same typical error and differ in the rare large one. The share of days on which the error
+exceeds a size is the survival function of the error, and on a logarithmic axis a tail is a line whose slope says how
+fast the large errors die out. `pw.summaries.cumulative` returns the share above each error, `log=True` gives the
+axis a tick at every power of ten, and a dotted `reference` at 0.01 marks one day in a hundred. The data are simulated
+for this page.
+
+```python
+tail = pw.summaries.cumulative(
+    errors, "error", by="model", survival=True
+)
+tail = tail[tail["probability"] > 0]
+pw.line(
+    tail,
+    "error",
+    "probability",
+    by="model",
+    subject="heavy tail",
+    log=True,
+    reference=0.01,
+    notes=[(11.5, 0.018, "One day in a hundred")],
+    xlabel="Absolute error, kW",
+    ylabel="Share of days above",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-tail.svg
+:alt: Two falling curves on a logarithmic vertical axis, the heavy tail far above the light tail, crossing a dotted line at one day in a hundred
+:class: pw-figure
+```
+
+One day in a hundred the heavy-tailed forecaster errs by 9.5 kW or more and the light-tailed one by 5.4 kW or more,
+although their errors are alike on a typical day. A mean error would not show this; the tail does.
+
+## Quantile functions as staircases
+
+A quantile function gives the value below which a share of the observations falls. Drawn at a finite number of
+levels it is a staircase, which `step="pre"` draws, and the band between two staircases, given as `lower` and `upper`,
+follows the steps. The mean height of the band is the Wasserstein distance of order 1 between the two
+distributions. The data are simulated for this page.
+
+```python
+pw.line(
+    steps,
+    "probability",
+    "load",
+    by="series",
+    subject="forecast",
+    dashed=["observed"],
+    lower="low",
+    upper="high",
+    step="pre",
+    notes=[(0.08, 44.0, "Mean gap 3.0 kW")],
+    ticks=[0, 0.25, 0.5, 0.75, 1],
+    xlabel="Probability",
+    ylabel="Net load, kW",
+    size="half",
+)
+```
+
+```{image} ../_static/guide/forecast-quantile-steps.svg
+:alt: Two staircases of net load against probability with the gap between them shaded, narrow in the middle and wide in the upper tail
+:class: pw-figure
+```
+
+The forecast matches the observed load near the median and is too low in the upper tail, where the gap widens to
+more than ten kilowatts. A forecast that is too narrow is detected by the tails, and the mean gap summarises it in
+one number.
+
 ## The error across levels of the grid
 
 `pw.ridgeline` stacks one density for each group and orders them by median, the highest at the top, with a dashed

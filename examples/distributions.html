@@ -557,6 +557,65 @@ between the medians.</p>
 </div>
 <img alt="Two filled density curves of net load at 14:00, clear days low and cloudy days high, with dashed median lines" class="pw-figure" src="../_images/forecast-density.svg" />
 </section>
+<section id="the-tail-of-the-error">
+<h2>The tail of the error<a class="headerlink" href="#the-tail-of-the-error" title="Link to this heading">#</a></h2>
+<p>Two forecasters have the same typical error and differ in the rare large one. The share of days on which the error
+exceeds a size is the survival function of the error, and on a logarithmic axis a tail is a line whose slope says how
+fast the large errors die out. <code class="docutils literal notranslate"><span class="pre">pw.summaries.cumulative</span></code> returns the share above each error, <code class="docutils literal notranslate"><span class="pre">log=True</span></code> gives the
+axis a tick at every power of ten, and a dotted <code class="docutils literal notranslate"><span class="pre">reference</span></code> at 0.01 marks one day in a hundred. The data are simulated
+for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tail</span> <span class="o">=</span> <span class="n">pw</span><span class="o">.</span><span class="n">summaries</span><span class="o">.</span><span class="n">cumulative</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span> <span class="n">survival</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="n">tail</span> <span class="o">=</span> <span class="n">tail</span><span class="p">[</span><span class="n">tail</span><span class="p">[</span><span class="s2">"probability"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">tail</span><span class="p">,</span>
+    <span class="s2">"error"</span><span class="p">,</span>
+    <span class="s2">"probability"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"heavy tail"</span><span class="p">,</span>
+    <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">reference</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+    <span class="n">notes</span><span class="o">=</span><span class="p">[(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">0.018</span><span class="p">,</span> <span class="s2">"One day in a hundred"</span><span class="p">)],</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Absolute error, kW"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Share of days above"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Two falling curves on a logarithmic vertical axis, the heavy tail far above the light tail, crossing a dotted line at one day in a hundred" class="pw-figure" src="../_images/forecast-tail.svg" />
+<p>One day in a hundred the heavy-tailed forecaster errs by 9.5 kW or more and the light-tailed one by 5.4 kW or more,
+although their errors are alike on a typical day. A mean error would not show this; the tail does.</p>
+</section>
+<section id="quantile-functions-as-staircases">
+<h2>Quantile functions as staircases<a class="headerlink" href="#quantile-functions-as-staircases" title="Link to this heading">#</a></h2>
+<p>A quantile function gives the value below which a share of the observations falls. Drawn at a finite number of
+levels it is a staircase, which <code class="docutils literal notranslate"><span class="pre">step=&quot;pre&quot;</span></code> draws, and the band between two staircases, given as <code class="docutils literal notranslate"><span class="pre">lower</span></code> and <code class="docutils literal notranslate"><span class="pre">upper</span></code>,
+follows the steps. The mean height of the band is the Wasserstein distance of order 1 between the two
+distributions. The data are simulated for this page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">steps</span><span class="p">,</span>
+    <span class="s2">"probability"</span><span class="p">,</span>
+    <span class="s2">"load"</span><span class="p">,</span>
+    <span class="n">by</span><span class="o">=</span><span class="s2">"series"</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"forecast"</span><span class="p">,</span>
+    <span class="n">dashed</span><span class="o">=</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">],</span>
+    <span class="n">lower</span><span class="o">=</span><span class="s2">"low"</span><span class="p">,</span>
+    <span class="n">upper</span><span class="o">=</span><span class="s2">"high"</span><span class="p">,</span>
+    <span class="n">step</span><span class="o">=</span><span class="s2">"pre"</span><span class="p">,</span>
+    <span class="n">notes</span><span class="o">=</span><span class="p">[(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">44.0</span><span class="p">,</span> <span class="s2">"Mean gap 3.0 kW"</span><span class="p">)],</span>
+    <span class="n">ticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Probability"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Net load, kW"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"half"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="Two staircases of net load against probability with the gap between them shaded, narrow in the middle and wide in the upper tail" class="pw-figure" src="../_images/forecast-quantile-steps.svg" />
+<p>The forecast matches the observed load near the median and is too low in the upper tail, where the gap widens to
+more than ten kilowatts. A forecast that is too narrow is detected by the tails, and the mean gap summarises it in
+one number.</p>
+</section>
 <section id="the-error-across-levels-of-the-grid">
 <h2>The error across levels of the grid<a class="headerlink" href="#the-error-across-levels-of-the-grid" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.ridgeline</span></code> stacks one density for each group and orders them by median, the highest at the top, with a dashed
@@ -697,6 +756,8 @@ check.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-distribution-on-two-kinds-of-day">The distribution on two kinds of day</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tail-of-the-error">The tail of the error</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantile-functions-as-staircases">Quantile functions as staircases</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-across-levels-of-the-grid">The error across levels of the grid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-households-are-unusual">Which households are unusual</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-rains-begin">When the rains begin</a></li>
