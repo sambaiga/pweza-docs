@@ -27,6 +27,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `summaries.mean_interval`: the mean of each group with a bootstrap interval, ready for `pw.bar` or `pw.intervals`; and a Categorical data page that answers the questions of a categorical variable with `pw.strip`, `pw.bar` and `pw.intervals`.
 - `rules=[(x, label)]` on `pw.line` and `pw.fan`: a dotted vertical line with its label centred at the top of the plot, for a chosen value or the date of a change. The number-of-groups example uses it.
 - `pw.overlap` draws two or three sets as overlapping circles with the count of every region written in it, and `Shape` has an `opacity` so that shapes that overlap show one another.
 - `fill_by=` and `colours=` on `pw.heatmap` fill each tile by a named category with a legend and print the value on it, for a grid of tests that shows the winner of each (a winner grid).

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2027-01-02T11:48:08.595727</dc:date>
+    <dc:date>2027-01-02T11:55:02.792442</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ C 23.176317 123.621545 12.96 148.285916 12.96 174.000009
 C 12.96 199.714101 23.176317 224.378473 41.358926 242.561082 
 C 59.541536 260.743692 84.205907 270.960009 109.92 270.960009 
 z
-" clip-path="url(#p05171de76e)" style="fill: #0369a1; fill-opacity: 0.38; stroke: #0369a1; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p41a54892a0)" style="fill: #0369a1; fill-opacity: 0.38; stroke: #0369a1; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 206.88 270.960009 
@@ -53,7 +53,7 @@ C 120.136317 123.621545 109.92 148.285916 109.92 174.000009
 C 109.92 199.714101 120.136317 224.378473 138.318926 242.561082 
 C 156.501536 260.743692 181.165907 270.960009 206.88 270.960009 
 z
-" clip-path="url(#p05171de76e)" style="fill: #e26029; fill-opacity: 0.38; stroke: #e26029; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p41a54892a0)" style="fill: #e26029; fill-opacity: 0.38; stroke: #e26029; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 158.4 354.929832 
@@ -66,7 +66,7 @@ C 71.656317 207.591368 61.44 232.255739 61.44 257.969832
 C 61.44 283.683925 71.656317 308.348296 89.838926 326.530906 
 C 108.021536 344.713515 132.685907 354.929832 158.4 354.929832 
 z
-" clip-path="url(#p05171de76e)" style="fill: #81b4d0; fill-opacity: 0.38; stroke: #81b4d0; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p41a54892a0)" style="fill: #81b4d0; fill-opacity: 0.38; stroke: #81b4d0; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Households flagged -->
@@ -2175,7 +2175,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p05171de76e">
+  <clipPath id="p41a54892a0">
    <rect x="7.2" y="7.2" width="302.4" height="377.969832"/>
   </clipPath>
  </defs>

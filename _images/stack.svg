@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2027-01-02T11:48:03.583322</dc:date>
+    <dc:date>2027-01-02T11:54:55.200520</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -32,32 +32,32 @@ z
    <g id="patch_2">
     <path d="M 122.4 97.2 
 Q 122.4 111.6 122.4 125.105573 
-" clip-path="url(#pcfa00f3cb4)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
     <path d="M 123.8 122.305573 
 L 122.4 125.105573 
 L 121 122.305573 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="patch_3">
     <path d="M 122.4 169.2 
 Q 122.4 183.6 122.4 197.105573 
-" clip-path="url(#pcfa00f3cb4)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
     <path d="M 123.8 194.305573 
 L 122.4 197.105573 
 L 121 194.305573 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="patch_4">
     <path d="M 122.4 241.2 
 Q 122.4 255.6 122.4 269.105573 
-" clip-path="url(#pcfa00f3cb4)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: none; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
     <path d="M 123.8 266.305573 
 L 122.4 269.105573 
 L 121 266.305573 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="patch_5">
     <path d="M 18 97.2 
@@ -70,7 +70,7 @@ Q 14.4 54 14.4 57.6
 L 14.4 93.6 
 Q 14.4 97.2 18 97.2 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #e1edf4; stroke: #74accb; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #e1edf4; stroke: #74accb; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 18 169.2 
@@ -83,7 +83,7 @@ Q 14.4 126 14.4 129.6
 L 14.4 165.6 
 Q 14.4 169.2 18 169.2 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #fcece5; stroke: #efa889; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #fcece5; stroke: #efa889; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 18 241.2 
@@ -96,7 +96,7 @@ Q 14.4 198 14.4 201.6
 L 14.4 237.6 
 Q 14.4 241.2 18 241.2 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #e1edf4; stroke: #74accb; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #e1edf4; stroke: #74accb; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 18 313.2 
@@ -109,7 +109,7 @@ Q 14.4 270 14.4 273.6
 L 14.4 309.6 
 Q 14.4 313.2 18 313.2 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #e1edf4; stroke: #74accb; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #e1edf4; stroke: #74accb; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 14.4 92.88 
@@ -117,7 +117,7 @@ L 18 92.88
 L 18 58.32 
 L 14.4 58.32 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #0369a1"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #0369a1"/>
    </g>
    <g id="text_1">
     <!-- Application -->
@@ -443,7 +443,7 @@ L 18 164.88
 L 18 130.32 
 L 14.4 130.32 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #e26029"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #e26029"/>
    </g>
    <g id="text_2">
     <!-- Library -->
@@ -586,7 +586,7 @@ L 18 236.88
 L 18 202.32 
 L 14.4 202.32 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #0369a1"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #0369a1"/>
    </g>
    <g id="text_3">
     <!-- Engine -->
@@ -752,7 +752,7 @@ L 18 308.88
 L 18 274.32 
 L 14.4 274.32 
 z
-" clip-path="url(#pcfa00f3cb4)" style="fill: #0369a1"/>
+" clip-path="url(#pc22d1bc4c0)" style="fill: #0369a1"/>
    </g>
    <g id="text_4">
     <!-- Hardware -->
@@ -1727,7 +1727,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pcfa00f3cb4">
+  <clipPath id="pc22d1bc4c0">
    <rect x="7.2" y="7.2" width="230.4" height="313.2"/>
   </clipPath>
  </defs>

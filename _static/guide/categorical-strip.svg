@@ -1,0 +1,457 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" display="block" class="plt-container" width="309.0" height="186.0"><title>The daily peak load of a feeder in the dry season for each day of the week as a column of grey points with an orange bar at the mean, weekdays near 7 kW, Saturday near 6 and Sunday near 5, with a dotted line at 8 kW that only three Thursday points pass</title><desc>The daily peak load of a feeder in the dry season for each day of the week as a column of grey points with an orange bar at the mean, weekdays near 7 kW, Saturday near 6 and Sunday near 5, with a dotted line at 8 kW that only three Thursday points pass</desc><style>@font-face{font-family:'Jost';font-weight:700;src:url(data:font/woff;base64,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)}@font-face{font-family:'Libre Franklin';font-weight:400;src:url(data:font/woff;base64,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)}</style>
+  <style type="text/css">
+  .plt-container {
+   font-family: sans-serif;
+   user-select: none;
+   -webkit-user-select: none;
+   -moz-user-select: none;
+   -ms-user-select: none;
+}
+text {
+   text-rendering: optimizeLegibility;
+}
+#pHgQq9M .plot-title {
+fill:#1e293b;
+font-weight: bold;
+font-style: normal;
+font-family: Jost;
+font-size: 13.194444444444445px;
+
+}
+#pHgQq9M .plot-subtitle {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#pHgQq9M .plot-caption {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 9.722222222222221px;
+
+}
+#pHgQq9M .plot-tag {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 16.0px;
+
+}
+#pHgQq9M .hyperlink-element {
+fill:#118ed8;
+font-weight: normal;
+font-style: normal;
+
+}
+#pHgQq9M .legend-title {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 15.0px;
+
+}
+#pHgQq9M .legend-item {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 9.722222222222221px;
+
+}
+#pHgQq9M .axis-title-x {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#pHgQq9M .axis-text-x {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#dhuLLmL .axis-tooltip-text-x {
+fill:#ffffff;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pHgQq9M .axis-title-y {
+fill:#1e293b;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#pHgQq9M .axis-text-y {
+fill:#6b7280;
+font-weight: normal;
+font-style: normal;
+font-family: Libre Franklin;
+font-size: 11.11111111111111px;
+
+}
+#dhuLLmL .axis-tooltip-text-y {
+fill:#ffffff;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pHgQq9M .facet-strip-text-x {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#pHgQq9M .facet-strip-text-y {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dhuLLmL .tooltip-text {
+fill:#474747;
+font-weight: normal;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dhuLLmL .tooltip-title {
+fill:#474747;
+font-weight: bold;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+#dhuLLmL .tooltip-label {
+fill:#474747;
+font-weight: bold;
+font-style: normal;
+font-family: sans-serif;
+font-size: 13.0px;
+
+}
+
+  </style>
+  <g id="pHgQq9M">
+    <path fill-rule="evenodd" fill="rgb(255,255,255)" fill-opacity="1.0" d="M0.0 0.0 L0.0 186.0 L309.0 186.0 L309.0 0.0 Z">
+    </path>
+    <g transform="translate(17.0 6.0 ) ">
+      <g>
+        <g transform="translate(8.752820000780787 0.0 ) ">
+          <g>
+          </g>
+        </g>
+        <g transform="translate(8.752820000780787 0.0 ) ">
+          <g>
+          </g>
+        </g>
+      </g>
+      <g clip-path="url(#cQLQ0Ur)" clip-bounds-jfx="[rect (8.752820000780787, 0.0), (277.2471799992192, 150.0)]">
+        <g transform="translate(8.752820000780787 0.0 ) ">
+          <g>
+            <g buffered-rendering="static">
+              <line x1="0.0" y1="16.727232509957986" x2="277.24717999921927" y2="16.727232509957986" stroke="rgb(107,114,128)" stroke-opacity="1.0" fill="none" stroke-width="0.7333333333333334" stroke-dasharray="0.7333333333333334,2.2" stroke-dashoffset="0.0">
+              </line>
+            </g>
+            <g buffered-rendering="static">
+              <g>
+                <g >
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="25.941560656683066" cy="67.77173095817176" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="20.893714740065143" cy="55.43979077088355" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="17.74803813049411" cy="49.019306732815664" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="17.41196109130729" cy="78.56300844919718" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="28.365414317087115" cy="46.01616415816764" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="29.733118255925554" cy="55.605474015499595" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="25.52464627027009" cy="45.72965529145034" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="27.213711042196664" cy="55.28071883642983" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="24.65838698478904" cy="38.63918337055841" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="30.039925665581045" cy="77.91942452861082" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="28.400929198589715" cy="27.151387278525988" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="17.222390898278924" cy="37.883763588042996" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="28.972159973662734" cy="71.6002360166367" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="17.64647013427019" cy="48.027125388189404" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="27.215895366584995" cy="52.05658766465402" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="19.59961985762461" cy="93.03479441507432" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="29.05154861431216" cy="49.24214464718014" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="24.628639903736577" cy="71.32788627074129" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="21.305119907243743" cy="65.05383662188385" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="22.995759426336257" cy="71.64566760021168" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="55.762392372694" cy="59.031509154423446" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="57.08168025535429" cy="49.68141329079282" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="64.59266570404199" cy="49.214030338617476" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="64.27048748238565" cy="80.19036635930664" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="63.833247140037706" cy="56.05002946638524" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="60.64777936366193" cy="76.1807004503614" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="69.08249618762837" cy="74.79576160883482" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="68.85738160024955" cy="57.51380471294246" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="64.79774938119431" cy="35.023272031918424" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="64.31543953398327" cy="39.22193596132959" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="64.83768323220923" cy="62.334675240362515" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="60.71987100455694" cy="64.31317681099202" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="57.2303382940971" cy="66.50168842465428" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="65.29193247637376" cy="48.3531148816256" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="62.5955223946714" cy="33.50146408705933" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="59.6382007769653" cy="50.685694315153484" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="62.05222382144297" cy="38.06378406812843" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="67.60155492244382" cy="45.12300337105313" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="68.21409725691753" cy="22.884589571617937" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="60.2919540425091" cy="88.56246508450528" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="101.41865057658124" cy="87.77072381354188" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="97.98637026990092" cy="51.6177275725737" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="101.73169058936105" cy="35.99779485639726" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="98.20691010583788" cy="55.585658407004075" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="98.94527353568643" cy="39.94045509085137" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="105.80068460949217" cy="69.85899609917502" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="96.68429198322328" cy="71.46477356117671" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="102.12882469000503" cy="61.31049032291327" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="94.71640181110806" cy="32.166920755350645" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="105.00839642903581" cy="34.87876513483454" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="104.38224159863769" cy="61.24832377781689" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="96.85217797455756" cy="44.517327993263564" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="105.61110086339752" cy="60.01961458212139" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="94.366557450924" cy="47.53026507406665" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="98.18224429545664" cy="68.75063747958049" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="95.62738733128155" cy="48.77641443322952" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="99.75254903563372" cy="61.66925358072882" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="104.5090782351018" cy="48.73535562351546" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="96.73219775891428" cy="60.10326787955944" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="94.27655430375846" cy="63.27782040294943" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="137.31138835106773" cy="42.665738129589386" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="134.4788094268976" cy="51.10682356629977" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="132.99734715537653" cy="44.38229221180086" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="139.72798309766566" cy="52.627510174395866" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="135.85610589222662" cy="33.30642157997201" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="140.9881401593308" cy="60.046688267804626" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="134.49259020821475" cy="30.40668810633406" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="144.70166998945805" cy="19.87048482813313" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="136.76915237326133" cy="49.8177698299188" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="133.20002035156662" cy="12.139476513271632" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="140.3985422770954" cy="6.818181818181813" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="144.49602282251342" cy="36.499101537440595" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="137.80390740199417" cy="70.18437932912343" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="144.87320648375228" cy="75.01243993175888" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="138.62215766764461" cy="48.07598171876626" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="137.59564853323323" cy="11.565420266376094" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="140.2762597799023" cy="34.03960492062626" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="145.43007478823588" cy="30.60722922189845" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="144.7955751825013" cy="49.481523248111245" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="138.0742988035527" cy="58.70843096211914" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="180.355109889836" cy="31.594517523311424" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="176.77647455227063" cy="59.29393139688037" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="177.21488434544236" cy="42.23626982785717" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="180.740829759629" cy="28.989923173316384" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="175.63861299751795" cy="37.87981686660419" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="180.03553865686368" cy="28.73902647337343" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="179.71465560554174" cy="46.89490898439399" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="182.7517743925828" cy="27.36190119093166" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="171.5180799510539" cy="30.98225178370808" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="179.96035946770806" cy="69.41304921004075" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="182.688042946489" cy="58.04962271892475" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="183.24485969338355" cy="52.08608925319015" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="170.14018903102954" cy="26.287999662456258" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="181.81115587276503" cy="32.90103026540365" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="183.42727711240593" cy="33.258181386375355" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="183.09753819055823" cy="35.31699350549454" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="171.9831867812926" cy="26.645487328308917" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="183.30951039823" cy="20.86743813471361" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="182.1726605165516" cy="48.92909771070933" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="181.24383579193648" cy="68.31318954772118" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="214.7251017062162" cy="72.8358509435379" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="211.32094162532925" cy="89.23725930019165" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="219.15041563198764" cy="84.40647161235367" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="220.8228290186853" cy="88.57084322162342" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="211.78503075726056" cy="106.13225941063877" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="215.53548582564093" cy="113.579188261631" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="214.2132012910326" cy="67.28070763308963" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="220.92576090010786" cy="64.87101840897594" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="208.68325949765526" cy="67.89879585663846" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="218.18979700431552" cy="81.42403233310355" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="216.5726034520429" cy="80.29626107740287" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="208.51628778115688" cy="93.15637928988062" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="218.01401189662073" cy="84.04716939965829" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="208.3461775874221" cy="92.8553168488271" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="218.54648086348064" cy="95.49019580094847" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="215.17562790795222" cy="81.48074213718374" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="220.899460061519" cy="53.55315078812944" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="209.03481513867848" cy="120.55483488412472" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="219.69258327387305" cy="74.06701562692709" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="209.0431670891286" cy="72.68008162951975" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="251.04814606553947" cy="132.9799701297082" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="252.2303017343366" cy="104.39840519493029" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="259.5958659134334" cy="108.36194504152593" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="254.04409096279096" cy="118.94181826570542" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="249.87346050137012" cy="119.54683156571377" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="249.63715133188265" cy="136.5673513496017" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="258.524311151789" cy="78.32597403168771" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="249.41984977170665" cy="66.3462195528544" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="248.02699583146165" cy="80.58581181126982" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="250.2785552532266" cy="115.64584637426867" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="254.37254257047147" cy="104.91785974355457" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="253.9321654964249" cy="103.20568237507092" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="257.44638037468474" cy="125.46962135336219" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="254.01995134564152" cy="115.09810813680778" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="250.27979884325697" cy="100.2866970049686" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="251.9910572707247" cy="118.14939503438984" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="257.5620020042605" cy="143.1818181818182" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="254.92772520379384" cy="133.9828978937543" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="259.4998452970666" cy="105.49204422281369" r="3.0250000000000004" />
+                  <circle fill="#6b7280" fill-opacity="0.8" stroke="#000000" stroke-opacity="0.0" stroke-width="0.0" cx="251.39313915241917" cy="116.56750426506449" r="3.0250000000000004" />
+                </g>
+              </g>
+            </g>
+            <g buffered-rendering="static">
+              <line x1="12.602144545419057" y1="57.85039433014629" x2="35.51513462799917" y2="57.85039433014629" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="none" stroke-width="3.5200000000000005">
+              </line>
+              <line x1="50.79046134971923" y1="54.86132396150319" x2="73.70345143229932" y2="54.86132396150319" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="none" stroke-width="3.5200000000000005">
+              </line>
+              <line x1="88.97877815401941" y1="55.2610293220325" x2="111.89176823659949" y2="55.2610293220325" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="none" stroke-width="3.5200000000000005">
+              </line>
+              <line x1="127.16709495831957" y1="40.86810930809611" x2="150.0800850408997" y2="40.86810930809611" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="none" stroke-width="3.5200000000000005">
+              </line>
+              <line x1="165.35541176261975" y1="40.30203629718579" x2="188.26840184519986" y2="40.30203629718579" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="none" stroke-width="3.5200000000000005">
+              </line>
+              <line x1="203.54372856691992" y1="84.22087872321927" x2="226.45671864950003" y2="84.22087872321927" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="none" stroke-width="3.5200000000000005">
+              </line>
+              <line x1="241.7320453712201" y1="111.40259007644352" x2="264.6450354538002" y2="111.40259007644352" stroke="rgb(226,96,41)" stroke-opacity="1.0" fill="none" stroke-width="3.5200000000000005">
+              </line>
+            </g>
+          </g>
+        </g>
+        <defs>
+          <clipPath id="csq7MSg">
+            <rect x="8.752820000780787" y="0.0" width="277.2471799992192" height="150.0">
+            </rect>
+          </clipPath>
+        </defs>
+        <defs>
+          <clipPath id="cW8LoAG">
+            <rect x="8.752820000780787" y="0.0" width="277.2471799992192" height="150.0">
+            </rect>
+          </clipPath>
+        </defs>
+        <defs>
+          <clipPath id="cQLQ0Ur">
+            <rect x="8.752820000780787" y="0.0" width="277.2471799992192" height="150.0">
+            </rect>
+          </clipPath>
+        </defs>
+      </g>
+      <g>
+        <g transform="translate(8.752820000780787 150.0 ) ">
+          <g transform="translate(24.058639586709113 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>Mon</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(62.246956391009284 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>Tue</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(100.43527319530945 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>Wed</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(138.62358999960964 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>Thu</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(176.8119068039098 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>Fri</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(215.00022360820998 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>Sat</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(253.18854041251018 0.0 ) ">
+            <g transform="translate(0.0 2.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-x" text-anchor="middle" dy="0.7em">
+                <tspan>Sun</tspan>
+              </text>
+            </g>
+          </g>
+          <line x1="0.0" y1="0.0" x2="277.2471799992192" y2="0.0" stroke-width="0.5" stroke="rgb(206,212,218)" stroke-opacity="1.0">
+          </line>
+        </g>
+        <g transform="translate(8.752820000780787 0.0 ) ">
+          <g transform="translate(0.0 141.4403962247788 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>4</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 79.08381436736838 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>6</tspan>
+              </text>
+            </g>
+          </g>
+          <g transform="translate(0.0 16.727232509957986 ) ">
+            <g transform="translate(-2.0 0.0 ) ">
+              <text style="font-size:11.0px;" y="0.0" class="axis-text-y" text-anchor="end" dy="0.35em">
+                <tspan>8</tspan>
+              </text>
+            </g>
+          </g>
+          <line x1="0.0" y1="0.0" x2="0.0" y2="150.0" stroke-width="0.5" stroke="rgb(206,212,218)" stroke-opacity="1.0">
+          </line>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(11.8 81.0 ) rotate(-90.0 ) ">
+      <text style="font-size:11.0px;" y="0.0" class="axis-title-y" text-anchor="middle">
+        <tspan>Daily peak (kW)</tspan>
+      </text>
+    </g>
+    <g transform="translate(164.3764100003904 180.8 ) ">
+      <text style="font-size:11.0px;" y="0.0" class="axis-title-x" text-anchor="middle">
+        <tspan>Day of the week</tspan>
+      </text>
+    </g>
+    <path fill="rgb(0,0,0)" fill-opacity="0.0" stroke="rgb(255,255,255)" stroke-opacity="1.0" stroke-width="0.0" d="M0.0 0.0 L0.0 186.0 L309.0 186.0 L309.0 0.0 Z" pointer-events="none">
+    </path>
+  </g>
+  <g id="dhuLLmL">
+  </g>
+</svg>
