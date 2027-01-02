@@ -43,6 +43,7 @@ Every chart takes a frame, the names of its columns and the shared options of th
 | Option | Charts | What it does |
 |---|---|---|
 | `clouds`, `boxes` | `pw.strip` | the half-violin and the box of a raincloud |
+| `swarm` | `pw.strip` | dots placed beside one another so that none overlaps another |
 | `medians` | `pw.density` | a dashed line at the median of each group, written in its label |
 | `bandwidth` | `pw.density`, `pw.ridgeline` | the smoothing of the density |
 | `expected` | `pw.histogram` | a dashed level for the count each bin would hold under an expectation, such as `"uniform"` |

@@ -4,7 +4,7 @@ A categorical variable names a group: the day of the week, the customer class, t
 
 | Question | Chart | Compare with seaborn |
 |---|---|---|
-| Where does each group sit, and how do its observations spread? | `pw.strip` | `stripplot`, `swarmplot` |
+| Where does each group sit, and how do its observations spread? | `pw.strip`, with `swarm=True` for dots that do not overlap | `stripplot`, `swarmplot` |
 | What is the shape of the values of each group? | `pw.strip(clouds=True, boxes=True)`, `pw.density`, `pw.ridgeline` | `violinplot`, `boxplot`, `boxenplot` |
 | How do the group means differ, with their uncertainty? | `pw.bar(lower=, upper=)` or `pw.intervals`, after `summaries.mean_interval` | `barplot`, `pointplot` |
 | How many observations of each group pass a limit? | `pw.bar` on counts | `countplot` |
@@ -36,6 +36,31 @@ pw.strip(
 ```
 
 For the shape of each group rather than its points, `clouds=True` adds a half density and `boxes=True` a box; the [raincloud](distributions.md) shows them.
+
+## Dots that do not overlap
+
+A random scatter can hide points behind one another where the values are dense. `swarm=True` places the dots beside one another instead, nearest the axis of the category first, so that none overlaps another and the width of a swarm shows where the values are dense. The placement is deterministic, so the figure is the same on every run. Here it shows the wet-season peaks against the limit: a count can be read straight off the dots above the dotted line.
+
+```python
+wet = peaks[peaks["season"] == "Wet"]
+pw.strip(
+    wet,
+    "day",
+    "peak",
+    swarm=True,
+    reference=8.0,
+    xlabel="Day of the week",
+    ylabel="Daily peak (kW)",
+    size="two_thirds",
+)
+```
+
+```{image} ../_static/guide/categorical-swarm.svg
+:alt: The wet-season daily peak for each day of the week as a swarm of grey points with an orange bar at the mean, none overlapping another, most of Friday's points above a dotted line at 8 kW and none of Saturday's or Sunday's
+:class: pw-figure
+```
+
+In the wet season 17 of the 20 Friday peaks and 12 of the 20 Thursday peaks pass the limit, and none of the weekend peaks do. `swarm` works with `by`, `boxes` and `clouds`; with `clouds` the swarm sits to the right of the density.
 
 ## A second category
 

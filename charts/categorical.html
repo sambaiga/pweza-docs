@@ -561,7 +561,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Where does each group sit, and how do its observations spread?</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pw.strip</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pw.strip</span></code>, with <code class="docutils literal notranslate"><span class="pre">swarm=True</span></code> for dots that do not overlap</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">stripplot</span></code>, <code class="docutils literal notranslate"><span class="pre">swarmplot</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>What is the shape of the values of each group?</p></td>
@@ -608,6 +608,25 @@
 </div>
 <img alt="The daily peak load of a feeder in the dry season for each day of the week as a column of grey points with an orange bar at the mean, weekdays near 7 kW, Saturday near 6 and Sunday near 5, with a dotted line at 8 kW that only three Thursday points pass" class="pw-figure" src="../_images/categorical-strip.svg" />
 <p>For the shape of each group rather than its points, <code class="docutils literal notranslate"><span class="pre">clouds=True</span></code> adds a half density and <code class="docutils literal notranslate"><span class="pre">boxes=True</span></code> a box; the <a class="reference internal" href="distributions.html"><span class="std std-doc">raincloud</span></a> shows them.</p>
+</section>
+<section id="dots-that-do-not-overlap">
+<h2>Dots that do not overlap<a class="headerlink" href="#dots-that-do-not-overlap" title="Link to this heading">#</a></h2>
+<p>A random scatter can hide points behind one another where the values are dense. <code class="docutils literal notranslate"><span class="pre">swarm=True</span></code> places the dots beside one another instead, nearest the axis of the category first, so that none overlaps another and the width of a swarm shows where the values are dense. The placement is deterministic, so the figure is the same on every run. Here it shows the wet-season peaks against the limit: a count can be read straight off the dots above the dotted line.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wet</span> <span class="o">=</span> <span class="n">peaks</span><span class="p">[</span><span class="n">peaks</span><span class="p">[</span><span class="s2">"season"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Wet"</span><span class="p">]</span>
+<span class="n">pw</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span>
+    <span class="n">wet</span><span class="p">,</span>
+    <span class="s2">"day"</span><span class="p">,</span>
+    <span class="s2">"peak"</span><span class="p">,</span>
+    <span class="n">swarm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">reference</span><span class="o">=</span><span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Day of the week"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Daily peak (kW)"</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="s2">"two_thirds"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="The wet-season daily peak for each day of the week as a swarm of grey points with an orange bar at the mean, none overlapping another, most of Friday's points above a dotted line at 8 kW and none of Saturday's or Sunday's" class="pw-figure" src="../_images/categorical-swarm.svg" />
+<p>In the wet season 17 of the 20 Friday peaks and 12 of the 20 Thursday peaks pass the limit, and none of the weekend peaks do. <code class="docutils literal notranslate"><span class="pre">swarm</span></code> works with <code class="docutils literal notranslate"><span class="pre">by</span></code>, <code class="docutils literal notranslate"><span class="pre">boxes</span></code> and <code class="docutils literal notranslate"><span class="pre">clouds</span></code>; with <code class="docutils literal notranslate"><span class="pre">clouds</span></code> the swarm sits to the right of the density.</p>
 </section>
 <section id="a-second-category">
 <h2>A second category<a class="headerlink" href="#a-second-category" title="Link to this heading">#</a></h2>
@@ -740,6 +759,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-observation-of-each-group">Every observation of each group</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dots-that-do-not-overlap">Dots that do not overlap</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-second-category">A second category</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mean-with-its-uncertainty">The mean with its uncertainty</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#means-joined-across-ordered-categories">Means joined across ordered categories</a></li>

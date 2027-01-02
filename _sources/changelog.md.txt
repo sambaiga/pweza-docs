@@ -28,6 +28,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ### Added
 
+- `swarm=True` on `pw.strip`: dots placed beside one another so that none overlaps another, deterministic, with `by`, `boxes` and `clouds` (`pweza.charts.swarm.swarm_offsets`).
 - A pointplot example on the Categorical data page: `pw.line` with `by`, `lower` and `upper` over ordered categories draws means joined across them with a band, so no new function is needed.
 - `by=` on `pw.strip`: a second category dodged side by side within each category, in its own colour with a legend, with dots, means or boxes, on all three engines. Not with `clouds`.
 - A Utilities guide page (densities, ticks, colour arithmetic, sizes, settings, alt text), a section on the layout functions and the drawing functions in the diagram guide, and a test that every public name of `pweza` and `pweza.diagrams` appears in the documentation.
