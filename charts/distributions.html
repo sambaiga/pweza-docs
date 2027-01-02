@@ -597,6 +597,28 @@ the errors of a few folds or days, where a density would invent a shape from a h
 dotted level.</p>
 <img alt="A strip chart of fold errors by model" class="pw-figure" src="../_images/strip-letsplot.svg" />
 </section>
+<section id="raincloud">
+<h2>Raincloud<a class="headerlink" href="#raincloud" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">clouds=True</span></code> draws a half density to the left of each category and moves the dots to its right, so that the shape of
+the distribution and every observation show together; <code class="docutils literal notranslate"><span class="pre">boxes=True</span></code> replaces the bar at the mean with the median, the
+quartiles and whiskers that reach the furthest observation within 1.5 interquartile ranges of the box. The clouds share
+one height scale, so a category with a wider spread has a flatter and longer cloud. A category needs at least two
+observations to have a cloud.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pw</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span>
+    <span class="n">errors</span><span class="p">,</span>
+    <span class="s2">"horizon"</span><span class="p">,</span>
+    <span class="s2">"error"</span><span class="p">,</span>
+    <span class="n">clouds</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">boxes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Horizon"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Absolute error (kW)"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<img alt="A raincloud chart of the absolute error at four horizons: a half density, a box with whiskers and a column of dots for each, all wider and higher as the horizon grows" class="pw-figure" src="../_images/raincloud-letsplot.svg" />
+<p>The error is skewed at every horizon and its spread grows with the horizon, which a mean bar and a strip of dots alone do
+not show as plainly.</p>
+</section>
 <section id="histogram">
 <h2>Histogram<a class="headerlink" href="#histogram" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pw.histogram</span></code> counts one column in equal bins and draws the counts as pale bars with a gap of the background between
@@ -677,6 +699,7 @@ are too wide. <code class="docutils literal notranslate"><span class="pre">span<
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-on-two-kinds-of-day">Density on two kinds of day</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ridgeline-across-levels">Ridgeline across levels</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strip">Strip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#raincloud">Raincloud</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#histogram">Histogram</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>

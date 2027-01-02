@@ -64,6 +64,34 @@ dotted level.
 :class: pw-figure
 ```
 
+## Raincloud
+
+`clouds=True` draws a half density to the left of each category and moves the dots to its right, so that the shape of
+the distribution and every observation show together; `boxes=True` replaces the bar at the mean with the median, the
+quartiles and whiskers that reach the furthest observation within 1.5 interquartile ranges of the box. The clouds share
+one height scale, so a category with a wider spread has a flatter and longer cloud. A category needs at least two
+observations to have a cloud.
+
+```python
+pw.strip(
+    errors,
+    "horizon",
+    "error",
+    clouds=True,
+    boxes=True,
+    xlabel="Horizon",
+    ylabel="Absolute error (kW)",
+)
+```
+
+```{image} ../_static/gallery/raincloud-letsplot.svg
+:alt: A raincloud chart of the absolute error at four horizons: a half density, a box with whiskers and a column of dots for each, all wider and higher as the horizon grows
+:class: pw-figure
+```
+
+The error is skewed at every horizon and its spread grows with the horizon, which a mean bar and a strip of dots alone do
+not show as plainly.
+
 ## Histogram
 
 `pw.histogram` counts one column in equal bins and draws the counts as pale bars with a gap of the background between
