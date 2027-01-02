@@ -119,7 +119,7 @@ outside the range of the data raises an error instead of being drawn on the near
 
 `spans` shades a range of the horizontal axis behind the data, in a pale wash of the highlight colour, for a window or
 a regime such as the hours of a peak. `notes` writes text at data positions, in ink with a halo. `reference` draws a
-dotted level, and is also a keyword of `pw.bar` and `pw.strip`.
+dotted level, and is also a keyword of `pw.bar` and `pw.strip`. `rules=[(x, label)]` draws a dotted vertical line, such as a chosen value or the date of a change, with its label centred at the top of the plot; it works on `pw.line` and `pw.fan`.
 
 ```python
 pw.fan(
